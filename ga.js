@@ -1,7 +1,7 @@
 /*! Guerra Incorp | Google Analytics 4 com consentimento prévio | v1.0.0 */
 (function () {
   'use strict';
-  var ID = 'G-9L4MM8LQKS', K = 'gi_ga_consent', D = document, W = window, on = false;
+  var ID = 'G-J8P0CK1JV7', K = 'gi_ga_consent', D = document, W = window, on = false;
   var AVISO = 'https://www.guerraincorp.com.br/extra/privacidade/165';
 
   function rd() { try { return localStorage.getItem(K); } catch (e) { return null; } }
