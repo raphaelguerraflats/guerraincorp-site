@@ -123,7 +123,9 @@
       box.setAttribute('style', 'margin:0 0 22px;padding:20px 22px;border-left:4px solid #b8860b;background:#faf7f0;color:#0b1020;font-family:Montserrat,Mulish,Arial,sans-serif');
       var h = document.createElement('div');
       h.setAttribute('style', 'font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px');
-      h.textContent = rotulo ? rotulo + '.' : (busca ? 'Nenhum im\u00f3vel encontrado para: ' + busca + '.' : 'Nenhum im\u00f3vel encontrado nesta busca.');
+      var mr = /[?&]ref=([^&]+)/.exec(location.search), cod = '';
+      try { cod = mr ? decodeURIComponent(mr[1].replace(/\+/g, ' ')).replace(/\s+/g, ' ').slice(0, 30).toUpperCase() : ''; } catch (e) {}
+      h.textContent = rotulo ? rotulo + '.' : (cod ? 'Nenhum im\u00f3vel encontrado com o c\u00f3digo ' + cod + '.' : (busca ? 'Nenhum im\u00f3vel encontrado para: ' + busca + '.' : 'Nenhum im\u00f3vel encontrado nesta busca.'));
       var sub = document.createElement('div');
       sub.setAttribute('style', 'font-size:14px;line-height:1.4;color:#4a4f5e;margin:0 0 14px');
       sub.textContent = 'Estamos verificando o que temos dispon\u00edvel...';
