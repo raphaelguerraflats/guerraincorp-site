@@ -165,7 +165,7 @@
     stp.appendChild(document.createTextNode(
       '@keyframes giPulso{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
       '.gi-preco{display:inline-block;padding:10px 26px;border-radius:8px;background:linear-gradient(#e10000,#b00000);box-shadow:0 6px 16px rgba(201,0,0,.30);color:#fff !important;font-size:22px;text-align:center;line-height:1.2}' +
-      '.gi-preco .gi-pulso{display:inline-block;font-weight:700;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
+      '.gi-preco .gi-pulso{display:inline-block;color:#fff !important;font-weight:700;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
       '@media(max-width:767px){.gi-preco{display:block;float:none !important;width:100%;box-sizing:border-box;margin:12px 0 0;font-size:19px}}' +
       '@media(prefers-reduced-motion:reduce){.gi-preco .gi-pulso{animation:none}}'));
     (document.head || document.documentElement).appendChild(stp);
