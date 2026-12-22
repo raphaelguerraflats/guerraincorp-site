@@ -1,6 +1,68 @@
 (function () {
   'use strict';
   var p = location.pathname;
+
+  /* Pr\u00e9dios com an\u00fancios ativos no site: nome, apelido e c\u00f3digos (REF) dos flats publicados.
+     Ao ativar ou desativar flats no Nido, atualizar esta lista. */
+  var PREDIOS = [
+    { n: 'Atrium Augusta', a: 'residencial atrium augusta', u: '/flats/locacao/sp/sao-paulo/',
+      r: ['GI19', 'GI32', 'GI33', 'GI34', 'GI35', 'GI36', 'GI37', 'GI38', 'GI44'] },
+    { n: 'La D\u00e9fense', a: 'la defense', u: '/flats/locacao/sp/sao-paulo/',
+      r: ['GI825', 'GI827', 'GI828', 'GI829'] }
+  ];
+
+  function nz(s) {
+    s = String(s || '');
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s.toLowerCase().replace(/^\s+|\s+$/g, '');
+  }
+  function slug(s) { return nz(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+
+  /* ---------- p\u00e1gina de lista: filtra pelo pr\u00e9dio escolhido ---------- */
+  var qm = /[?&]predio=([^&#]+)/.exec(location.search);
+  if (qm && /^\/(flats|imoveis)\//.test(p)) {
+    var want = slug(decodeURIComponent(qm[1].replace(/\+/g, ' ')));
+    var pred = null, i0;
+    for (i0 = 0; i0 < PREDIOS.length; i0++) if (slug(PREDIOS[i0].n) === want) pred = PREDIOS[i0];
+    if (!pred) return;
+    ready(function () {
+      var cards = [].slice.call(document.querySelectorAll('.property-box-7')).map(function (b) {
+        var c = b; while (c.parentElement && !/(^|\s)col-/.test(c.className)) c = c.parentElement;
+        return c;
+      });
+      if (!cards.length) return;
+      var n = 0, i;
+      for (i = 0; i < cards.length; i++) {
+        var m = /\bGI\d+\b/.exec(cards[i].textContent);
+        var ok = m && pred.r.indexOf(m[0]) > -1;
+        cards[i].style.display = ok ? '' : 'none';
+        if (ok) n++;
+      }
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) {
+        if (/\d+\s+im[o\u00f3]ve\w*\s+encontrad/i.test(t.nodeValue)) {
+          t.nodeValue = t.nodeValue.replace(/\d+\s+im[o\u00f3]ve\w*\s+encontrad\w*/i,
+            n + (n === 1 ? ' im\u00f3vel encontrado' : ' im\u00f3veis encontrados'));
+          break;
+        }
+      }
+      var pg = document.querySelectorAll('.pagination-box'), k;
+      for (k = 0; k < pg.length; k++) pg[k].style.display = 'none';
+      var row = cards[0].parentElement;
+      var bar = document.createElement('div');
+      bar.setAttribute('style', 'margin:0 0 18px;padding:14px 18px;border-left:4px solid #b8860b;background:#faf7f0;font:600 16px/1.4 Montserrat,Mulish,Arial,sans-serif;color:#0b1020;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between');
+      bar.innerHTML = '<span>Flats do <b></b></span><a href="' + p + '" style="font-weight:600;font-size:14px;color:#0b1020;text-decoration:underline">Ver todos os flats</a>';
+      bar.querySelector('b').textContent = pred.n;
+      row.parentNode.insertBefore(bar, row);
+    });
+    return;
+  }
+
+  /* ---------- home ---------- */
   if (p !== '/' && p !== '/index.php' && p !== '/index.html') return;
   if (window.__giHome) return;
   window.__giHome = 1;
@@ -36,6 +98,21 @@
     C + '#BuscaRapida>div{grid-template-columns:1fr auto}',
     C + '#BuscaRapida>div>div:nth-child(2),' + C + '#BuscaRapida>div>div:nth-child(3),' + C + '#BuscaRapida>div>div:nth-child(4){display:none !important}',
     C + '#BuscaRapida>div>div:nth-child(6){display:block !important}',
+    P + '.gi-nome{margin-top:12px;background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);box-sizing:border-box}',
+    C + '.gi-nome{display:none}',
+    P + '.gi-nome-lb{display:block;margin:0 0 8px;font:700 12px/1.2 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0b1020}',
+    P + '.gi-nome-row{display:flex;gap:12px}',
+    P + '.gi-nome-in{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid #c9ccd4;border-radius:6px;background:#fff;color:#0b1020;font:400 16px/1 Montserrat,Mulish,Arial,sans-serif;box-sizing:border-box}',
+    P + '.gi-nome-in:focus{outline:2px solid #0b1020;outline-offset:1px}',
+    P + '.gi-nome-go{height:46px;padding:0 30px;border:0;border-radius:6px;background:#0b1020;color:#fff;cursor:pointer;font:700 13px/1 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}',
+    P + '.gi-nome-go:hover{background:#1c2542}',
+    P + '.gi-sug{list-style:none;margin:8px 0 0;padding:0;border:1px solid #e2e4ea;border-radius:6px;overflow:hidden}',
+    P + '.gi-sug[hidden]{display:none}',
+    P + '.gi-sug li{margin:0;padding:12px 14px;cursor:pointer;font:500 15px/1.3 Montserrat,Mulish,Arial,sans-serif;color:#0b1020;border-top:1px solid #eef0f4;display:flex;justify-content:space-between;gap:10px}',
+    P + '.gi-sug li:first-child{border-top:0}',
+    P + '.gi-sug li[aria-selected=true],' + P + '.gi-sug li:hover{background:#f1f3f8}',
+    P + '.gi-sug small{color:#5b6070;font-weight:400;white-space:nowrap}',
+    P + '.gi-nome-msg{margin:8px 0 0;font:400 14px/1.3 Montserrat,Mulish,Arial,sans-serif;color:#8a1f1f}',
     P + '.gi-credit{position:absolute;right:14px;bottom:10px;z-index:3;font:400 11px/1.3 Montserrat,Mulish,Arial,sans-serif;color:rgba(255,255,255,.78)}',
     P + '.gi-credit a{color:rgba(255,255,255,.9);text-decoration:underline}',
     '@media(max-width:767px){' +
@@ -44,6 +121,9 @@
       P + '.gi-tab{flex:1;padding:12px 6px;font-size:12px;letter-spacing:.06em;text-align:center}' +
       P + '#banner .search-area-inner{padding:14px !important}' +
       P + '#BuscaRapida>div,' + C + '#BuscaRapida>div{grid-template-columns:1fr;gap:10px}' +
+      P + '.gi-nome{padding:14px}' +
+      P + '.gi-nome-row{flex-direction:column}' +
+      P + '.gi-nome-go{width:100%}' +
       P + '.gi-credit{right:10px;bottom:6px;font-size:10px}' +
     '}'
   ].join('');
@@ -51,11 +131,6 @@
   st.id = 'gi-home-css';
   st.appendChild(document.createTextNode(css));
   (document.head || de).appendChild(st);
-
-  function ready(fn) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
-    else fn();
-  }
 
   ready(function () {
     var ban = document.getElementById('banner');
@@ -65,9 +140,76 @@
       de.className = de.className.replace(' gi-home', '');
       return;
     }
+    var $ = window.jQuery;
     var neg = document.getElementById('boxcodtiponegocio');
     var sels = form.querySelectorAll('#boxcodtipoimovel,#boxcidade,select[name=boxregiao]');
 
+    /* ----- ordem das listas ----- */
+    function refresh(sel) {
+      if ($ && $.fn && $.fn.selectBox) { try { $(sel).selectBox('refresh'); } catch (e) {} }
+    }
+    function sortSel(sel, keyFn) {
+      if (!sel || sel.options.length < 3) return false;
+      var opts = [].slice.call(sel.options);
+      var first = opts.shift();
+      var cur = sel.value, i;
+      for (i = 0; i < opts.length; i++) opts[i].text = opts[i].text.replace(/^\s+/, '');
+      var sorted = opts.slice().sort(function (a, b) {
+        var ka = keyFn(a), kb = keyFn(b);
+        if (ka[0] !== kb[0]) return ka[0] - kb[0];
+        return ka[1].localeCompare(kb[1], 'pt-BR');
+      });
+      var changed = false;
+      for (i = 0; i < opts.length; i++) if (opts[i] !== sorted[i]) { changed = true; break; }
+      if (!changed) return false;
+      for (i = 0; i < sorted.length; i++) sel.appendChild(sorted[i]);
+      sel.value = cur;
+      return true;
+    }
+    function keyTipo(o) {
+      var t = nz(o.text);
+      if (/^flats?$/.test(t)) return [0, t];
+      if (/^(studios?|estudios?)$/.test(t)) return [1, t];
+      if (/^duplex$/.test(t)) return [2, t];
+      if (/^apartamentos?$/.test(t)) return [3, t];
+      return [4, t];
+    }
+    function keyCidade(o) {
+      var t = nz(o.text);
+      return [(/-sao-paulo$/.test(o.value) || t === 'sao paulo') ? 0 : 1, t];
+    }
+    function keyRegiao(o) {
+      var t = nz(o.text);
+      return [/(^|\s)jardins(\s|$)/.test(t) ? 0 : 1, t];
+    }
+    var tipo = document.getElementById('boxcodtipoimovel');
+    var cid = document.getElementById('boxcidade');
+    var reg = document.getElementById('boxregiao2') || form.querySelector('select[name=boxregiao]');
+    if (sortSel(tipo, keyTipo)) refresh(tipo);
+    if (sortSel(cid, keyCidade)) refresh(cid);
+    if (reg && window.MutationObserver) {
+      var timer;
+      new MutationObserver(function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { if (sortSel(reg, keyRegiao)) refresh(reg); }, 80);
+      }).observe(reg, { childList: true });
+    }
+    /* S\u00e3o Paulo j\u00e1 vem escolhida, para os bairros aparecerem logo */
+    var spo = null, j;
+    if (cid) for (j = 0; j < cid.options.length; j++) if (/-sao-paulo$/.test(cid.options[j].value)) spo = cid.options[j];
+    if (spo && cid.value !== spo.value) {
+      cid.value = spo.value;
+      if ($) {
+        try { if ($.fn.selectBox) $(cid).selectBox('value', spo.value); } catch (e) {}
+        $(cid).trigger('change');
+      } else {
+        var ev0 = document.createEvent('Event');
+        ev0.initEvent('change', true, true);
+        cid.dispatchEvent(ev0);
+      }
+    }
+
+    /* ----- abas e t\u00edtulo ----- */
     var wrap = document.createElement('div');
     wrap.className = 'gi-wrap';
     var h = document.createElement('h2');
@@ -84,7 +226,6 @@
     function setNeg(v) {
       if (!neg || neg.value === v) return;
       neg.value = v;
-      var $ = window.jQuery;
       if ($) {
         var $s = $(neg);
         try { if ($s.selectBox) $s.selectBox('value', v); } catch (e) {}
@@ -120,7 +261,88 @@
     mk('comprar', 'Comprar');
     mk('alugar', 'Alugar');
     mk('cod', 'C\u00f3digo');
-    setMode(neg && neg.value === 'locacao' ? 'alugar' : 'comprar');
+    setMode('alugar');
+
+    /* ----- busca pelo nome do pr\u00e9dio ----- */
+    var box = document.createElement('div');
+    box.className = 'gi-nome';
+    box.innerHTML =
+      '<label class="gi-nome-lb" for="gi-nome-in">Buscar pelo nome do pr\u00e9dio</label>' +
+      '<div class="gi-nome-row">' +
+      '<input id="gi-nome-in" class="gi-nome-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gi-sug" aria-autocomplete="list" placeholder="Digite o nome do flat ou do pr\u00e9dio">' +
+      '<button type="button" class="gi-nome-go">Buscar</button>' +
+      '</div>' +
+      '<ul id="gi-sug" class="gi-sug" role="listbox" hidden></ul>' +
+      '<p class="gi-nome-msg" role="status" hidden></p>';
+    wrap.appendChild(box);
+    var inp = box.querySelector('.gi-nome-in');
+    var ul = box.querySelector('.gi-sug');
+    var msg = box.querySelector('.gi-nome-msg');
+    var go = box.querySelector('.gi-nome-go');
+    var cur = [], idx = -1;
+
+    function render(q) {
+      var nq = nz(q), i;
+      cur = [];
+      for (i = 0; i < PREDIOS.length; i++) {
+        if (!nq || nz(PREDIOS[i].n + ' ' + PREDIOS[i].a).indexOf(nq) > -1) cur.push(PREDIOS[i]);
+      }
+      ul.innerHTML = '';
+      idx = -1;
+      for (i = 0; i < cur.length; i++) {
+        var li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        li.setAttribute('data-i', i);
+        var a = document.createElement('span');
+        a.textContent = cur[i].n;
+        var s = document.createElement('small');
+        s.textContent = cur[i].r.length + (cur[i].r.length === 1 ? ' flat' : ' flats');
+        li.appendChild(a);
+        li.appendChild(s);
+        ul.appendChild(li);
+      }
+      ul.hidden = !cur.length;
+      inp.setAttribute('aria-expanded', cur.length ? 'true' : 'false');
+      msg.hidden = true;
+    }
+    function mark(n) {
+      var lis = ul.children, i;
+      for (i = 0; i < lis.length; i++) lis[i].setAttribute('aria-selected', i === n ? 'true' : 'false');
+      idx = n;
+    }
+    function irPara(pr) {
+      location.href = pr.u + '?porpag=100&predio=' + slug(pr.n);
+    }
+    function buscar() {
+      var nq = nz(inp.value), i;
+      if (idx > -1 && cur[idx]) return irPara(cur[idx]);
+      for (i = 0; i < PREDIOS.length; i++) if (nz(PREDIOS[i].n) === nq) return irPara(PREDIOS[i]);
+      render(inp.value);
+      if (cur.length === 1) return irPara(cur[0]);
+      if (!cur.length) {
+        msg.textContent = 'N\u00e3o encontramos esse pr\u00e9dio entre os an\u00fancios ativos. Tente outro nome ou use a busca acima.';
+        msg.hidden = false;
+      }
+    }
+    inp.addEventListener('focus', function () { render(inp.value); });
+    inp.addEventListener('input', function () { render(inp.value); });
+    inp.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown') { e.preventDefault(); if (cur.length) mark((idx + 1) % cur.length); }
+      else if (k === 'ArrowUp') { e.preventDefault(); if (cur.length) mark((idx - 1 + cur.length) % cur.length); }
+      else if (k === 'Enter') { e.preventDefault(); buscar(); }
+      else if (k === 'Escape') { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
+    });
+    ul.addEventListener('mousedown', function (e) {
+      var t = e.target;
+      while (t && t !== ul && t.tagName !== 'LI') t = t.parentNode;
+      if (t && t.tagName === 'LI') { e.preventDefault(); irPara(cur[+t.getAttribute('data-i')]); }
+    });
+    go.addEventListener('click', buscar);
+    document.addEventListener('click', function (e) {
+      if (!box.contains(e.target)) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
+    });
 
     var cr = document.createElement('div');
     cr.className = 'gi-credit';
