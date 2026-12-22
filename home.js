@@ -189,6 +189,7 @@
     var cid = document.getElementById('boxcidade');
     var reg = document.getElementById('boxregiao2') || form.querySelector('select[name=boxregiao]');
     if (tipo && !/apartamento/.test([].slice.call(tipo.options).map(function (o) { return nz(o.text); }).join('|'))) tipo.appendChild(new Option('APARTAMENTO', 'apartamentos'));
+    if (tipo) [].slice.call(tipo.options).forEach(function (o) { if (o.value === 'area') o.text = '\u00c1REA'; });
     if (sortSel(tipo, keyTipo)) refresh(tipo);
     /* DESATIVADO (rx=null abaixo): antes ocultava tipos sem anuncio em cada modo: comercial, rural e terreno so para comprar; flat so para alugar.
        Studio, Duplex e Apartamento aparecem nos dois modos. Ajustar se algum tipo passar a ter outro negocio. */
