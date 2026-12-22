@@ -72,7 +72,7 @@
         var c = b; while (c.parentElement && !/(^|\s)col-/.test(c.className)) c = c.parentElement;
         return c;
       });
-      if (!cards.length) return;
+      if (!cards.length) { vazio('Nenhum ' + want + ' dispon\u00edvel no momento'); return; }
       var n = 0, i;
       for (i = 0; i < cards.length; i++) {
         var im = cards[i].querySelector('img');
@@ -99,6 +99,65 @@
     });
     return;
   }
+
+  /* ---------- lista sem resultado: explica e mostra o que existe ---------- */
+  function vazio(rotulo) {
+    ready(function () {
+      var vo = document.getElementById('verOutros');
+      if (!vo || document.getElementById('gi-vazio')) return;
+      var stg = vo.querySelector('strong');
+      var busca = stg ? stg.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
+      var seg = p.replace(/^\/|\/$/g, '').split('/');
+      var tipo = seg[0], neg = seg[1], uf = seg[2] || 'sp', cid = seg[3];
+      var outro = neg === 'venda' ? 'locacao' : 'venda';
+      var cand = [];
+      if (seg.length > 4) cand.push('/' + [tipo, neg, uf, cid].join('/'));
+      cand.push('/' + [tipo, outro].concat(seg.slice(2)).join('/'));
+      if (tipo !== 'imoveis') cand.push('/imoveis/' + neg + '/' + uf + '/todas-as-cidades');
+      cand.push('/imoveis/' + outro + '/' + uf + '/todas-as-cidades');
+      var vistos = {}, lista = [];
+      cand.forEach(function (u) { if (u !== p.replace(/\/$/, '') && !vistos[u]) { vistos[u] = 1; lista.push(u); } });
+
+      var box = document.createElement('div');
+      box.id = 'gi-vazio';
+      box.setAttribute('style', 'margin:0 0 22px;padding:20px 22px;border-left:4px solid #b8860b;background:#faf7f0;color:#0b1020;font-family:Montserrat,Mulish,Arial,sans-serif');
+      var h = document.createElement('div');
+      h.setAttribute('style', 'font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px');
+      h.textContent = rotulo ? rotulo + '.' : (busca ? 'Nenhum im\u00f3vel encontrado para: ' + busca + '.' : 'Nenhum im\u00f3vel encontrado nesta busca.');
+      var sub = document.createElement('div');
+      sub.setAttribute('style', 'font-size:14px;line-height:1.4;color:#4a4f5e;margin:0 0 14px');
+      sub.textContent = 'Estamos verificando o que temos dispon\u00edvel...';
+      var bt = document.createElement('div');
+      bt.setAttribute('style', 'display:flex;flex-wrap:wrap;gap:10px');
+      box.appendChild(h); box.appendChild(sub); box.appendChild(bt);
+      vo.style.display = 'none';
+      vo.parentNode.insertBefore(box, vo);
+
+      var achou = [], pend = lista.length;
+      function mostrar() {
+        var it = achou.filter(Boolean).slice(0, 3), i;
+        sub.textContent = it.length ? 'Veja o que temos dispon\u00edvel:' : 'Veja nossas op\u00e7\u00f5es na p\u00e1gina inicial.';
+        if (!it.length) it = [{ u: '/', t: 'Voltar \u00e0 p\u00e1gina inicial', n: 0 }];
+        for (i = 0; i < it.length; i++) {
+          var a = document.createElement('a');
+          a.href = it[i].u + (it[i].n ? '?porpag=100' : '');
+          a.textContent = it[i].t + (it[i].n ? ' (' + it[i].n + ')' : '');
+          a.setAttribute('style', 'display:inline-block;padding:12px 18px;border-radius:8px;background:#0b1020;color:#fff;text-decoration:none;font:700 14px/1.25 Montserrat,Mulish,Arial,sans-serif');
+          bt.appendChild(a);
+        }
+      }
+      lista.forEach(function (u, idx) {
+        fetch(u + '?porpag=100', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+          if (!html) return;
+          var d = new DOMParser().parseFromString(html, 'text/html');
+          var m = /(\d+)\s+im[o\u00f3]ve(?:l|is)\s+encontrad/i.exec(d.body ? d.body.textContent : '');
+          if (m && +m[1] > 0) achou[idx] = { u: u, n: +m[1], t: (d.title || '').replace(/\s*[-|]?\s*Guerra Incorp.*$/i, '') || 'Ver im\u00f3veis' };
+        }).catch(function () {}).then(function () { if (--pend === 0) mostrar(); });
+      });
+      if (!lista.length) mostrar();
+    });
+  }
+  if (/^\/[a-z]+\/(venda|locacao)\//.test(p) && !/[?&](predio|tp)=/.test(location.search)) { vazio(); return; }
 
   /* ---------- home ---------- */
   if (p !== '/' && p !== '/index.php' && p !== '/index.html') return;
