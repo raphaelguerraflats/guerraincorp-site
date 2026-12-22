@@ -6,7 +6,7 @@
      Ao ativar ou desativar flats no Nido, atualizar esta lista. */
   var PREDIOS = [
     { n: 'Atrium Augusta', a: 'residencial atrium augusta', u: '/flats/locacao/sp/sao-paulo/',
-      r: ['GI19', 'GI32', 'GI33', 'GI34', 'GI35', 'GI36', 'GI37', 'GI38', 'GI44'] },
+      r: ['GI32', 'GI33', 'GI34', 'GI35', 'GI36', 'GI37', 'GI38', 'GI44'] },
     { n: 'La D\u00e9fense', a: 'la defense', u: '/flats/locacao/sp/sao-paulo/',
       r: ['GI825', 'GI827', 'GI828', 'GI829'] }
   ];
@@ -87,7 +87,7 @@
     P + '.gi-tab{pointer-events:auto;-webkit-appearance:none;appearance:none;border:0;cursor:pointer;padding:11px 24px;border-radius:8px 8px 0 0;background:rgba(10,16,34,.68);color:#fff;font:700 13px/1 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}',
     P + '.gi-tab:hover{background:rgba(10,16,34,.85)}',
     P + '.gi-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}',
-    P + '.gi-tab.on{background:#fff;color:#0b1020}',
+    P + '.gi-tab.on{background:#fff;color:#0b1020;font-size:15px;padding-top:14px;padding-bottom:12px;box-shadow:inset 0 4px 0 #987946}',
     P + '#banner .search-area-inner{max-width:none !important;width:100% !important;margin:0 !important;padding:18px !important;background:#fff !important;border-radius:0 8px 8px 8px;box-shadow:0 18px 50px rgba(0,0,0,.35)}',
     P + '#BuscaRapida::before{display:none !important;content:none !important}',
     P + '#BuscaRapida>div{display:grid !important;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:stretch;padding:0 !important;margin:0 !important;background:transparent !important;width:auto}',
@@ -98,14 +98,15 @@
     C + '#BuscaRapida>div{grid-template-columns:1fr auto}',
     C + '#BuscaRapida>div>div:nth-child(2),' + C + '#BuscaRapida>div>div:nth-child(3),' + C + '#BuscaRapida>div>div:nth-child(4){display:none !important}',
     C + '#BuscaRapida>div>div:nth-child(6){display:block !important}',
-    P + '.gi-nome{margin-top:12px;background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);box-sizing:border-box}',
+    P + '.gi-nome{width:84%;max-width:780px;margin:0 auto;background:#fff;border-radius:0 0 24px 24px;padding:18px 26px 22px;border:3px solid #987946;border-top:0;box-shadow:0 0 0 5px rgba(152,121,70,.35),0 18px 40px rgba(0,0,0,.35);box-sizing:border-box}',
     C + '.gi-nome{display:none}',
-    P + '.gi-nome-lb{display:block;margin:0 0 8px;font:700 12px/1.2 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0b1020}',
-    P + '.gi-nome-row{display:flex;gap:12px}',
-    P + '.gi-nome-in{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid #c9ccd4;border-radius:6px;background:#fff;color:#0b1020;font:400 16px/1 Montserrat,Mulish,Arial,sans-serif;box-sizing:border-box}',
+    P + '.gi-nome-row{display:flex;align-items:center;gap:16px}',
+    P + '.gi-nome-lb{flex:none;margin:0;font:800 13px/1.25 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7A5F33;white-space:nowrap}',
+    P + '.gi-nome-in{flex:1;min-width:0;height:56px;padding:0 20px;border:2px solid #987946;border-radius:10px;background:#fff;color:#0b1020;font:500 18px/1 Montserrat,Mulish,Arial,sans-serif;box-sizing:border-box}',
+    P + '.gi-nome-in::placeholder{color:#7d8291;font-weight:400}',
     P + '.gi-nome-in:focus{outline:2px solid #0b1020;outline-offset:1px}',
-    P + '.gi-nome-go{height:46px;padding:0 30px;border:0;border-radius:6px;background:#0b1020;color:#fff;cursor:pointer;font:700 13px/1 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}',
-    P + '.gi-nome-go:hover{background:#1c2542}',
+    P + '.gi-nome-go{flex:none;height:56px;min-width:84px;padding:0 26px;border:0;border-radius:10px;background:#7A5F33;color:#fff;cursor:pointer;font:800 16px/1 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}',
+    P + '.gi-nome-go:hover{background:#5f4a28}',
     P + '.gi-sug{list-style:none;margin:8px 0 0;padding:0;border:1px solid #e2e4ea;border-radius:6px;overflow:hidden}',
     P + '.gi-sug[hidden]{display:none}',
     P + '.gi-sug li{margin:0;padding:12px 14px;cursor:pointer;font:500 15px/1.3 Montserrat,Mulish,Arial,sans-serif;color:#0b1020;border-top:1px solid #eef0f4;display:flex;justify-content:space-between;gap:10px}',
@@ -121,9 +122,11 @@
       P + '.gi-tab{flex:1;padding:12px 6px;font-size:12px;letter-spacing:.06em;text-align:center}' +
       P + '#banner .search-area-inner{padding:14px !important}' +
       P + '#BuscaRapida>div,' + C + '#BuscaRapida>div{grid-template-columns:1fr;gap:10px}' +
-      P + '.gi-nome{padding:14px}' +
-      P + '.gi-nome-row{flex-direction:column}' +
-      P + '.gi-nome-go{width:100%}' +
+      P + '.gi-nome{width:100%;max-width:none;padding:16px 14px 18px;border-radius:0 0 16px 16px}' +
+      P + '.gi-nome-row{flex-wrap:wrap;gap:10px}' +
+      P + '.gi-nome-lb{flex:1 0 100%;font-size:12px}' +
+      P + '.gi-nome-in{height:54px;font-size:16px}' +
+      P + '.gi-nome-go{height:54px;min-width:72px}' +
       P + '.gi-credit{right:10px;bottom:6px;font-size:10px}' +
     '}'
   ].join('');
@@ -186,6 +189,24 @@
     var cid = document.getElementById('boxcidade');
     var reg = document.getElementById('boxregiao2') || form.querySelector('select[name=boxregiao]');
     if (sortSel(tipo, keyTipo)) refresh(tipo);
+    /* Tipos sem anuncio em cada modo ficam ocultos: comercial, rural e terreno so para comprar; flat so para alugar.
+       Studio, Duplex e Apartamento aparecem nos dois modos. Ajustar se algum tipo passar a ter outro negocio. */
+    var NO_LOC = /^(comercial|galpao|rural|sitio|fazenda|terrenos?|area)$/;
+    var NO_VEN = /^flats?$/;
+    var tipoAll = tipo ? [].slice.call(tipo.options) : [];
+    function filtraTipos(m) {
+      if (!tipo || tipoAll.length < 2) return;
+      var rx = m === 'alugar' ? NO_LOC : (m === 'comprar' ? NO_VEN : null);
+      var cur = tipo.value, keep = false, i;
+      while (tipo.options.length) tipo.remove(0);
+      for (i = 0; i < tipoAll.length; i++) {
+        if (i > 0 && rx && rx.test(tipoAll[i].value)) continue;
+        tipo.appendChild(tipoAll[i]);
+        if (tipoAll[i].value === cur) keep = true;
+      }
+      tipo.value = keep ? cur : tipoAll[0].value;
+      refresh(tipo);
+    }
     if (sortSel(cid, keyCidade)) refresh(cid);
     if (reg && window.MutationObserver) {
       var timer;
@@ -243,6 +264,7 @@
       de.classList.toggle('gi-cod', cod);
       for (var i = 0; i < sels.length; i++) sels[i].disabled = cod;
       if (!cod) setNeg(m === 'alugar' ? 'locacao' : 'venda');
+      filtraTipos(m);
       for (var k in btns) {
         btns[k].className = 'gi-tab' + (k === m ? ' on' : '');
         btns[k].setAttribute('aria-selected', k === m ? 'true' : 'false');
@@ -258,8 +280,8 @@
       btns[m] = b;
       tabs.appendChild(b);
     }
-    mk('comprar', 'Comprar');
     mk('alugar', 'Alugar');
+    mk('comprar', 'Comprar');
     mk('cod', 'C\u00f3digo');
     setMode('alugar');
 
@@ -267,10 +289,10 @@
     var box = document.createElement('div');
     box.className = 'gi-nome';
     box.innerHTML =
-      '<label class="gi-nome-lb" for="gi-nome-in">Buscar pelo nome do pr\u00e9dio</label>' +
       '<div class="gi-nome-row">' +
-      '<input id="gi-nome-in" class="gi-nome-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gi-sug" aria-autocomplete="list" placeholder="Digite o nome do flat ou do pr\u00e9dio">' +
-      '<button type="button" class="gi-nome-go">Buscar</button>' +
+      '<label class="gi-nome-lb" for="gi-nome-in">Buscar por nome do flat</label>' +
+      '<input id="gi-nome-in" class="gi-nome-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gi-sug" aria-autocomplete="list" placeholder="Ex.: Atrium Augusta">' +
+      '<button type="button" class="gi-nome-go" aria-label="Buscar flat pelo nome">IR</button>' +
       '</div>' +
       '<ul id="gi-sug" class="gi-sug" role="listbox" hidden></ul>' +
       '<p class="gi-nome-msg" role="status" hidden></p>';
