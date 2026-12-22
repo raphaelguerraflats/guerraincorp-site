@@ -254,13 +254,16 @@
     }
     if (sortSel(cid, keyCidade)) refresh(cid);
     /* Studio e Duplex nao tem pagina propria no site: a busca vai em "Todos Tipos" e a lista filtra por ?tp= */
+    var tpend = null;
     function tipologia() {
+      if (tpend) return;
       var v = tipo && !tipo.disabled && tipo.value, tp = form.querySelector('input[name=tp]');
       if (v !== 'studios' && v !== 'duplex') { if (tp) tp.parentNode.removeChild(tp); return; }
       if (!tp) { tp = document.createElement('input'); tp.type = 'hidden'; tp.name = 'tp'; form.appendChild(tp); }
       tp.value = v === 'duplex' ? 'duplex' : 'studio';
       tipo.value = 'imoveis';
-      setTimeout(function () { tipo.value = v; }, 1500);
+      tpend = v;
+      setTimeout(function () { tipo.value = v; tpend = null; }, 1500);
     }
     form.addEventListener('submit', tipologia, true);
     form.addEventListener('click', function (e) {
