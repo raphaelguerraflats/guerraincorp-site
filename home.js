@@ -106,7 +106,7 @@
       var vo = document.getElementById('verOutros');
       if (!vo || document.getElementById('gi-vazio')) return;
       var stg = vo.querySelector('strong');
-      var busca = stg ? stg.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
+      var busca = stg ? stg.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').replace(/\bAREA\b/g, '\u00c1REA') : '';
       var seg = p.replace(/^\/|\/$/g, '').split('/');
       var tipo = seg[0], neg = seg[1], uf = seg[2] || 'sp', cid = seg[3];
       var outro = neg === 'venda' ? 'locacao' : 'venda';
@@ -151,7 +151,7 @@
           if (!html) return;
           var d = new DOMParser().parseFromString(html, 'text/html');
           var m = /(\d+)\s+im[o\u00f3]ve(?:l|is)\s+encontrad/i.exec(d.body ? d.body.textContent : '');
-          if (m && +m[1] > 0) achou[idx] = { u: u, n: +m[1], t: (d.title || '').replace(/\s*[-|]?\s*Guerra Incorp.*$/i, '') || 'Ver im\u00f3veis' };
+          if (m && +m[1] > 0) achou[idx] = { u: u, n: +m[1], t: (d.title || '').replace(/\s*[-|]?\s*Guerra Incorp.*$/i, '').replace(/\bAREA\b/g, '\u00c1REA') || 'Ver im\u00f3veis' };
         }).catch(function () {}).then(function () { if (--pend === 0) mostrar(); });
       });
       if (!lista.length) mostrar();
@@ -218,7 +218,7 @@
     C + '#BuscaRapida>div{grid-template-columns:1fr auto}',
     C + '#BuscaRapida>div>div:nth-child(2),' + C + '#BuscaRapida>div>div:nth-child(3),' + C + '#BuscaRapida>div>div:nth-child(4){display:none !important}',
     C + '#BuscaRapida>div>div:nth-child(6){display:block !important}',
-    P + '.gi-nome{width:84%;max-width:780px;margin:0 auto;background:#fff;border-radius:0 0 24px 24px;padding:18px 26px 22px;border:3px solid #987946;border-top:0;box-shadow:0 0 0 5px rgba(152,121,70,.35),0 18px 40px rgba(0,0,0,.35);box-sizing:border-box}',
+    P + '.gi-nome{position:relative;z-index:3;width:84%;max-width:780px;margin:0 auto;background:#fff;border-radius:0 0 24px 24px;padding:18px 26px 22px;border:3px solid #987946;border-top:0;box-shadow:0 0 0 5px rgba(152,121,70,.35),0 18px 40px rgba(0,0,0,.35);box-sizing:border-box}',
     C + '.gi-nome{display:none}',
     P + '.gi-nome-row{display:flex;align-items:center;gap:16px}',
     P + '.gi-nome-lb{flex:none;margin:0;font:800 13px/1.25 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#212121;white-space:nowrap}',
