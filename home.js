@@ -170,8 +170,8 @@
       '@media(prefers-reduced-motion:reduce){.gi-preco .gi-pulso{animation:none}}'));
     (document.head || document.documentElement).appendChild(stp);
     ready(function () {
-      var h1 = document.querySelector('h1'), alvo = null, k;
-      if (h1) { var ss = h1.querySelectorAll('span'); for (k = 0; k < ss.length; k++) if (/R\$\s*\d/.test(ss[k].textContent)) { alvo = ss[k]; break; } }
+      var ss = document.querySelectorAll('h1 span'), alvo = null, k;
+      for (k = 0; k < ss.length; k++) if (/R\$\s*\d/.test(ss[k].textContent)) { alvo = ss[k]; break; }
       if (!alvo || alvo.className.indexOf('gi-preco') > -1) return;
       var t = alvo.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
       t = t.replace(/^Loca\u00e7\u00e3o:?\s*/i, 'Valor de loca\u00e7\u00e3o: ').replace(/^Venda:?\s*/i, 'Valor de venda: ');
