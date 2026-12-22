@@ -176,7 +176,7 @@
     }
     function keyCidade(o) {
       var t = nz(o.text);
-      return [(/-sao-paulo$/.test(o.value) || t === 'sao paulo') ? 0 : 1, t];
+      return [(/[,-]sao-paulo$/.test(o.value) || t === 'sao paulo') ? 0 : 1, t];
     }
     function keyRegiao(o) {
       var t = nz(o.text);
@@ -196,7 +196,7 @@
     }
     /* S\u00e3o Paulo j\u00e1 vem escolhida, para os bairros aparecerem logo */
     var spo = null, j;
-    if (cid) for (j = 0; j < cid.options.length; j++) if (/-sao-paulo$/.test(cid.options[j].value)) spo = cid.options[j];
+    if (cid) for (j = 0; j < cid.options.length; j++) if (/[,-]sao-paulo$/.test(cid.options[j].value)) spo = cid.options[j];
     if (spo && cid.value !== spo.value) {
       cid.value = spo.value;
       if ($) {
