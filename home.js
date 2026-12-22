@@ -7,7 +7,7 @@
   var PREDIOS = [
     { n: 'Atrium Augusta', a: 'residencial atrium augusta', u: '/flats/locacao/sp/sao-paulo/',
       r: ['GI32', 'GI33', 'GI34', 'GI35', 'GI36', 'GI37', 'GI38', 'GI44'] },
-    { n: 'La D\u00e9fense', a: 'la defense', u: '/flats/locacao/sp/sao-paulo/',
+    { n: 'La Defense', a: 'la defense', u: '/flats/locacao/sp/sao-paulo/',
       r: ['GI825', 'GI827', 'GI828', 'GI829'] }
   ];
 
