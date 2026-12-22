@@ -62,6 +62,44 @@
     return;
   }
 
+  /* ---------- pagina de lista: Studio e Duplex (filtra pelo tipo que vem no anuncio) ---------- */
+  var tq = /[?&]tp=(studio|duplex)(?:&|#|$)/.exec(location.search);
+  if (tq && /^\/(flats|imoveis|apartamentos)\//.test(p)) {
+    if (!/[?&]porpag=/.test(location.search)) { location.replace(location.href + '&porpag=100'); return; }
+    ready(function () {
+      var want = tq[1], nome = want === 'duplex' ? 'Duplex' : 'Studios';
+      var cards = [].slice.call(document.querySelectorAll('.property-box-7')).map(function (b) {
+        var c = b; while (c.parentElement && !/(^|\s)col-/.test(c.className)) c = c.parentElement;
+        return c;
+      });
+      if (!cards.length) return;
+      var n = 0, i;
+      for (i = 0; i < cards.length; i++) {
+        var im = cards[i].querySelector('img');
+        var ok = !!im && nz(im.alt).indexOf(want) === 0;
+        cards[i].style.display = ok ? '' : 'none';
+        if (ok) n++;
+      }
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) {
+        if (/\d+\s+im[o\u00f3]ve\w*\s+encontrad/i.test(t.nodeValue)) {
+          t.nodeValue = t.nodeValue.replace(/\d+\s+im[o\u00f3]ve\w*\s+encontrad\w*/i,
+            n + (n === 1 ? ' im\u00f3vel encontrado' : ' im\u00f3veis encontrados'));
+          break;
+        }
+      }
+      var pg = document.querySelectorAll('.pagination-box'), k;
+      for (k = 0; k < pg.length; k++) pg[k].style.display = 'none';
+      var row = cards[0].parentElement;
+      var bar = document.createElement('div');
+      bar.setAttribute('style', 'margin:0 0 18px;padding:14px 18px;border-left:4px solid #b8860b;background:#faf7f0;font:600 16px/1.4 Montserrat,Mulish,Arial,sans-serif;color:#0b1020;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between');
+      bar.innerHTML = '<span><b></b></span><a href="/imoveis" style="font-weight:600;font-size:14px;color:#0b1020;text-decoration:underline">Ver todos os im\u00f3veis</a>';
+      bar.querySelector('b').textContent = n ? nome + ' dispon\u00edveis' : 'Nenhum ' + want + ' dispon\u00edvel no momento';
+      row.parentNode.insertBefore(bar, row);
+    });
+    return;
+  }
+
   /* ---------- home ---------- */
   if (p !== '/' && p !== '/index.php' && p !== '/index.html') return;
   if (window.__giHome) return;
@@ -189,6 +227,11 @@
     var cid = document.getElementById('boxcidade');
     var reg = document.getElementById('boxregiao2') || form.querySelector('select[name=boxregiao]');
     if (tipo && !/apartamento/.test([].slice.call(tipo.options).map(function (o) { return nz(o.text); }).join('|'))) tipo.appendChild(new Option('APARTAMENTO', 'apartamentos'));
+    if (tipo) {
+      var txtTipos = [].slice.call(tipo.options).map(function (o) { return nz(o.text); }).join('|');
+      if (!/studio/.test(txtTipos)) tipo.appendChild(new Option('STUDIO', 'studios'));
+      if (!/duplex/.test(txtTipos)) tipo.appendChild(new Option('DUPLEX', 'duplex'));
+    }
     if (tipo) [].slice.call(tipo.options).forEach(function (o) { if (o.value === 'area') o.text = '\u00c1REA'; });
     if (sortSel(tipo, keyTipo)) refresh(tipo);
     /* DESATIVADO (rx=null abaixo): antes ocultava tipos sem anuncio em cada modo: comercial, rural e terreno so para comprar; flat so para alugar.
@@ -210,6 +253,20 @@
       refresh(tipo);
     }
     if (sortSel(cid, keyCidade)) refresh(cid);
+    /* Studio e Duplex nao tem pagina propria no site: a busca vai em "Todos Tipos" e a lista filtra por ?tp= */
+    function tipologia() {
+      var v = tipo && !tipo.disabled && tipo.value, tp = form.querySelector('input[name=tp]');
+      if (v !== 'studios' && v !== 'duplex') { if (tp) tp.parentNode.removeChild(tp); return; }
+      if (!tp) { tp = document.createElement('input'); tp.type = 'hidden'; tp.name = 'tp'; form.appendChild(tp); }
+      tp.value = v === 'duplex' ? 'duplex' : 'studio';
+      tipo.value = 'imoveis';
+      setTimeout(function () { tipo.value = v; }, 1500);
+    }
+    form.addEventListener('submit', tipologia, true);
+    form.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button,input[type=submit]') : null;
+      if (b && /procurar/i.test(b.textContent || b.value || '')) tipologia();
+    }, true);
     if (reg && window.MutationObserver) {
       var timer;
       new MutationObserver(function () {
