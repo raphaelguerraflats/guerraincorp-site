@@ -159,6 +159,29 @@
   }
   if (/^\/[a-z]+\/(venda|locacao)\//.test(p) && !/[?&](predio|tp)=/.test(location.search)) { vazio(); return; }
 
+  /* ---------- ficha do imovel: valor em caixa vermelha com texto pulsante (como no flateflats) ---------- */
+  if (/^\/imovel\//.test(p)) {
+    var stp = document.createElement('style');
+    stp.appendChild(document.createTextNode(
+      '@keyframes giPulso{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
+      '.gi-preco{display:inline-block;padding:10px 26px;border-radius:8px;background:linear-gradient(#e10000,#b00000);box-shadow:0 6px 16px rgba(201,0,0,.30);color:#fff !important;font-size:22px;text-align:center;line-height:1.2}' +
+      '.gi-preco .gi-pulso{display:inline-block;font-weight:700;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
+      '@media(max-width:767px){.gi-preco{display:block;float:none !important;width:100%;box-sizing:border-box;margin:12px 0 0;font-size:19px}}' +
+      '@media(prefers-reduced-motion:reduce){.gi-preco .gi-pulso{animation:none}}'));
+    (document.head || document.documentElement).appendChild(stp);
+    ready(function () {
+      var h1 = document.querySelector('h1'), alvo = null, k;
+      if (h1) { var ss = h1.querySelectorAll('span'); for (k = 0; k < ss.length; k++) if (/R\$\s*\d/.test(ss[k].textContent)) { alvo = ss[k]; break; } }
+      if (!alvo || alvo.className.indexOf('gi-preco') > -1) return;
+      var t = alvo.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+      t = t.replace(/^Loca\u00e7\u00e3o:?\s*/i, 'Valor de loca\u00e7\u00e3o: ').replace(/^Venda:?\s*/i, 'Valor de venda: ');
+      alvo.className += ' gi-preco';
+      alvo.innerHTML = '<span class="gi-pulso"></span>';
+      alvo.firstChild.textContent = t;
+    });
+    return;
+  }
+
   /* ---------- home ---------- */
   if (p !== '/' && p !== '/index.php' && p !== '/index.html') return;
   if (window.__giHome) return;
@@ -213,6 +236,9 @@
     P + '.gi-nome-msg{margin:8px 0 0;font:400 14px/1.3 Montserrat,Mulish,Arial,sans-serif;color:#8a1f1f}',
     P + '.gi-credit{position:absolute;right:14px;bottom:10px;z-index:3;font:400 11px/1.3 Montserrat,Mulish,Arial,sans-serif;color:rgba(255,255,255,.78)}',
     P + '.gi-credit a{color:rgba(255,255,255,.9);text-decoration:underline}',
+    '@keyframes giPulso{25%{transform:scale(1.1)}75%{transform:scale(.8)}}',
+    P + '#BuscaRapida button[type=submit] .gi-pulso{display:inline-block;pointer-events:none;animation:giPulso 1s linear infinite}',
+    '@media(prefers-reduced-motion:reduce){' + P + '#BuscaRapida button[type=submit] .gi-pulso{animation:none}}',
     '@media(max-width:767px){' +
       P + '#banner{min-height:0;padding:56px 0 64px}' +
       P + '.gi-h{font-size:23px;margin-bottom:14px}' +
@@ -329,6 +355,12 @@
       var b = e.target && e.target.closest ? e.target.closest('button,input[type=submit]') : null;
       if (b && /procurar/i.test(b.textContent || b.value || '')) tipologia();
     }, true);
+    var bsub = form.querySelector('button[type=submit]');
+    if (bsub && !bsub.querySelector('.gi-pulso')) {
+      var bsp = document.createElement('span'); bsp.className = 'gi-pulso';
+      while (bsub.firstChild) bsp.appendChild(bsub.firstChild);
+      bsub.appendChild(bsp);
+    }
     if (reg && window.MutationObserver) {
       var timer;
       new MutationObserver(function () {
