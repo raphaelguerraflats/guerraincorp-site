@@ -188,15 +188,16 @@
     var tipo = document.getElementById('boxcodtipoimovel');
     var cid = document.getElementById('boxcidade');
     var reg = document.getElementById('boxregiao2') || form.querySelector('select[name=boxregiao]');
+    if (tipo && !/apartamento/.test([].slice.call(tipo.options).map(function (o) { return nz(o.text); }).join('|'))) tipo.appendChild(new Option('APARTAMENTO', 'apartamentos'));
     if (sortSel(tipo, keyTipo)) refresh(tipo);
-    /* Tipos sem anuncio em cada modo ficam ocultos: comercial, rural e terreno so para comprar; flat so para alugar.
+    /* DESATIVADO (rx=null abaixo): antes ocultava tipos sem anuncio em cada modo: comercial, rural e terreno so para comprar; flat so para alugar.
        Studio, Duplex e Apartamento aparecem nos dois modos. Ajustar se algum tipo passar a ter outro negocio. */
     var NO_LOC = /^(comercial|galpao|rural|sitio|fazenda|terrenos?|area)$/;
     var NO_VEN = /^flats?$/;
     var tipoAll = tipo ? [].slice.call(tipo.options) : [];
     function filtraTipos(m) {
       if (!tipo || tipoAll.length < 2) return;
-      var rx = m === 'alugar' ? NO_LOC : (m === 'comprar' ? NO_VEN : null);
+      var rx = null; /* todos os tipos em todos os modos (pedido do Dr. Guerra) */
       var cur = tipo.value, keep = false, i;
       while (tipo.options.length) tipo.remove(0);
       for (i = 0; i < tipoAll.length; i++) {
