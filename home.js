@@ -2,6 +2,19 @@
   'use strict';
   var p = location.pathname;
 
+  /* fonte unica do site: Roboto (a mesma da Flat & Flats); icones (i, .fa, flaticon) ficam de fora */
+  (function () {
+    var hd = document.head || document.documentElement, l = document.createElement('link'), s = document.createElement('style');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap';
+    hd.appendChild(l);
+    s.id = 'gi-roboto';
+    s.appendChild(document.createTextNode(
+      'html body :not(i):not(.fa):not([class*="flaticon"]):not([class*="fa-"]),' +
+      'html body #main-header-2 .nav-link,html body #BuscaRapida input:not([type="hidden"]),html body #BuscaRapida button{font-family:Roboto,Arial,sans-serif !important}'));
+    hd.appendChild(s);
+  })();
+
   /* Pr\u00e9dios com an\u00fancios ativos no site: nome, apelido e c\u00f3digos (REF) dos flats publicados.
      Ao ativar ou desativar flats no Nido, atualizar esta lista. */
   var PREDIOS = [
@@ -170,19 +183,20 @@
       '.gi-preco .gi-pulso{display:inline-block;color:#fff !important;font-weight:700;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
       '@media(max-width:767px){.gi-preco{display:block;float:none !important;width:100%;box-sizing:border-box;margin:12px 0 0;font-size:19px}}' +
       '@media(prefers-reduced-motion:reduce){.gi-preco .gi-pulso{animation:none}}' +
-      '.gi-pk{margin:16px 0;padding:16px 18px;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.13);text-align:center;font-family:Roboto,Arial,sans-serif;clear:both}' +
+      '.gi-pk{max-width:820px;margin:18px auto 26px;padding:18px 22px;box-sizing:border-box;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.13);text-align:center;font-family:Roboto,Arial,sans-serif;clear:both}' +
       '.gi-pkl{font-size:15px;color:#555;line-height:1.6;margin-bottom:14px}' +
       '.gi-pkl b{color:#2e3092;font-weight:500;text-transform:uppercase}' +
-      '.gi-pkb{max-width:440px;margin:0 auto;padding:10px 16px 11px;border-radius:5px;background:#c00000;box-shadow:0 3px 0 #800000;color:#fff;line-height:1.2}' +
+      '.gi-pkr{display:flex;align-items:center;justify-content:space-around;gap:20px;flex-wrap:wrap}' +
+      '.gi-pki{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}' +
+      '.gi-pki span{display:block;text-align:center;font-size:13px;color:#777;line-height:1.2}' +
+      '.gi-pki i{display:block;font-size:26px;color:#aaa;margin-bottom:6px}' +
+      '.gi-pkb{flex:0 1 360px;max-width:100%;box-sizing:border-box;margin:0;padding:10px 16px 11px;border-radius:5px;background:#c00000;box-shadow:0 3px 0 #800000;color:#fff;line-height:1.2}' +
+      '@media(max-width:767px){.gi-pkb{flex:1 1 100%}}' +
       '.gi-pkb .gi-pulso{display:inline-block;font-size:21px;font-weight:500;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
       '.gi-pkb big{font-size:30px;font-weight:500;line-height:1.15}' +
       '.gi-pkb small{display:block;margin-top:2px;font-size:12px;font-weight:400}' +
       '@media(prefers-reduced-motion:reduce){.gi-pkb .gi-pulso{animation:none}}'));
     (document.head || document.documentElement).appendChild(stp);
-    var lkr = document.createElement('link');
-    lkr.rel = 'stylesheet';
-    lkr.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap';
-    (document.head || document.documentElement).appendChild(lkr);
     function nu(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')); }
     function br(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     ready(function () {
@@ -208,11 +222,23 @@
       if (!(lo > 0 && cd > 0 && ip > 0)) return;
       var inf = alvo.closest ? alvo.closest('.informeson') : null;
       if (!inf || !inf.parentNode) return;
+      var tx = inf.innerText.replace(/\s+/g, ' '), it = '', z;
+      z = tx.match(/([\d.,]+)\s*m\u00b2\s*\u00c1rea\s*\u00datil/i);
+      if (z) it += '<span><i class="fa fa-expand"></i>' + z[1] + 'm\u00b2 AU</span>';
+      z = tx.match(/(\d+)\s*Suite/i);
+      if (z) it += '<span><i class="fa fa-bath"></i>' + z[1] + ' Su\u00edte(s)</span>';
+      z = tx.match(/(\d+)\s*Dorm/i);
+      if (z) it += '<span><i class="fa fa-bed"></i>' + z[1] + ' Dorm(s)</span>';
+      z = tx.match(/(\d+)\s*Vaga/i);
+      if (z) it += '<span><i class="fa fa-car"></i>' + z[1] + ' Vaga(s)</span>';
       var bx = document.createElement('div');
       bx.className = 'gi-pk';
       bx.innerHTML = '<div class="gi-pkl"><b>Loca\u00e7\u00e3o</b> R$ ' + br(lo) + ' &nbsp;|&nbsp; <b>Condom\u00ednio</b> R$ ' + br(cd) + ' &nbsp;|&nbsp; <b>IPTU</b> R$ ' + br(ip) + '</div>' +
-        '<div class="gi-pkb"><span class="gi-pulso">Valor do pacote mensal :<br><big>R$ ' + br(lo + cd + ip) + '</big></span><small>Incluso aluguel, condom\u00ednio e IPTU</small></div>';
-      inf.parentNode.insertBefore(bx, inf.nextSibling);
+        '<div class="gi-pkr"><div class="gi-pki">' + it + '</div><div class="gi-pkb"><span class="gi-pulso">Valor do pacote mensal :<br><big>R$ ' + br(lo + cd + ip) + '</big></span><small>Incluso aluguel, condom\u00ednio e IPTU</small></div></div>';
+      var rw = document.querySelector('.col-lg-8.slider');
+      rw = rw && rw.closest ? rw.closest('.row') : null;
+      if (rw && rw.parentNode) rw.parentNode.insertBefore(bx, rw);
+      else inf.parentNode.insertBefore(bx, inf.nextSibling);
       alvo.style.display = 'none';
     });
     return;
