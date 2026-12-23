@@ -169,8 +169,22 @@
       '.gi-preco{display:inline-block;padding:10px 26px;border-radius:8px;background:linear-gradient(#e10000,#b00000);box-shadow:0 6px 16px rgba(201,0,0,.30);color:#fff !important;font-size:22px;text-align:center;line-height:1.2}' +
       '.gi-preco .gi-pulso{display:inline-block;color:#fff !important;font-weight:700;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
       '@media(max-width:767px){.gi-preco{display:block;float:none !important;width:100%;box-sizing:border-box;margin:12px 0 0;font-size:19px}}' +
-      '@media(prefers-reduced-motion:reduce){.gi-preco .gi-pulso{animation:none}}'));
+      '@media(prefers-reduced-motion:reduce){.gi-preco .gi-pulso{animation:none}}' +
+      '.gi-pk{margin:16px 0;padding:16px 18px;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.13);text-align:center;font-family:Roboto,Arial,sans-serif;clear:both}' +
+      '.gi-pkl{font-size:15px;color:#555;line-height:1.6;margin-bottom:14px}' +
+      '.gi-pkl b{color:#2e3092;font-weight:500;text-transform:uppercase}' +
+      '.gi-pkb{max-width:440px;margin:0 auto;padding:10px 16px 11px;border-radius:5px;background:#c00000;box-shadow:0 3px 0 #800000;color:#fff;line-height:1.2}' +
+      '.gi-pkb .gi-pulso{display:inline-block;font-size:21px;font-weight:500;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
+      '.gi-pkb big{font-size:30px;font-weight:500;line-height:1.15}' +
+      '.gi-pkb small{display:block;margin-top:2px;font-size:12px;font-weight:400}' +
+      '@media(prefers-reduced-motion:reduce){.gi-pkb .gi-pulso{animation:none}}'));
     (document.head || document.documentElement).appendChild(stp);
+    var lkr = document.createElement('link');
+    lkr.rel = 'stylesheet';
+    lkr.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap';
+    (document.head || document.documentElement).appendChild(lkr);
+    function nu(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')); }
+    function br(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     ready(function () {
       var ss = document.querySelectorAll('h1 span'), alvo = null, k;
       for (k = 0; k < ss.length; k++) if (/R\$\s*\d/.test(ss[k].textContent)) { alvo = ss[k]; break; }
@@ -180,6 +194,26 @@
       alvo.className += ' gi-preco';
       alvo.innerHTML = '<span class="gi-pulso"></span>';
       alvo.firstChild.textContent = t;
+
+      /* pacote mensal (locacao + condominio + IPTU), como no flateflats; so se os tres valores existirem */
+      var mm = /^Valor de loca/i.test(t) && t.match(/R\$\s*([\d.,]+)/);
+      if (!mm) return;
+      var sp = document.querySelectorAll('li span'), cd = 0, ip = 0, q, a;
+      for (q = 0; q < sp.length; q++) {
+        a = sp[q].textContent.replace(/\s+/g, ' ');
+        if (!cd && /^\s*[\d.,]+ Condom/i.test(a)) cd = nu(a);
+        if (!ip && /^\s*[\d.,]+ IPTU/i.test(a)) ip = nu(a);
+      }
+      var lo = nu(mm[1]);
+      if (!(lo > 0 && cd > 0 && ip > 0)) return;
+      var inf = alvo.closest ? alvo.closest('.informeson') : null;
+      if (!inf || !inf.parentNode) return;
+      var bx = document.createElement('div');
+      bx.className = 'gi-pk';
+      bx.innerHTML = '<div class="gi-pkl"><b>Loca\u00e7\u00e3o</b> R$ ' + br(lo) + ' &nbsp;|&nbsp; <b>Condom\u00ednio</b> R$ ' + br(cd) + ' &nbsp;|&nbsp; <b>IPTU</b> R$ ' + br(ip) + '</div>' +
+        '<div class="gi-pkb"><span class="gi-pulso">Valor do pacote mensal :<br><big>R$ ' + br(lo + cd + ip) + '</big></span><small>Incluso aluguel, condom\u00ednio e IPTU</small></div>';
+      inf.parentNode.insertBefore(bx, inf.nextSibling);
+      alvo.style.display = 'none';
     });
     return;
   }
