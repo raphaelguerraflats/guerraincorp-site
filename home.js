@@ -192,6 +192,7 @@
       '.gi-pki i{display:block;font-size:26px;color:#aaa;margin-bottom:6px}' +
       '.gi-pkb{flex:0 1 360px;max-width:100%;box-sizing:border-box;margin:0;padding:10px 16px 11px;border-radius:5px;background:#c00000;box-shadow:0 3px 0 #800000;color:#fff;line-height:1.2}' +
       '@media(max-width:767px){.gi-pkb{flex:1 1 100%}}' +
+      '.gi-limpo{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;border:0 !important;white-space:nowrap !important}' +
       '.gi-pkb .gi-pulso{display:inline-block;font-size:21px;font-weight:500;text-transform:uppercase;animation:giPulso 1s linear infinite}' +
       '.gi-pkb big{font-size:30px;font-weight:500;line-height:1.15}' +
       '.gi-pkb small{display:block;margin-top:2px;font-size:12px;font-weight:400}' +
@@ -240,6 +241,9 @@
       if (rw && rw.parentNode) rw.parentNode.insertBefore(bx, rw);
       else inf.parentNode.insertBefore(bx, inf.nextSibling);
       alvo.style.display = 'none';
+      /* a caixa ja mostra tudo: o cabecalho antigo (titulo, icones, cidade|tipo) sai da tela mas continua no HTML para o Google */
+      var hd2 = inf.closest ? inf.closest('.heading-properties-2') : null;
+      if (hd2) hd2.className += ' gi-limpo';
     });
     return;
   }
