@@ -2,6 +2,157 @@
   'use strict';
   var p = location.pathname;
 
+  /* ---------- SEO: dados que o Google le, sem mudar o visual ---------- */
+  (function () {
+    var O = 'https://www.guerraincorp.com.br', D = document;
+    if (window.__giSeo) return;
+    window.__giSeo = 1;
+    function tx(e) { return e ? e.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : ''; }
+    function all(s) { return [].slice.call(D.querySelectorAll(s)); }
+    function num(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')) || 0; }
+    function rs(n) { return 'R$ ' + n.toLocaleString('pt-BR', { maximumFractionDigits: n % 1 ? 2 : 0, minimumFractionDigits: n % 1 ? 2 : 0 }); }
+    function meta(attr, nome, val) {
+      var m = D.querySelector('meta[' + attr + '="' + nome + '"]');
+      if (!m) { m = D.createElement('meta'); m.setAttribute(attr, nome); D.head.appendChild(m); }
+      m.setAttribute('content', val);
+    }
+    function canon(u) {
+      var l = D.querySelector('link[rel="canonical"]');
+      if (!l) { l = D.createElement('link'); l.rel = 'canonical'; D.head.appendChild(l); }
+      l.href = u;
+    }
+    function ld(obj) {
+      var s = D.createElement('script');
+      s.type = 'application/ld+json';
+      s.className = 'gi-ld';
+      s.text = JSON.stringify(obj);
+      D.head.appendChild(s);
+    }
+    function crumbs(l) {
+      return { '@type': 'BreadcrumbList', itemListElement: l.map(function (c, i) {
+        return { '@type': 'ListItem', position: i + 1, name: c[0], item: O + c[1] };
+      }) };
+    }
+    function descrever(t, d) {
+      if (t) { D.title = t; meta('property', 'og:title', t); meta('name', 'twitter:title', t); }
+      if (d) { meta('name', 'description', d); meta('property', 'og:description', d); meta('name', 'twitter:description', d); }
+    }
+
+    function anuncio() {
+      var ref = (/\/([A-Z]{2}\d+)\/?$/.exec(location.pathname) || [])[1];
+      var mt = /^(.+?) em (.+?) \(([A-Z]{2})\)/.exec(D.title);
+      if (!ref || !mt) return;
+      var tipo = mt[1], bairro = mt[2], uf = mt[3];
+      var loc = /-locacao-/.test(location.pathname);
+      var cidade = /-sao-paulo-/.test(location.pathname) ? 'S\u00e3o Paulo' : '';
+      var valor = 0, cond = 0, iptu = 0, area = 0, dorm = 0, suite = 0, vaga = 0;
+      all('h1 span').some(function (s) { var m = /R\$\s*([\d.,]+)/.exec(s.textContent); if (m) valor = num(m[1]); return !!m; });
+      all('li span').forEach(function (s) {
+        var a = tx(s), m;
+        if ((m = /^([\d.,]+) Condom/i.exec(a))) cond = cond || num(m[1]);
+        else if ((m = /^([\d.,]+) IPTU/i.exec(a))) iptu = iptu || num(m[1]);
+        else if ((m = /^([\d.,]+)\s*m\u00b2 \u00c1rea \u00datil/i.exec(a))) area = area || num(m[1]);
+        else if ((m = /^(\d+) Dorm/i.exec(a))) dorm = dorm || +m[1];
+        else if ((m = /^(\d+) Suite/i.exec(a))) suite = suite || +m[1];
+        else if ((m = /^(\d+) Vaga/i.exec(a))) vaga = vaga || +m[1];
+      });
+      var onde = bairro + (cidade ? ', ' + cidade : '');
+      var acao = loc ? 'para alugar' : '\u00e0 venda';
+      var total = loc && valor && cond && iptu ? valor + cond + iptu : 0;
+      var url = O + location.pathname.replace(/\/$/, '');
+      var titulo = tipo + ' ' + acao + ' em ' + onde + (area ? ' - ' + area + ' m\u00b2' : '') + ' | Ref. ' + ref + ' | Guerra Incorp';
+      var carac = [];
+      if (area) carac.push(area + ' m\u00b2');
+      if (dorm) carac.push(dorm + (dorm > 1 ? ' dormit\u00f3rios' : ' dormit\u00f3rio'));
+      if (vaga) carac.push(vaga + (vaga > 1 ? ' vagas' : ' vaga'));
+      var desc = tipo + ' ' + acao + ' em ' + onde + (carac.length ? ': ' + carac.join(', ') : '') + '.';
+      if (valor) desc += loc ? ' Aluguel ' + rs(valor) : ' Valor ' + rs(valor);
+      if (total) desc += ', pacote mensal ' + rs(total) + ' com condom\u00ednio e IPTU';
+      desc += (valor ? '.' : '') + ' Ref. ' + ref + '.';
+      var nome = titulo.replace(/ \| Ref.*$/, '');
+      descrever(titulo, desc);
+      canon(url);
+
+      var fotos = [], n = 0;
+      all('img').forEach(function (i) {
+        var src = i.getAttribute('src') || '';
+        if (src.indexOf('/' + ref + '/') < 0) return;
+        var abs = i.src;
+        if (fotos.indexOf(abs) < 0) fotos.push(abs);
+        n = fotos.indexOf(abs) + 1;
+        i.alt = tipo + ' ' + acao + ' em ' + bairro + (area ? ', ' + area + ' m\u00b2' : '') + ' - foto ' + n + ' (Ref. ' + ref + ')';
+      });
+
+      var com = [], visto = {};
+      all('.list-det').forEach(function (e) {
+        var v = tx(e);
+        if (v && !visto[v]) { visto[v] = 1; com.push({ '@type': 'LocationFeatureSpecification', name: v, value: true }); }
+      });
+      var ap = { '@type': /casa/i.test(tipo) ? 'House' : 'Apartment', name: nome,
+        address: { '@type': 'PostalAddress', addressLocality: cidade || bairro, addressRegion: uf, addressCountry: 'BR' },
+        containedInPlace: { '@type': 'Place', name: bairro } };
+      if (area) ap.floorSize = { '@type': 'QuantitativeValue', value: area, unitCode: 'MTK' };
+      if (dorm) ap.numberOfBedrooms = dorm;
+      if (suite) ap.numberOfBathroomsTotal = suite;
+      if (com.length) ap.amenityFeature = com;
+      var pag = { '@type': 'RealEstateListing', url: url, name: nome, description: desc, inLanguage: 'pt-BR', about: ap,
+        provider: { '@type': 'RealEstateAgent', name: 'Guerra Incorp', url: O + '/', telephone: '+55 11 97403-1721' } };
+      if (fotos.length) pag.image = fotos;
+      if (valor) {
+        pag.offers = { '@type': 'Offer', price: valor, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: url,
+          businessFunction: 'http://purl.org/goodrelations/v1#' + (loc ? 'LeaseOut' : 'Sell') };
+        if (loc) pag.offers.priceSpecification = { '@type': 'UnitPriceSpecification', price: valor, priceCurrency: 'BRL', unitCode: 'MON' };
+      }
+      ld({ '@context': 'https://schema.org', '@graph': [pag, crumbs([
+        ['In\u00edcio', '/'],
+        [loc ? 'Flats para alugar em S\u00e3o Paulo' : 'Im\u00f3veis \u00e0 venda', loc ? '/flats/locacao/sp/sao-paulo' : '/imoveis'],
+        [tipo + ' em ' + bairro + ' - ' + ref, location.pathname]
+      ])] });
+    }
+
+    function lista() {
+      var itens = [], visto = {};
+      all('.property-box-7 a[href*="/imovel/"]').forEach(function (a) {
+        var u = a.href.split('?')[0];
+        if (!visto[u]) { visto[u] = 1; itens.push({ '@type': 'ListItem', position: itens.length + 1, url: u }); }
+      });
+      var h = D.title.replace(/\s*\|\s*Guerra Incorp.*$/i, '');
+      canon(O + location.pathname.replace(/\/$/, ''));
+      if (!D.querySelector('meta[name="description"]')) meta('name', 'description', h + '. Veja fotos, valores e detalhes na Guerra Incorp.');
+      if (itens.length) ld({ '@context': 'https://schema.org', '@graph': [
+        { '@type': 'ItemList', name: h, numberOfItems: itens.length, itemListElement: itens },
+        crumbs([['In\u00edcio', '/'], [h, location.pathname]])
+      ] });
+    }
+
+    function pagina() {
+      var h = D.title.replace(/\s*\|\s*Guerra Incorp.*$/i, '');
+      canon(O + location.pathname.replace(/\/$/, ''));
+      var d = D.querySelector('meta[name="description"]');
+      if (!d || !d.getAttribute('content')) {
+        var par = all('p').map(tx).filter(function (s) { return s.length > 90 && !/cookie/i.test(s); })[0];
+        if (par) descrever('', par.length > 158 ? par.slice(0, 155).replace(/\s+\S*$/, '') + '...' : par);
+      }
+      ld({ '@context': 'https://schema.org', '@graph': [crumbs([['In\u00edcio', '/'], [h, location.pathname]])] });
+    }
+
+    function rodar() {
+      try {
+        var q = location.pathname;
+        if (/^\/imovel\//.test(q)) anuncio();
+        else if (q === '/' || /^\/index\./.test(q)) {
+          canon(O + '/');
+          descrever('Aluguel de Flats e Studios em S\u00e3o Paulo | Guerra Incorp',
+            'Flats e studios para alugar em S\u00e3o Paulo: Jardins, Itaim Bibi, Vila Ol\u00edmpia, Moema, Brooklin, Pinheiros, Vila Mariana e Bela Vista.');
+        } else if (/^\/(flats|imoveis|apartamentos)(\/|$)/.test(q)) lista();
+        else if (/^\/(extra|empresa|contato|cadastrar)(\/|$)/.test(q)) pagina();
+      } catch (e) { if (window.console) console.warn('gi-seo', e); }
+    }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', rodar);
+    else rodar();
+  })();
+
+
   /* fonte unica do site: Roboto (a mesma da Flat & Flats); icones (i, .fa, flaticon) ficam de fora */
   (function () {
     var hd = document.head || document.documentElement, l = document.createElement('link'), s = document.createElement('style');
