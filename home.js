@@ -18,8 +18,7 @@
     }
     function canon(u) {
       var l = D.querySelector('link[rel="canonical"]');
-      if (!l) { l = D.createElement('link'); l.rel = 'canonical'; D.head.appendChild(l); }
-      l.href = u;
+      if (!l) { l = D.createElement('link'); l.rel = 'canonical'; D.head.appendChild(l); l.href = u; }
     }
     function ld(obj) {
       var s = D.createElement('script');
@@ -96,13 +95,15 @@
       if (suite) ap.numberOfBathroomsTotal = suite;
       if (com.length) ap.amenityFeature = com;
       var pag = { '@type': 'RealEstateListing', url: url, name: nome, description: desc, inLanguage: 'pt-BR', about: ap,
-        provider: { '@type': 'RealEstateAgent', name: 'Guerra Incorp', url: O + '/', telephone: '+55 11 97403-1721' } };
+        provider: { '@type': 'RealEstateAgent', '@id': O + '/#org', name: 'Guerra Incorp', url: O + '/', telephone: '+55 11 97403-1721' } };
       if (fotos.length) pag.image = fotos;
       if (valor) {
         pag.offers = { '@type': 'Offer', price: valor, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: url,
           businessFunction: 'http://purl.org/goodrelations/v1#' + (loc ? 'LeaseOut' : 'Sell') };
         if (loc) pag.offers.priceSpecification = { '@type': 'UnitPriceSpecification', price: valor, priceCurrency: 'BRL', unitCode: 'MON' };
       }
+      var velho = D.getElementById('gi-ld');
+      if (velho) velho.parentNode.removeChild(velho);
       ld({ '@context': 'https://schema.org', '@graph': [pag, crumbs([
         ['In\u00edcio', '/'],
         [loc ? 'Flats para alugar em S\u00e3o Paulo' : 'Im\u00f3veis \u00e0 venda', loc ? '/flats/locacao/sp/sao-paulo' : '/imoveis'],
@@ -117,39 +118,20 @@
         if (!visto[u]) { visto[u] = 1; itens.push({ '@type': 'ListItem', position: itens.length + 1, url: u }); }
       });
       var h = D.title.replace(/\s*\|\s*Guerra Incorp.*$/i, '');
-      canon(O + location.pathname.replace(/\/$/, ''));
-      if (!D.querySelector('meta[name="description"]')) meta('name', 'description', h + '. Veja fotos, valores e detalhes na Guerra Incorp.');
-      if (itens.length) ld({ '@context': 'https://schema.org', '@graph': [
-        { '@type': 'ItemList', name: h, numberOfItems: itens.length, itemListElement: itens },
-        crumbs([['In\u00edcio', '/'], [h, location.pathname]])
-      ] });
-    }
-
-    function pagina() {
-      var h = D.title.replace(/\s*\|\s*Guerra Incorp.*$/i, '');
-      canon(O + location.pathname.replace(/\/$/, ''));
-      var d = D.querySelector('meta[name="description"]');
-      if (!d || !d.getAttribute('content')) {
-        var par = all('p').map(tx).filter(function (s) { return s.length > 90 && !/cookie/i.test(s); })[0];
-        if (par) descrever('', par.length > 158 ? par.slice(0, 155).replace(/\s+\S*$/, '') + '...' : par);
-      }
-      ld({ '@context': 'https://schema.org', '@graph': [crumbs([['In\u00edcio', '/'], [h, location.pathname]])] });
+      if (itens.length) ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h, numberOfItems: itens.length, itemListElement: itens });
     }
 
     function rodar() {
       try {
         var q = location.pathname;
         if (/^\/imovel\//.test(q)) anuncio();
-        else if (q === '/' || /^\/index\./.test(q)) {
-          canon(O + '/');
-          descrever('Aluguel de Flats e Studios em S\u00e3o Paulo | Guerra Incorp',
-            'Flats e studios para alugar em S\u00e3o Paulo: Jardins, Itaim Bibi, Vila Ol\u00edmpia, Moema, Brooklin, Pinheiros, Vila Mariana e Bela Vista.');
-        } else if (/^\/(flats|imoveis|apartamentos)(\/|$)/.test(q)) lista();
-        else if (/^\/(extra|empresa|contato|cadastrar)(\/|$)/.test(q)) pagina();
+        else if (/^\/(flats|imoveis|apartamentos)(\/|$)/.test(q)) lista();
       } catch (e) { if (window.console) console.warn('gi-seo', e); }
     }
-    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', rodar);
-    else rodar();
+    /* roda depois do script do extra_body, que reescreve titulo e descricao no load */
+    function depois() { setTimeout(rodar, 400); }
+    if (D.readyState === 'complete') depois();
+    else window.addEventListener('load', depois);
   })();
 
 
