@@ -148,14 +148,141 @@
     hd.appendChild(s);
   })();
 
-  /* Pr\u00e9dios com an\u00fancios ativos no site: nome, apelido e c\u00f3digos (REF) dos flats publicados.
-     Ao ativar ou desativar flats no Nido, atualizar esta lista. */
-  var PREDIOS = [
-    { n: 'Atrium Augusta', a: 'residencial atrium augusta', u: '/flats/locacao/sp/sao-paulo/',
-      r: ['GI32', 'GI33', 'GI34', 'GI35', 'GI36', 'GI37', 'GI38', 'GI44'] },
-    { n: 'La Defense', a: 'la defense', u: '/flats/locacao/sp/sao-paulo/',
-      r: ['GI825', 'GI827', 'GI828', 'GI829'] }
-  ];
+  /* Pr\u00e9dios (empreendimentos) cadastrados no Nido, para a busca por nome do flat.
+     NOMES = 100% dos empreendimentos do Nido. REFS = c\u00f3digos (REF) dos flats de cada pr\u00e9dio que j\u00e1 existem no Nido.
+     Ao criar empreendimento ou flat no Nido, atualizar estas duas listas. A contagem de flats dispon\u00edveis \u00e9 feita ao vivo,
+     cruzando os REFs com os an\u00fancios publicados no site. */
+  var NOMES = [
+    "Adagio Moema|Add Nova Berrini|Add Vila Mariana|Address Cidade Jardim|Affinity Vila Ol\u00edmpia|Alle Studios|Alpha Stay|Am Pm Pauliceia",
+    "Ambassador|American Loft|Ap Moema Carin\u00e1s|Atmosfera Vila Ol\u00edmpia|Augusta Flat|Baden Baden|Be Design Vila Ol\u00edmpia|Be Paulista",
+    "Be Urban Brooklin|Beag\u00e1 Convention Expominas By Mhb|Blair House|Blue Loft|Blue Tree Caxias do Sul|Blue Tree Faria Lima|Blue Tree Porto Alegre|Blue Tree Premium Paulista",
+    "Blue Tree Santo Andr\u00e9|Blue Tree Towers An\u00e1lia Franco|Blue Tree Verbo Divino|Botafogo Privilege Suites|Boulevard Paris|Bourbon Hotel Belo Horizonte|Brasilia Small Town|Bristol Brasil 500",
+    "Bristol Curitiba Metropolitan|Bristol Guarulhos|Bristol Imperatriz|Bristol Jangada Fortaleza|Brookfield Home Design|Cab 682|Cadoro S\u00e3o Paulo|Central Park",
+    "Champs Elys\u00e9es|Charlie Faria Lima|Chicago Tower|Choice Panamby|Ciragan|Clarion Faria Lima|Code Aclima\u00e7\u00e3o|Columbia",
+    "Comfort Franca|Comfort Hotel Guarulhos Aeroporto|Comfort Ibirapuera|Comfort Londrina|Comfort Suites Flamboyant|Comfort Taguatinga|Conde Luciano|Contempor\u00e2neo",
+    "Cosmopolitan High Garden|Crillon|Cullinan Hplus Premium|Cyrela By Pininfarina|Cyrela For You Vila Mariana|Diogo Home|Dise\u00f1o Pinheiros|Do It Frei Caneca",
+    "Do It Vila Ol\u00edmpia|Dsg Itaim|Duo Lifestyle By Helbor|Duplex Life Itaim|Duplex Life Moema|Edif\u00edcio Decor Para\u00edso|Eko Residence Hotel|Eldorado I",
+    "Espa\u00e7o Alpha|Estanconfor Moema|Estanconfor Villa Ol\u00edmpia|Estanconfor Villa Paulista|Estanplaza Berrini|Estanplaza Funchal|Estanplaza Ibirapuera|Estanplaza International",
+    "Estanplaza Jardins|Estanplaza Na\u00e7\u00f5es Unidas|Esuites Belo Horizonte Minascasa|Esuites Bh Toscanini|Expert Home Service|Fifth Avenue|Fl Residence|Flat Jangada",
+    "Fortune|Four Seasons (Dona Leon\u00eddia)|Free Flex|Galeria 90|Garden Special|Geo Berrini|George V Itaim|George V Maria Lisboa",
+    "George V Pinheiros|Go Inn Santo Andr\u00e9|Golden Tower|Golden Tulip Goi\u00e2nia Address|Gran Estanconfor Itaim|Gran Estanconfor Veranda Berrini|Gran Estanplaza Berrini|Grand Mercure Itaim",
+    "Grand Plaza|Grand Vitrali|Green Place Flat|Griffes Morumbi|Guar\u00e1 Inn|Hampton Park|Hege Jardins|Helbor Nun Vila Nova Concei\u00e7\u00e3o",
+    "Heritage Residence|Higien\u00f3polis Classic|Hilton Garden Inn Belo Horizonte|Hilton Garden Inn Itaja\u00ed|Hilton S\u00e3o Paulo Itaim|Hit Itaim|Holiday Inn Anhembi|Holiday Inn Belo Horizonte Savassi",
+    "Holiday Inn Manaus|Home Boutique|Horizonte Jk|Hotel 10 S\u00e3o Leopoldo|Hotel Samba Itabora\u00ed|Housi Paulista|Ibirapuera Loft|Ibis Americana",
+    "Ibis Belo Horizonte Liberdade|Ibis Betim|Ibis Bh Afonso Pena Savassi|Ibis Blumenau|Ibis Botucatu|Ibis Budget Afonso Pena|Ibis Budget Belo Horizonte|Ibis Budget Blumenau",
+    "Ibis Budget Campinas|Ibis Budget Curitiba Aeroporto|Ibis Budget Curitiba Centro|Ibis Budget Farroupilha|Ibis Budget Foz do Iguacu|Ibis Budget Guarulhos|Ibis Budget Jardins|Ibis Budget Jundia\u00ed",
+    "Ibis Budget Manaus|Ibis Budget Morumbi|Ibis Budget Osasco|Ibis Budget Paulista|Ibis Budget Recife Jaboat\u00e3o|Ibis Budget Ribeir\u00e3o Preto|Ibis Budget Rio de Janeiro Centro|Ibis Budget S\u00e3o Jo\u00e3o",
+    "Ibis Budget S\u00e3o Jos\u00e9 do Rio Preto|Ibis Budget Savassi|Ibis Budget Sorocaba|Ibis Budget Tambor\u00e9|Ibis Budget Vit\u00f3ria|Ibis Canoas Shopping|Ibis Caxias do Sul|Ibis Chapec\u00f3",
+    "Ibis Congonhas|Ibis Crici\u00fama|Ibis Curitiba Aeroporto|Ibis Erechim|Ibis Guarulhos|Ibis Ibirapuera|Ibis Itatiba|Ibis Jaboticabal",
+    "Ibis Joinville|Ibis Londrina|Ibis Mogi das Cruzes|Ibis Morumbi|Ibis Novo Hamburgo|Ibis Osasco|Ibis Paulista|Ibis Ponta Grossa",
+    "Ibis Porto Alegre Aeroporto|Ibis Porto Alegre Assis Brasil|Ibis Porto Alegre Moinhos de Vento|Ibis Porto Atl\u00e2ntico|Ibis Ribeir\u00e3o Preto Vila do Golf|Ibis Rio de Janeiro Centro|Ibis Salvador Rio Vermelho|Ibis Santos Gonzaga",
+    "Ibis Santos Valongo|Ibis S\u00e3o Jos\u00e9 dos Campos|Ibis Style Barra Funda|Ibis Style Campinas Alphaville|Ibis Style Goi\u00e2nia Marista|Ibis Styles Bel\u00e9m Hangar|Ibis Styles Maca\u00e9|Ibis Styles S\u00e3o Paulo Downtown",
+    "Ibis Tambor\u00e9|Ibis Tatuap\u00e9|Ibis Tatu\u00ed|Ibis Taubat\u00e9|Ibis Vit\u00f3ria Aeroporto|Igloo Vila Ol\u00edmpia|Indi Vila Ol\u00edmpia|Innside Iguatemi",
+    "Innside Sp Itaim|Interative|Intercity Bh Expo|Intercity Campinas|Intercity Cidade Baixa|Intercity Curitiba 7 de Setembro|Intercity Curitiba Centro C\u00edvico|Intercity Ibirapuera",
+    "Intercity Itupeva|Intercity Manaus|Intercity Na\u00e7\u00f5es Unidas|Intercity Paulista|Intercity Piazza Navona|Intercity Ribeir\u00e3o Preto|Intercity Salvador Tancredo Neves|Intercity S\u00e3o Paulo Berrini",
+    "Intercity Shopping Gravata\u00ed|Intercity Tatuap\u00e9|Intercity Vinhedo|International Duplex|International Plaza|It Style Home Itaim|Itamarac\u00e1 Residence|Itapo\u00e3 Executive Hotel",
+    "Jardim Metr\u00f3polis|Kasa Vila Ol\u00edmpia|Katch Residence|L'etoile|L'hermitage Flat|L'hirondelle|La Defense|La Residence Itaim",
+    "La Residence Paulista|Landmark|Le Bougainville|Le Premier|Leopoldo 695|Les Jardins|Liberty Plaza|Limited Funchal",
+    "Live & Lodge|Loft Jcp|London|London Sp|Loose In Vila Nova|Lorena 1157|Madison Plaza|Magic Place",
+    "Mairinque 70|Mandarim|Manhattan|Marriott Executive Apartments|Massis|Maxhaus An\u00e1lia Franco|Maxhaus Berrini|Maxhaus Brooklin",
+    "Maxhaus Campo Belo|Maxhaus Itaim|Meli\u00e1 Campinas|Meli\u00e1 Ibirapuera|Meli\u00e1 Jardim Europa|Meli\u00e1 Paulista|Mercure Belo Horizonte Lourdes|Mercure Curitiba Golden",
+    "Mercure Guarulhos|Mercure Jundia\u00ed Shopping|Mercure Manaus|Mercure Moema|Mercure Na\u00e7\u00f5es Unidas|Mercure Nova Igua\u00e7u|Mercure Paulista|Mercure Recife Navegantes",
+    "Mercure Salvador Boulevard|Mercure Salvador Pituba|Mercure S\u00e3o Caetano do Sul|Mercure S\u00e3o Paulo Jk|Mercure S\u00e3o Paulo Vila Ol\u00edmpia|Mercure Sp Alamedas|Mercure Sp Bela Vista|Mercure Sp Berrini",
+    "Mercure Sp Pinheiros|Mercure Sp Privilege|Metropolitan Hall|Modus Vivendi|Moema Comfort Pintassilgo|Moema Duplex Life|Moema Loft|Moema Royal Light",
+    "Moema Studio|Moema Top Life|Mont Clair|Mont Hermon|Montecattini|Morumbi Business|New Citi|New Life Itaim",
+    "New Point|New Star|New Studio|New Studio Granja Viana|New Wave|New York Plaza Residence|Nex One Boa Vista|Nex One Butant\u00e3",
+    "Nex One Consola\u00e7\u00e3o|Nex One Faria Lima|Nex One Gentil de Moura|Nex One Ibirapuera e Moema|Nex One Itaim|Nex One Ministro Ferreira Alves|Nex One Sena Madureira|Nex One Vila Madalena",
+    "Nine 3134|Ninety|Nobile Inn London An\u00e1polis|Nobile Inn Pampulha|Nobile Suites Congonhas|Noon Small Luxury Apartments|Novotel Bh Savassi|Novotel Curitiba Batel",
+    "Novotel Jardins|Novotel Porto Alegre|Novotel Santos|Novotel Sorocaba|Novotel Sp Berrini|Nyc Duplex Berrini|Oca Maracatins|On Fl\u00f3rida",
+    "On Loefgren|On Lorena|On Paulista|Opera|Option Para\u00edso|Orbit Vila Ol\u00edmpia|Oscar Freire Plaza|Pa\u00e7o Trianon",
+    "Palais Royal|Palazzo Gritti|Paradise Garden|Park Avenue|Park Lane|Park Plaza Brooklin|Park Suites S\u00e3o Bernardo do Campo|Park Tower Campinas",
+    "Parque Jockey|Paulista Classic|Paulista Life|Paulista Paradise Life|Paulista Park|Paulista Wall Street|Paulistania|Perdizes Tower",
+    "Personal|Phs|Place Vendome|Plaza Athenee|Plaza Concorde|Plaza Regency|Poeta Drummond|Pozelli Loft Plus",
+    "Presence Hills|Prime Boulevard|Priv\u00ea Cidade Jardim|Qi Intelligence Flat|Quality Alphaville|Quality Alvorada|Quality Bela Cintra|Quality Faria Lima",
+    "Quality Flamboyant Goi\u00e2nia|Quality Manaus|Quality Oscar Freire|Quality Paulista|Quality Porto Alegre|Radisson Alphaville|Radisson Berrini|Radisson Blu Faria Lima",
+    "Radisson Itapeva|Radisson Oscar Freire|Radisson Paulista|Radisson Pinheiros|Radisson Vila Ol\u00edmpia|Red Tatuap\u00e9|Residencial Alameda Apart Hotel|Residencial All Free Service",
+    "Residencial Andalus|Residencial Anglo Americano|Residencial Atrium Augusta|Residencial Avnu|Residencial Brasil|Residencial Capote Valente|Residencial Copan|Residencial Diseno",
+    "Residencial Electra|Residencial Exalt Ibirapuera|Residencial Ginza Plaza|Residencial Habitarte 1|Residencial Habitarte 2|Residencial Helbor Wide|Residencial Home Paulista|Residencial Ilha de Capri",
+    "Residencial Jfl125|Residencial Jml747|Residencial Link Home Augusta|Residencial Live & Lodge|Residencial Lounge 161|Residencial Macei\u00f3 88|Residencial Menara|Residencial Miami Plaza",
+    "Residencial Miami Wave|Residencial New York|Residencial Pamplona|Residencial Pu\u00e3|Residencial River One|Residencial Roof Garden|Residencial Seng|Residencial Setin Downtown Brigadeiro",
+    "Residencial Stay Aeroporto|Residencial Tib\u00e9rio|Residencial Universo Tatuap\u00e9 \u00d3rbita|Residencial V_Xchange|Residencial Vernissage Vila Ol\u00edmpia|Residencial Virg\u00edlio|Residencial Vision Brooklin|Residencial Viva Benx Lapa",
+    "Richilieu|Rio Hotel By Bourbon Curitiba Batel|Ritz|River Side|Roma Palace|Royal Campinas Anhanguera|Royal Campinas Contempor\u00e2neo|Royal Ibirapuera Park",
+    "Royal Vict\u00f3ria Place|Saint Charbel|Saint Charles|Saint Denis|Saint Exupery|Saint George|Saint Gothard|Saint James",
+    "Saint Lawrence|Saint Moritz|Saint Patrick Residence|Saint Paul|Saint Peter|Saint Regis|Saint Thomas|Santa M\u00f4nica",
+    "Santana Gold|S\u00e3o Paulo Su\u00edtes Service|Seed Gamaro|Sequoia Alphaville|Setin Downtown S\u00e3o Lu\u00eds|Slaviero Curitiba Shopping|Slaviero Downtown|Slaviero Guarulhos",
+    "Slaviero Ibirapuera|Slaviero Londrina|Slaviero Macei\u00f3|Slaviero Moema|Sleep Inn Guarulhos|Sleep Inn Manaus|Slim Campinas|Sol Alphaville",
+    "Soul Brooklin|Space Valley|Spazio Vitae|Stagium Studio|Staybridge Su\u00edtes|Stella Vega|Studio 155 Jeronimo|Studio Aimber\u00ea",
+    "Studio Alice Thom\u00e9|Studio Allure Moema|Studio Altius|Studio Ambience Vila Mariana|Studio Aquarela Bela Vista|Studio Arte Arquitetura Vila Clementino|Studio Atmosfera Brooklin|Studio Ayra Moema",
+    "Studio Bar\u00e3o Lofts|Studio Be Live Tatuap\u00e9|Studio Bela Vista|Studio Belint Bela Cintra|Studio Bella Vista Paulic\u00e9ia|Studio Belong Stay|Studio Benedito Pinheiros|Studio Boutique You Sergipe",
+    "Studio Brook By You|Studio Brooklyn|Studio Byway Vila Madalena|Studio Casa Jardins Ja\u00fa|Studio Chafil|Studio Charlie Houx Pinheiros|Studio Choice Roof Park Morumbi|Studio Co.next Liberdade",
+    "Studio Con Le Jardim|Studio Cyrela Atmosfera 360|Studio Cyrela For You Moema|Studio Cyrela For You Perdizes|Studio Diego Rivera|Studio Dna Paulistano|Studio do It Pinheiros|Studio Domy Vila Mariana",
+    "Studio E-Side Vila Madalena|Studio Esquina Pauliceia|Studio Esta\u00e7\u00e3o Gabriele|Studio Galeno65|Studio Geo Paulista|Studio Go Balkon|Studio Go Plato Perdizes|Studio Go Portugal",
+    "Studio Grand Square|Studio Guapor\u00e9|Studio Guararapes|Studio Haus Mitre Butant\u00e3|Studio Helbor Art Paulista|Studio Helbor Edition Vila Madalena|Studio Helbor To.liv Pinheiros|Studio Highlights Pinheiros",
+    "Studio Home Bela Cintra|Studio Horizon Para\u00edso|Studio Hpaulista|Studio Hub Alto da Boa Vista|Studio Hub Vila Madalena|Studio Hum Liberdade|Studio Hw|Studio Ibira For You",
+    "Studio Id Home & Lifestyle Jauaperi|Studio Id Home & Lifestyle Para\u00edso|Studio Id Ibirapuera|Studio Id Lisboa|Studio Is Moema|Studio Is Perdizes|Studio Jacques Pilon|Studio Jaguaribe",
+    "Studio Ja\u00fa 1894|Studio Jo\u00e3o Moura|Studio Joy Vila Clementino|Studio Joy Vila Mariana|Studio Klabin Paulista|Studio La Casa Brooklin|Studio Linea Tatuap\u00e9|Studio Lira Perdizes",
+    "Studio Living Faria Lima|Studio Living Full Vila Nova Concei\u00e7\u00e3o|Studio Mairin|Studio Max Invernada|Studio Meet Pinheiros|Studio Meridien Loft|Studio Metrocasa Paulista|Studio Metrocasa Rep\u00fablica",
+    "Studio Mirant Ibirapuera|Studio Mirante do Vale|Studio Mobi One Esta\u00e7\u00e3o Oscar Freire|Studio Mobi One Liberdade|Studio Mobi One Pinheiros|Studio Mode Perdizes|Studio Modern Butant\u00e3|Studio Moov Esta\u00e7\u00e3o Bras",
+    "Studio Movi Life Ii|Studio My One Esta\u00e7\u00e3o Campo Belo|Studio My One Vila Clementino|Studio Nex One Jo\u00e3o Cachoeira|Studio Next Bela Cintra|Studio Nik Paradiso|Studio Nik Paulista|Studio Nik Pinheiros",
+    "Studio Nik Sunset Paulista|Studio Nik Vila Mariana|Studio Notting Hill|Studio Nurban Vila Madalena|Studio Oca Moema|Studio Oliveira Dias|Studio On Alvorada|Studio On Augusta",
+    "Studio On Brooklin|Studio On Imar\u00e9s|Studio On Jurupis|Studio On Maracatins|Studio On Melo Alves|Studio On Vila Ol\u00edmpia|Studio Oy Frei Caneca|Studio Pamplona By Setin",
+    "Studio Parque Augusta|Studio Place Klabin Vie|Studio Pra\u00e7a Tatuap\u00e9|Studio Prisma Pinheiros|Studio Puq Perdizes|Studio Quaddra Butant\u00e3|Studio Raizes Premium Mooca|Studio River South",
+    "Studio Sky S House|Studio Sole Feel Free|Studio Sou Perdizes|Studio Soul Paulista|Studio Sp Code Paulista|Studio Sp Next Home|Studio Spazio Lume|Studio Stella Marina",
+    "Studio Suzano|Studio Terra\u00e7o Rep\u00fablica|Studio Terrae|Studio The Collection Madalena|Studio The Collection Paulista|Studio To Bee Free|Studio Today Augusta|Studio Today Faria Lima",
+    "Studio Unik By Tecnisa|Studio Uwin Brooklin|Studio Veritas Pinheiros|Studio Vila 11|Studio Vila 11 Bela Vista|Studio Vila 11 Jardins|Studio Vila Olimpia By Passarelli|Studio Villa Versace - Nr",
+    "Studio Vip Augusta|Studio Vitrali|Studio Viva Benx Casa do Ator|Studio Viva Benx Faria Lima|Studio Viva Benx Pinheiros|Studio Vn Alameda Campinas|Studio Vn Alameda Ja\u00fa|Studio Vn \u00c1lvaro Rodrigues",
+    "Studio Vn Alvorada|Studio Vn Apiac\u00e1s|Studio Vn Bela Cintra|Studio Vn Bom Retiro|Studio Vn Capote Valente|Studio Vn Cardoso de Melo|Studio Vn Casa do Ator|Studio Vn Consola\u00e7\u00e3o",
+    "Studio Vn Ferreira Lobo|Studio Vn Frei Caneca|Studio Vn Gomes de Carvalho|Studio Vn Humberto I|Studio Vn Jorge Tibiri\u00e7a|Studio Vn Melo Alves|Studio Vn Millennium Faria Lima|Studio Vn Nova Higien\u00f3polis",
+    "Studio Vn Oscar Freire|Studio Vn Quat\u00e1|Studio Vn Top\u00e1zio|Studio Vn Turiassu 1347|Studio Vn Turiassu 1473|Studio Vn Ueno|Studio Vn Vergueiro|Studio Vox Vila Nova",
+    "Studio Window Moema|Studio You Link Paulista|Studio You Sp Vila Mariana|Studio Z Cotovia|Studio Z Pinheiros|Summit Pinheiros|Sun Square Suites Hotel|Swan Tower Caxias do Sul",
+    "The First Full|The First Place|The Hub|The Palace|The Park Hall|The Pierre|The Plazza|The Premium Osasco",
+    "The Regent|The Sutton House|The Sweet London|The Time|The Town|The Twin Towers|The Universe|The World",
+    "Thera Faria Lima|Tifany|Tita Salzano|Transam\u00e9rica Bela Cintra|Transamerica Belo Horizonte|Transamerica Berrini|Transamerica Collection Porto Alegre|Transam\u00e9rica Congonhas",
+    "Transamerica Executive Sorocaba|Transam\u00e9rica Faria Lima|Transamerica Fit Campinas|Transamerica Fit Reta da Penha|Transamerica Fit Rio Verde|Transamerica Fit Villa Lobos|Transamerica Jardins|Transam\u00e9rica Na\u00e7\u00f5es Unidas",
+    "Transam\u00e9rica Nova Paulista|Transam\u00e9rica Prestige Recife|Transamerica Prime Batel|Transam\u00e9rica Ribeir\u00e3o Preto|Travel Inn Boulevard Riviera|Tryp Bras\u00edlia Na\u00e7\u00f5es|Tryp Higien\u00f3polis|Tryp Tatuap\u00e9",
+    "Tsue Bienal|Twin Towers The Duplex|Upscale|Urbanity Home|Urbano Duplex|Usa Moema|Usa Morumbi|Usa Vila Nova Concei\u00e7\u00e3o",
+    "V House Boutique|Variet\u00e1|Vertical Speciale Vila Ol\u00edmpia|Via Ibirapuera Home Stay|Via Paulista Home Stay|Vila Nova Concept|Vila Nova Luxury|Vila Nova One Appartments",
+    "Villaggio Ii|Viva Benx Vila Ol\u00edmpia|Vox Vila Ol\u00edmpia|W Residences S\u00e3o Paulo|Waldorf Service Flat|West Side|West Side Studios|Wish Moema",
+    "Wyndham Berrini|Wyndham Garden Convention Nortel|Wyndham Ibirapuera|Wyndham Olimpia|Wyndham Osasco|Wyndham Ribeir\u00e3o Preto|Wyndham Salvador Hangar Aeroporto|Wyndham S\u00e3o Paulo Paulista Hotel",
+    "Xtay Cais Rooftop|York Duplex|Zahle Jardins|Zip Brooklin"
+  ].join("|").split("|");
+  var REFS = {
+    "Stagium Studio": "657 666 3129 627 3192",
+    "Residencial Atrium Augusta": "19 32 33 34 35 36 37 38 44 3663 3664 3665 3666 3667 3668 3669 3670 3671 3672 3673 3674 3675 3676 3677 3678 3679 3680 3681 3682 3683 3684 3685 3686 3687 3688 3689 3690 3691 3692 3693 3694 3695 3696 3697 3698 3699 3700 3701 3702 3703 3704 3705 3706 3707 3708 3709 3710 3711 3712 3713 3714 3715 3716 3717 3718 3719 3720 3721 3722 3723 3724 3725 3726 3727 3728 3729 3730 3731 3732 3733 3734",
+    "New Studio": "9603 162 599 597",
+    "Morumbi Business": "8909 8899 8876 8874 8865 8868 8849 158",
+    "Moema Top Life": "5843",
+    "Jardim Metr\u00f3polis": "1722 1704 652",
+    "Green Place Flat": "10569 10544",
+    "The Universe": "12603",
+    "Studio Parque Augusta": "929",
+    "Spazio Vitae": "9862 491",
+    "S\u00e3o Paulo Su\u00edtes Service": "11464",
+    "Saint Charbel": "458",
+    "Qi Intelligence Flat": "13556",
+    "Poeta Drummond": "3597",
+    "Montecattini": "8949",
+    "Massis": "11639 11629",
+    "Live & Lodge": "13299",
+    "La Defense": "825 827 828 829",
+    "Interative": "1544",
+    "Choice Panamby": "8815",
+    "Champs Elys\u00e9es": "198",
+    "Moema Studio": "5758 5786",
+    "Nobile Suites Congonhas": "13786"
+  };
+  var SHOW = { 'Residencial Atrium Augusta': 'Atrium Augusta' };
+  var LISTA_URL = '/imoveis/locacao/sp/todas-as-cidades/';
+  var PREDIOS = (function () {
+    var out = [], i, nm, r, j;
+    for (i = 0; i < NOMES.length; i++) {
+      nm = NOMES[i];
+      r = REFS[nm] ? REFS[nm].split(' ') : [];
+      for (j = 0; j < r.length; j++) r[j] = 'GI' + r[j];
+      out.push({ n: SHOW[nm] || nm, a: SHOW[nm] ? nm : '', u: LISTA_URL, r: r });
+    }
+    return out;
+  })();
 
   function nz(s) {
     s = String(s || '');
@@ -426,7 +553,9 @@
     P + '.gi-nome-in:focus{outline:2px solid #0b1020;outline-offset:1px}',
     P + '.gi-nome-go{flex:none;height:56px;min-width:84px;padding:0 26px;border:0;border-radius:10px;background:linear-gradient(#e10000,#b00000);box-shadow:0 6px 16px rgba(201,0,0,.35);color:#fff;cursor:pointer;font:800 16px/1 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}',
     P + '.gi-nome-go:hover{background:linear-gradient(#f20000,#c40000)}',
-    P + '.gi-sug{list-style:none;margin:8px 0 0;padding:0;border:1px solid #e2e4ea;border-radius:6px;overflow:hidden}',
+    P + '.gi-sug{list-style:none;margin:8px 0 0;padding:0;border:1px solid #e2e4ea;border-radius:6px;overflow-y:auto;max-height:300px;-webkit-overflow-scrolling:touch}',
+    P + '.gi-sug li.off{color:#6b7080}',
+    P + '.gi-sug li.off small{font-style:italic}',
     P + '.gi-sug[hidden]{display:none}',
     P + '.gi-sug li{margin:0;padding:12px 14px;cursor:pointer;font:500 15px/1.3 Montserrat,Mulish,Arial,sans-serif;color:#0b1020;border-top:1px solid #eef0f4;display:flex;justify-content:space-between;gap:10px}',
     P + '.gi-sug li:first-child{border-top:0}',
@@ -655,27 +784,65 @@
     var go = box.querySelector('.gi-nome-go');
     var cur = [], idx = -1;
 
+    /* flats publicados no site agora (REFs lidos da lista de locacao); null = ainda nao lido, false = nao foi possivel ler */
+    var ATIVOS = null, ativosCbs = [], ativosBusy = false;
+    function carregaAtivos(cb) {
+      if (ATIVOS !== null) return cb();
+      ativosCbs.push(cb);
+      if (ativosBusy) return;
+      ativosBusy = true;
+      var x = new XMLHttpRequest();
+      x.open('GET', LISTA_URL + '?porpag=100', true);
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4) return;
+        var t = x.status === 200 ? x.responseText : '', re = /\/imovel\/[^"'\s<>]+\/(GI\d+)(?=["'\s<>?#])/g, m, o = {}, k = 0, f, i;
+        while ((m = re.exec(t))) { o[m[1]] = 1; k++; }
+        ATIVOS = k ? o : false;
+        f = ativosCbs.splice(0);
+        for (i = 0; i < f.length; i++) f[i]();
+      };
+      x.send();
+    }
+    function qtd(pr) {
+      if (!ATIVOS) return null;
+      var n = 0, i;
+      for (i = 0; i < pr.r.length; i++) if (ATIVOS[pr.r[i]]) n++;
+      return n;
+    }
+    if (!PREDIOS[0].k) {
+      for (var z = 0; z < PREDIOS.length; z++) PREDIOS[z].k = nz(PREDIOS[z].n + ' ' + PREDIOS[z].a);
+    }
+
     function render(q) {
-      var nq = nz(q), i;
-      cur = [];
+      var nq = nz(q), i, arr = [], sc, it;
       for (i = 0; i < PREDIOS.length; i++) {
-        if (!nq || nz(PREDIOS[i].n + ' ' + PREDIOS[i].a).indexOf(nq) > -1) cur.push(PREDIOS[i]);
+        if (nq && PREDIOS[i].k.indexOf(nq) < 0) continue;
+        sc = (qtd(PREDIOS[i]) ? 0 : 2) + (!nq || PREDIOS[i].k.indexOf(nq) === 0 ? 0 : 1);
+        arr.push({ p: PREDIOS[i], s: sc, i: i });
       }
+      arr.sort(function (a, b) { return a.s - b.s || a.i - b.i; });
+      cur = [];
       ul.innerHTML = '';
       idx = -1;
-      for (i = 0; i < cur.length; i++) {
+      var frag = document.createDocumentFragment();
+      for (i = 0; i < arr.length; i++) {
+        it = arr[i].p;
+        cur.push(it);
+        var n = qtd(it);
         var li = document.createElement('li');
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
         li.setAttribute('data-i', i);
+        if (n === 0) li.className = 'off';
         var a = document.createElement('span');
-        a.textContent = cur[i].n;
+        a.textContent = it.n;
         var s = document.createElement('small');
-        s.textContent = cur[i].r.length + (cur[i].r.length === 1 ? ' flat' : ' flats');
+        s.textContent = n === null ? '' : (n === 0 ? 'sem flats no momento' : n + (n === 1 ? ' flat' : ' flats'));
         li.appendChild(a);
         li.appendChild(s);
-        ul.appendChild(li);
+        frag.appendChild(li);
       }
+      ul.appendChild(frag);
       ul.hidden = !cur.length;
       inp.setAttribute('aria-expanded', cur.length ? 'true' : 'false');
       msg.hidden = true;
@@ -684,9 +851,29 @@
       var lis = ul.children, i;
       for (i = 0; i < lis.length; i++) lis[i].setAttribute('aria-selected', i === n ? 'true' : 'false');
       idx = n;
+      if (lis[n] && lis[n].scrollIntoView) lis[n].scrollIntoView({ block: 'nearest' });
+    }
+    function aviso(pr) {
+      msg.innerHTML = '';
+      var b = document.createElement('b');
+      b.textContent = pr.n;
+      msg.appendChild(b);
+      msg.appendChild(document.createTextNode(' est\u00e1 cadastrado, mas n\u00e3o h\u00e1 flat dispon\u00edvel para loca\u00e7\u00e3o neste momento. '));
+      var l = document.createElement('a');
+      l.href = LISTA_URL + '?porpag=100';
+      l.textContent = 'Ver os flats dispon\u00edveis';
+      l.style.cssText = 'color:#0b1020;text-decoration:underline;font-weight:600';
+      msg.appendChild(l);
+      msg.style.color = '#0b1020';
+      msg.hidden = false;
+      ul.hidden = true;
+      inp.setAttribute('aria-expanded', 'false');
     }
     function irPara(pr) {
-      location.href = pr.u + '?porpag=100&predio=' + slug(pr.n);
+      carregaAtivos(function () {
+        if (qtd(pr) === 0) return aviso(pr);
+        location.href = pr.u + '?porpag=100&predio=' + slug(pr.n);
+      });
     }
     function buscar() {
       var nq = nz(inp.value), i;
@@ -695,11 +882,15 @@
       render(inp.value);
       if (cur.length === 1) return irPara(cur[0]);
       if (!cur.length) {
-        msg.textContent = 'N\u00e3o encontramos esse pr\u00e9dio entre os an\u00fancios ativos. Tente outro nome ou use a busca acima.';
+        msg.textContent = 'N\u00e3o encontramos esse pr\u00e9dio. Tente outro nome ou use a busca acima.';
+        msg.style.color = '';
         msg.hidden = false;
       }
     }
-    inp.addEventListener('focus', function () { render(inp.value); });
+    inp.addEventListener('focus', function () {
+      render(inp.value);
+      carregaAtivos(function () { if (document.activeElement === inp) render(inp.value); });
+    });
     inp.addEventListener('input', function () { render(inp.value); });
     inp.addEventListener('keydown', function (e) {
       var k = e.key;
