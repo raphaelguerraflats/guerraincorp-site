@@ -98,9 +98,10 @@
         provider: { '@type': 'RealEstateAgent', '@id': O + '/#org', name: 'Guerra Incorp', url: O + '/', telephone: '+55 11 97403-1721' } };
       if (fotos.length) pag.image = fotos;
       if (valor) {
-        pag.offers = { '@type': 'Offer', price: valor, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: url,
+        var preco = total || valor;
+        pag.offers = { '@type': 'Offer', price: preco, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: url,
           businessFunction: 'http://purl.org/goodrelations/v1#' + (loc ? 'LeaseOut' : 'Sell') };
-        if (loc) pag.offers.priceSpecification = { '@type': 'UnitPriceSpecification', price: valor, priceCurrency: 'BRL', unitCode: 'MON' };
+        if (loc) pag.offers.priceSpecification = { '@type': 'UnitPriceSpecification', price: preco, priceCurrency: 'BRL', unitCode: 'MON' };
       }
       var velho = D.getElementById('gi-ld');
       if (velho) velho.parentNode.removeChild(velho);
@@ -132,6 +133,117 @@
     function depois() { setTimeout(rodar, 400); }
     if (D.readyState === 'complete') depois();
     else window.addEventListener('load', depois);
+  })();
+
+
+  /* ---------- cards de locacao: o valor mostrado e o PACOTE MENSAL (aluguel + condominio + IPTU) ----------
+     O card so traz o aluguel; condominio e IPTU vem da pagina do anuncio (lida so quando o card chega perto da tela,
+     com cache de 2 horas). Se faltar condominio ou IPTU no Nido, o card mantem o valor que o Nido enviou. */
+  (function () {
+    if (window.__giPk) return;
+    window.__giPk = 1;
+    var D = document, CH = 'giPk1', TTL = 2 * 60 * 60 * 1000, fila = [], ativos = 0, io = null, deb = 0;
+    var st = D.createElement('style');
+    st.appendChild(D.createTextNode(
+      '.gi-pk-wait{visibility:hidden}' +
+      '.gi-pkc{display:block;font-size:11px;line-height:1.25;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.92}'));
+    (D.head || D.documentElement).appendChild(st);
+    function nu(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')) || 0; }
+    function br(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function lerCache() { try { return JSON.parse(localStorage.getItem(CH) || '{}') || {}; } catch (e) { return {}; } }
+    function gravaCache(ref, cd, ip) {
+      try { var c = lerCache(); c[ref] = [cd, ip, +new Date()]; localStorage.setItem(CH, JSON.stringify(c)); } catch (e) { }
+    }
+    function acha(t) {
+      var c = />\s*([\d.,]+)\s*Condom/i.exec(t), i = />\s*([\d.,]+)\s*IPTU/i.exec(t);
+      return c && i ? { cd: nu(c[1]), ip: nu(i[1]) } : null;
+    }
+    function ler(url) {
+      return new Promise(function (ok) {
+        var ctl = window.AbortController ? new AbortController() : null;
+        fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+          if (!r.ok) return ok(null);
+          if (!r.body || !r.body.getReader || !window.TextDecoder) return r.text().then(function (t) { ok(acha(t)); }, function () { ok(null); });
+          var rd = r.body.getReader(), dec = new TextDecoder('utf-8'), buf = '';
+          (function pump() {
+            rd.read().then(function (x) {
+              if (x.done) return ok(acha(buf));
+              buf += dec.decode(x.value, { stream: true });
+              var res = acha(buf);
+              if (res) { if (ctl) ctl.abort(); return ok(res); }
+              pump();
+            }, function () { ok(null); });
+          })();
+        }, function () { ok(null); });
+      });
+    }
+    function mostra(it, cd, ip) {
+      if (it.feito) return;
+      it.feito = 1;
+      if (cd > 0 && ip > 0 && it.lo > 0) {
+        it.pr.innerHTML = '<small class="gi-pkc">Pacote mensal</small>R$ ' + br(it.lo + cd + ip);
+        it.pr.setAttribute('data-gi-pacote', '1');
+        if (it.pr.parentNode) it.pr.parentNode.title = 'Pacote mensal: aluguel + condom\u00ednio + IPTU';
+      }
+      it.pr.className = it.pr.className.replace(/\s*gi-pk-wait/g, '');
+    }
+    function roda(it, fim) {
+      var c = lerCache()[it.ref];
+      if (c && +new Date() - c[2] < TTL) { mostra(it, c[0], c[1]); return fim(); }
+      var cedo = setTimeout(function () { if (!it.feito) it.pr.className = it.pr.className.replace(/\s*gi-pk-wait/g, ''); }, 7000);
+      ler(it.url).then(function (r) {
+        clearTimeout(cedo);
+        if (r) { gravaCache(it.ref, r.cd, r.ip); mostra(it, r.cd, r.ip); }
+        else { it.pr.className = it.pr.className.replace(/\s*gi-pk-wait/g, ''); }
+        fim();
+      });
+    }
+    function proximo() {
+      while (ativos < 3 && fila.length) {
+        ativos++;
+        roda(fila.shift(), function () { ativos--; proximo(); });
+      }
+    }
+    function enfileira(it) { fila.push(it); proximo(); }
+    function item(card, linkSel, prSel, tagSel) {
+      if (card.getAttribute('data-gi-pk')) return;
+      var tg = card.querySelector(tagSel), pr = card.querySelector(prSel);
+      var a = linkSel ? card.querySelector(linkSel) : card;
+      if (!tg || !pr || !a || !/Loca/i.test(tg.textContent)) return;
+      var m = /R\$\s*([\d.,]+)/.exec(pr.textContent), rf = /\/(GI\d+)\/?$/.exec((a.getAttribute('href') || '').split('?')[0]);
+      card.setAttribute('data-gi-pk', '1');
+      if (!m || !rf) return;
+      var it = { pr: pr, lo: nu(m[1]), ref: rf[1], url: a.href.split('?')[0], feito: 0 };
+      pr.className += ' gi-pk-wait';
+      if (io) { card.__giIt = it; io.observe(card); } else enfileira(it);
+    }
+    function varre() {
+      try {
+        [].slice.call(D.querySelectorAll('.property-box-7')).forEach(function (c) { item(c, 'a[href*="/imovel/"]', '.price-box span', '.tag-2'); });
+        [].slice.call(D.querySelectorAll('a.gi-dc')).forEach(function (c) { item(c, null, '.gi-pr', '.gi-tg'); });
+      } catch (e) {
+        [].slice.call(D.querySelectorAll('.gi-pk-wait')).forEach(function (x) { x.className = x.className.replace(/\s*gi-pk-wait/g, ''); });
+        if (window.console) console.warn('gi-pacote', e);
+      }
+    }
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting || !e.target.__giIt) return;
+          var it = e.target.__giIt;
+          e.target.__giIt = null;
+          io.unobserve(e.target);
+          enfileira(it);
+        });
+      }, { rootMargin: '700px 0px' });
+    }
+    function agenda() { clearTimeout(deb); deb = setTimeout(varre, 150); }
+    function iniciar() {
+      varre();
+      if (window.MutationObserver && D.body) new MutationObserver(agenda).observe(D.body, { childList: true, subtree: true });
+    }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', iniciar);
+    else iniciar();
   })();
 
 
