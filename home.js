@@ -146,7 +146,11 @@
     var st = D.createElement('style');
     st.appendChild(D.createTextNode(
       '.gi-pk-wait{visibility:hidden}' +
-      '.gi-pkc{display:block;font-size:11px;line-height:1.25;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.92}'));
+      '.gi-pkc{display:block;font-size:11px;line-height:1.25;font-weight:500;letter-spacing:.08em;text-transform:uppercase}' +
+      '@keyframes giPkPulso{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
+      '[data-gi-pacote="1"]{display:inline-block;box-sizing:border-box;padding:6px 14px 7px;border-radius:5px;background:#c00000;box-shadow:0 3px 0 #800000;color:#fff !important;font-size:17px;font-weight:700;line-height:1.2;text-align:center;animation:giPkPulso 1s linear infinite}' +
+      '.price-box [data-gi-pacote="1"]{transform-origin:right bottom}' +
+      '@media(prefers-reduced-motion:reduce){[data-gi-pacote="1"]{animation:none}}'));
     (D.head || D.documentElement).appendChild(st);
     function nu(s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')) || 0; }
     function br(n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
