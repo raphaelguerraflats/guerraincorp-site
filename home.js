@@ -251,7 +251,7 @@
       h.innerHTML = '<h2>Flats que aceitam subloca\u00e7\u00e3o</h2>' +
         '<p>Im\u00f3veis cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato de loca\u00e7\u00e3o.</p>' +
         '<div class="gi-sub-st" role="status" aria-live="polite">Procurando os flats que aceitam subloca\u00e7\u00e3o...</div>' +
-        '<div class="gi-sub-ln"><a href="' + EXPLICA + '">Como funciona a subloca\u00e7\u00e3o</a><a href="/cadastrar">Seu flat aceita subloca\u00e7\u00e3o? Cadastre aqui</a></div>';
+        '<div class="gi-sub-ln"><a href="' + EXPLICA + '">Como funciona a subloca\u00e7\u00e3o</a><a href="/flats/locacao/sp/todas-as-cidades">Ver todos os flats para loca\u00e7\u00e3o</a></div>';
       col.insertBefore(h, col.firstChild);
       var st = h.querySelector('.gi-sub-st');
 
@@ -286,11 +286,11 @@
         } else if (ok) {
           st.textContent = ok === 1 ? '1 flat aceita subloca\u00e7\u00e3o' : ok + ' flats aceitam subloca\u00e7\u00e3o';
         } else {
-          st.textContent = erros ? 'N\u00e3o foi poss\u00edvel verificar agora. Atualize a p\u00e1gina em instantes.' : 'No momento nenhum flat est\u00e1 marcado para subloca\u00e7\u00e3o. Seu flat aceita? Cadastre-o ou fale com a Guerra Incorp.';
+          st.textContent = erros ? 'N\u00e3o foi poss\u00edvel verificar agora. Atualize a p\u00e1gina em instantes.' : 'No momento nenhum flat est\u00e1 liberado para subloca\u00e7\u00e3o. Fale com a Guerra Incorp para saber das novidades.';
           if (!erros && !D.querySelector('.gi-sub-vz')) {
             var v = D.createElement('div');
             v.className = 'gi-sub-vz';
-            v.innerHTML = '<a class="gi-sub-btn" href="/cadastrar">Cadastrar meu flat</a>';
+            v.innerHTML = '<a class="gi-sub-btn" href="https://wa.me/5511974031721?text=Ol%C3%A1!%20Quero%20alugar%20um%20flat%20para%20subloca%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar com a Guerra Incorp</a>';
             row.parentNode.insertBefore(v, row);
           }
         }
