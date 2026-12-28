@@ -143,7 +143,7 @@
         '.gi-sub-top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 6px}' +
         '.gi-sub-top svg{width:68px;height:68px}' +
         '.gi-sub-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}' +
-        '.gi-sub-chips b{padding:6px 14px;border:1px solid rgba(255,255,255,.55);border-radius:20px;background:rgba(255,255,255,.14);font-size:13px;font-weight:800;letter-spacing:.02em}' +
+        '.gi-sub-chips b{padding:8px 18px;border:1px solid rgba(255,255,255,.7);border-radius:22px;background:rgba(255,255,255,.18);font-size:16px;font-weight:800;letter-spacing:.02em}' +
         '.gi-sub-body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 20px 26px;text-align:center}' +
         '.gi-sub-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#bfdcff}' +
         '.gi-sub-body strong{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:.03em}' +
@@ -252,38 +252,53 @@
         var a = w.querySelector('a[href*="/imovel/"]');
         return a ? { w: w, u: a.getAttribute('href') } : null;
       }).filter(Boolean);
-      var cache = {};
-      try { var c = JSON.parse(sessionStorage.getItem('giSubV1') || 'null'); if (c && Date.now() - c.t < 600000) cache = c.m || {}; } catch (e) {}
-      function salva() { try { sessionStorage.setItem('giSubV1', JSON.stringify({ t: Date.now(), m: cache })); } catch (e) {} }
-
-      var ok = 0, feitos = 0, erros = 0, i = 0, total = cards.length;
-      function fim() {
-        salva();
-        if (ok) {
+      /* memoria do navegador: mostra na hora o que ja se sabe e confere de novo em segundo plano */
+      var cache = {}, agora = Date.now();
+      try { cache = (JSON.parse(localStorage.getItem('giSubV2') || '{}') || {}).m || {}; } catch (e) {}
+      function salva() {
+        var m = {};
+        cards.forEach(function (c) { if (cache[c.u]) m[c.u] = cache[c.u]; });
+        try { localStorage.setItem('giSubV2', JSON.stringify({ m: m })); } catch (e) {}
+      }
+      function marca(c, v) {
+        var tem = c.w.className.indexOf('gi-sub-ok') > -1;
+        if (v && !tem) c.w.className += ' gi-sub-ok';
+        if (!v && tem) c.w.className = c.w.className.replace(/\s*gi-sub-ok/g, '');
+      }
+      function conta() { return cards.filter(function (c) { return c.w.className.indexOf('gi-sub-ok') > -1; }).length; }
+      var feitos = 0, erros = 0, i = 0, total = cards.length, fila = [];
+      cards.forEach(function (c) {
+        var e = cache[c.u];
+        if (e && e[1]) marca(c, true);
+        if (e && agora - e[0] < 300000) feitos++; else fila.push(c);
+      });
+      function texto() {
+        var ok = conta();
+        if (feitos < total) {
+          st.textContent = (ok ? ok + (ok === 1 ? ' flat encontrado' : ' flats encontrados') + ' \u00b7 ' : '') + 'verificando ' + feitos + ' de ' + total + '...';
+        } else if (ok) {
           st.textContent = ok === 1 ? '1 flat aceita subloca\u00e7\u00e3o' : ok + ' flats aceitam subloca\u00e7\u00e3o';
-          return;
-        }
-        st.textContent = erros ? 'N\u00e3o foi poss\u00edvel verificar agora. Atualize a p\u00e1gina em instantes.' : 'No momento nenhum flat est\u00e1 marcado para subloca\u00e7\u00e3o. Seu flat aceita? Cadastre-o ou fale com a Guerra Incorp.';
-        if (!erros) {
-          var v = D.createElement('div');
-          v.className = 'gi-sub-vz';
-          v.innerHTML = '<a class="gi-sub-btn" href="/cadastrar">Cadastrar meu flat</a>';
-          row.parentNode.insertBefore(v, row);
+        } else {
+          st.textContent = erros ? 'N\u00e3o foi poss\u00edvel verificar agora. Atualize a p\u00e1gina em instantes.' : 'No momento nenhum flat est\u00e1 marcado para subloca\u00e7\u00e3o. Seu flat aceita? Cadastre-o ou fale com a Guerra Incorp.';
+          if (!erros && !D.querySelector('.gi-sub-vz')) {
+            var v = D.createElement('div');
+            v.className = 'gi-sub-vz';
+            v.innerHTML = '<a class="gi-sub-btn" href="/cadastrar">Cadastrar meu flat</a>';
+            row.parentNode.insertBefore(v, row);
+          }
         }
       }
-      function mostra(c) { c.w.className += ' gi-sub-ok'; ok++; st.textContent = ok + (ok === 1 ? ' flat encontrado' : ' flats encontrados') + (feitos < total ? ' (verificando...)' : ''); }
       function um() {
-        if (i >= total) return;
-        var c = cards[i++];
-        if (c.u in cache) { feitos++; if (cache[c.u]) mostra(c); if (feitos === total) fim(); else um(); return; }
+        if (i >= fila.length) return;
+        var c = fila[i++];
         fetch(c.u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
           var a = aceita(t);
-          cache[c.u] = a ? 1 : 0;
-          feitos++;
-          if (a) mostra(c);
-        }).catch(function () { erros++; feitos++; }).then(function () { if (feitos === total) fim(); else um(); });
+          cache[c.u] = [Date.now(), a ? 1 : 0];
+          marca(c, a);
+        }).catch(function () { erros++; }).then(function () { feitos++; texto(); if (feitos === total) salva(); um(); });
       }
-      if (!total) { fim(); return; }
+      texto();
+      if (feitos === total) { salva(); return; }
       for (var k = 0; k < 6; k++) um();
     }
 
