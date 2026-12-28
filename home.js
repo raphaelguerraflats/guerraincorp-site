@@ -135,7 +135,7 @@
       s.textContent =
         '@keyframes gi-sub-pulse{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
         '#main-header-2 .navbar-nav .nav-item a.nav-link.gi-sub-nav,#main-header-2 .navbar-nav .nav-item a.nav-link.gi-sub-nav:hover,html body .navbar-nav .nav-item a.nav-link.gi-sub-nav{display:inline-block;padding:8px 14px!important;margin:12px 6px!important;line-height:19px!important;border-radius:5px;background:#1565c0;box-shadow:0 2px 0 #0d3f80;color:#fff!important;animation:gi-sub-pulse 1s linear infinite}' +
-        'a.gi-sub-btn{display:inline-block;max-width:100%;box-sizing:border-box;padding:13px 24px;border-radius:6px;background:linear-gradient(#e10000,#b00000);box-shadow:0 3px 0 #800000,0 8px 20px rgba(201,0,0,.28);color:#fff!important;font:800 14px/1.25 Roboto,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none!important;text-align:center;animation:gi-sub-pulse 1s linear infinite}' +
+        'a.gi-sub-btn{display:inline-block;max-width:100%;box-sizing:border-box;padding:13px 24px;border-radius:6px;background:linear-gradient(#e10000,#b00000);box-shadow:0 3px 0 #800000,0 8px 20px rgba(201,0,0,.28);color:#fff!important;font:800 14px/1.25 Roboto,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;text-align:center;animation:gi-sub-pulse 1s linear infinite}' +
         '.gi-sub-btnbox{margin:22px 0;text-align:center}' +
         '.gi-dg .gi-sub{order:2}.gi-dg .gi-cta2{order:3}' +
         '.gi-dc.gi-sub{justify-content:space-between;padding:0;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.26),transparent 42%),radial-gradient(circle at 8% 96%,rgba(43,139,227,.6),transparent 52%),linear-gradient(150deg,#082a63,#1565c0 60%,#2b8be3);border-color:#0d3f80;color:#fff}' +
@@ -143,20 +143,20 @@
         '.gi-sub-top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 6px}' +
         '.gi-sub-top svg{box-sizing:border-box;width:84px;height:84px;padding:16px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 0 9px rgba(255,255,255,.07)}' +
         '.gi-sub-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}' +
-        '.gi-sub-chips b{padding:8px 18px;border-radius:22px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.22);color:#0a3578;font-size:16px;font-weight:800;letter-spacing:.01em}.gi-sub-mais{font-size:12px;color:#cfe5ff}' +
+        '.gi-sub-chips b{padding:8px 18px;border-radius:22px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.22);color:#0a3578;font-size:16px;font-weight:800;letter-spacing:normal}.gi-sub-mais{font-size:13px;color:#cfe5ff}' +
         '.gi-sub-body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 20px 26px;text-align:center}' +
-        '.gi-sub-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#bfdcff}' +
-        '.gi-sub-body strong{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:.03em}' +
-        '.gi-sub-tx{font-size:14px;line-height:1.45;color:#e6f1ff}' +
+        '.gi-sub-k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#bfdcff}' +
+        '.gi-dc.gi-sub,.gi-dc.gi-sub *{font-family:Roboto,Arial,sans-serif}.gi-sub-body strong{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:normal}' +
+        '.gi-sub-tx{font-size:16px;line-height:1.4;font-weight:400;color:#e6f1ff}' +
         '.gi-sub-body i{margin-top:8px;padding:14px 24px;border-radius:10px;background:linear-gradient(#e10000,#b00000);font-size:14px;font-style:normal;font-weight:800;letter-spacing:.06em;box-shadow:0 8px 22px rgba(201,0,0,.4);animation:gi-sub-pulse 1s linear infinite}' +
         'html.gi-subg .properties-list-rightside .col-lg-8>.option-bar,html.gi-subg .properties-list-rightside .col-lg-8>.subtitle,html.gi-subg .properties-list-rightside .col-lg-8>.pagination-box{display:none!important}' +
         'html.gi-subg .properties-list-rightside .col-lg-8>.row>div{display:none}' +
         'html.gi-subg .properties-list-rightside .col-lg-8>.row>div.gi-sub-ok{display:block}' +
-        '.gi-subh{margin:0 0 22px;padding:20px 22px;border-left:4px solid #1565c0;background:#eef4fc;color:#0b1020;font-family:Roboto,Arial,sans-serif}' +
-        '.gi-subh h2{margin:0 0 8px;font-size:24px;line-height:1.2;font-weight:700;color:#0a3578}' +
-        '.gi-subh p{margin:0 0 10px;font-size:15px;line-height:24px;color:#333}' +
-        '.gi-sub-st{margin:0 0 12px;font-size:15px;font-weight:700;color:#0a3578}' +
-        '.gi-sub-ln a{display:inline-block;margin:0 16px 4px 0;font-size:14px;font-weight:700;color:#1565c0;text-decoration:underline}' +
+        '.gi-subh,.gi-subh *{font-family:Roboto,Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}.gi-subh{margin:0 0 22px;padding:20px 22px;border-left:4px solid #1565c0;background:#eef4fc;color:#535353}' +
+        '.gi-subh h2{margin:0 0 10px;font-size:22px;line-height:1.25;font-weight:500;color:#37404d}' +
+        '.gi-subh p{margin:0 0 10px;font-size:15px;line-height:24px;font-weight:400;color:#535353}' +
+        '.gi-sub-st{margin:0 0 12px;font-size:15px;font-weight:500;color:#37404d}' +
+        '.gi-sub-ln a{display:inline-block;margin:0 16px 4px 0;font-size:15px;font-weight:500;color:#1565c0;text-decoration:underline}' +
         '.gi-sub-vz{margin:0 0 22px;text-align:center}' +
         '@media (max-width:575px){.gi-sub-body strong{font-size:23px}a.gi-sub-btn{display:block}}' +
         '@media (prefers-reduced-motion:reduce){html body .navbar-nav .nav-item a.nav-link.gi-sub-nav,a.gi-sub-btn,.gi-sub-body i{animation:none!important}}';
@@ -242,7 +242,7 @@
       var h = D.createElement('div');
       h.className = 'gi-subh';
       h.innerHTML = '<h2>Flats que aceitam subloca\u00e7\u00e3o</h2>' +
-        '<p>Im\u00f3veis cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato de loca\u00e7\u00e3o. Nos termos do art. 13 da Lei do Inquilinato (Lei 8.245/1991), a subloca\u00e7\u00e3o depende do consentimento pr\u00e9vio e escrito do locador, e o condom\u00ednio pode ter regras pr\u00f3prias.</p>' +
+        '<p>Im\u00f3veis cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato de loca\u00e7\u00e3o.</p>' +
         '<div class="gi-sub-st" role="status" aria-live="polite">Procurando os flats que aceitam subloca\u00e7\u00e3o...</div>' +
         '<div class="gi-sub-ln"><a href="' + EXPLICA + '">Como funciona a subloca\u00e7\u00e3o</a><a href="/cadastrar">Seu flat aceita subloca\u00e7\u00e3o? Cadastre aqui</a></div>';
       col.insertBefore(h, col.firstChild);
