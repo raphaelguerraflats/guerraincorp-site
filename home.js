@@ -138,8 +138,15 @@
         'a.gi-sub-btn{display:inline-block;max-width:100%;box-sizing:border-box;padding:13px 24px;border-radius:6px;background:linear-gradient(#e10000,#b00000);box-shadow:0 3px 0 #800000,0 8px 20px rgba(201,0,0,.28);color:#fff!important;font:800 14px/1.25 Roboto,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;text-align:center;animation:gi-sub-pulse 1s linear infinite}' +
         '.gi-sub-btnbox{margin:22px 0;text-align:center}' +
         '.gi-dg .gi-sub{order:2}.gi-dg .gi-cta2{order:3}' +
-        '.gi-dc.gi-sub{justify-content:space-between;padding:0;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.26),transparent 42%),radial-gradient(circle at 8% 96%,rgba(43,139,227,.6),transparent 52%),linear-gradient(150deg,#082a63,#1565c0 60%,#2b8be3);border-color:#0d3f80;color:#fff}' +
+        '.gi-dc.gi-sub{position:relative;overflow:hidden;justify-content:space-between;padding:0;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.26),transparent 42%),radial-gradient(circle at 8% 96%,rgba(43,139,227,.6),transparent 52%),linear-gradient(150deg,#082a63,#1565c0 60%,#2b8be3);border-color:#0d3f80;color:#fff}' +
         '.gi-dc.gi-sub:hover{color:#fff}' +
+        '.gi-sub-bg{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0}' +
+        '.gi-sub-bg svg{position:absolute;width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.22}' +
+        '.gi-sub-bg svg:nth-child(1){top:8px;left:10px;transform:rotate(-14deg)}.gi-sub-bg svg:nth-child(2){top:14px;right:12px;width:46px;height:46px;transform:rotate(12deg)}' +
+        '.gi-sub-bg svg:nth-child(3){top:112px;left:6px;width:34px;height:34px;transform:rotate(10deg)}.gi-sub-bg svg:nth-child(4){top:120px;right:8px;width:36px;height:36px;transform:rotate(-10deg)}' +
+        '.gi-sub-bg svg:nth-child(5){bottom:70px;left:14px;width:44px;height:44px;transform:rotate(-8deg)}.gi-sub-bg svg:nth-child(6){bottom:64px;right:16px;width:42px;height:42px;transform:rotate(14deg)}' +
+        '.gi-sub-bg svg:nth-child(7){bottom:10px;left:42%;width:30px;height:30px}.gi-sub-bg svg:nth-child(8){top:64px;left:46%;width:26px;height:26px;opacity:.16}' +
+        '.gi-dc.gi-sub .gi-sub-top,.gi-dc.gi-sub .gi-sub-body{position:relative;z-index:1}' +
         '.gi-sub-top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 6px}' +
         '.gi-sub-top svg{box-sizing:border-box;width:84px;height:84px;padding:16px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 0 9px rgba(255,255,255,.07)}' +
         '.gi-sub-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}' +
@@ -191,6 +198,7 @@
       a.href = GRADE;
       a.setAttribute('aria-label', 'Flats que aceitam subloca\u00e7\u00e3o para Airbnb e Booking');
       a.innerHTML =
+        '<span class="gi-sub-bg" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><svg viewBox="0 0 24 24"><path d="M3 19V7M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.7"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/></svg></span>' +
         '<span class="gi-sub-top">' +
         '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 30 32 9l25 21"/><path d="M13 27v27h38V27"/><circle cx="26" cy="40" r="5"/><path d="M31 40h15M41 40v6M46 40v4"/></svg>' +
         '<span class="gi-sub-chips"><b>Airbnb</b><b>Booking</b><b>VRBO</b></span><span class="gi-sub-mais">e outras plataformas de hospedagem</span></span>' +
