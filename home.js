@@ -31,7 +31,7 @@
         '.gi-faq{margin:0 0 10px;background:transparent}' +
         '.gi-faq>summary{list-style:none;cursor:pointer;position:relative;padding:10px 44px 10px 20px;background:#f7f9fb;color:#000;transition:background-color .4s,color .4s}' +
         '.gi-faq>summary::-webkit-details-marker{display:none}' +
-        '.gi-faq>summary h3{margin:0!important;padding:0!important;font-size:14px;line-height:20px;font-weight:700;letter-spacing:normal;color:inherit;text-transform:none}' +
+        '.gi-faq>summary h3{margin:0!important;padding:0!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;font-family:inherit!important;letter-spacing:normal;color:inherit;text-transform:none}' +
         '.gi-faq>summary::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .4s}' +
         '.gi-faq[open]>summary{background:#212121;color:#b7915b}' +
         '.gi-faq[open]>summary::after{margin-top:-1px;transform:rotate(225deg)}' +
