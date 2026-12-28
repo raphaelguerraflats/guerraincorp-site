@@ -141,11 +141,11 @@
         '.gi-dc.gi-sub{position:relative;overflow:hidden;justify-content:space-between;padding:0;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.26),transparent 42%),radial-gradient(circle at 8% 96%,rgba(43,139,227,.6),transparent 52%),linear-gradient(150deg,#082a63,#1565c0 60%,#2b8be3);border-color:#0d3f80;color:#fff}' +
         '.gi-dc.gi-sub:hover{color:#fff}' +
         '.gi-sub-bg{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0}' +
-        '.gi-sub-bg svg{position:absolute;width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.22}' +
+        '.gi-sub-bg svg{position:absolute;width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.4}' +
         '.gi-sub-bg svg:nth-child(1){top:8px;left:10px;transform:rotate(-14deg)}.gi-sub-bg svg:nth-child(2){top:14px;right:12px;width:46px;height:46px;transform:rotate(12deg)}' +
         '.gi-sub-bg svg:nth-child(3){top:112px;left:6px;width:34px;height:34px;transform:rotate(10deg)}.gi-sub-bg svg:nth-child(4){top:120px;right:8px;width:36px;height:36px;transform:rotate(-10deg)}' +
         '.gi-sub-bg svg:nth-child(5){bottom:70px;left:14px;width:44px;height:44px;transform:rotate(-8deg)}.gi-sub-bg svg:nth-child(6){bottom:64px;right:16px;width:42px;height:42px;transform:rotate(14deg)}' +
-        '.gi-sub-bg svg:nth-child(7){bottom:10px;left:42%;width:30px;height:30px}.gi-sub-bg svg:nth-child(8){top:64px;left:46%;width:26px;height:26px;opacity:.16}' +
+        '.gi-sub-bg svg:nth-child(7){bottom:10px;left:42%;width:30px;height:30px}.gi-sub-bg svg:nth-child(8){top:64px;left:46%;width:26px;height:26px;opacity:.3}' +
         '.gi-dc.gi-sub .gi-sub-top,.gi-dc.gi-sub .gi-sub-body{position:relative;z-index:1}' +
         '.gi-sub-top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 6px}' +
         '.gi-sub-top svg{box-sizing:border-box;width:84px;height:84px;padding:16px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 0 9px rgba(255,255,255,.07)}' +
@@ -290,7 +290,7 @@
           if (!erros && !D.querySelector('.gi-sub-vz')) {
             var v = D.createElement('div');
             v.className = 'gi-sub-vz';
-            v.innerHTML = '<a class="gi-sub-btn" href="https://wa.me/5511974031721?text=Ol%C3%A1!%20Quero%20alugar%20um%20flat%20para%20subloca%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar com a Guerra Incorp</a>';
+            v.innerHTML = '<a class="gi-sub-btn" href="https://wa.me/5511974031721?text=Ol%C3%A1!%20Quero%20alugar%20um%20flat%20para%20subloca%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero alugar</a>';
             row.parentNode.insertBefore(v, row);
           }
         }
