@@ -213,8 +213,6 @@
         d.innerHTML = '<a class="gi-sub-btn" href="' + GRADE_H + '">Ver os flats que aceitam subloca\u00e7\u00e3o</a>';
         return d;
       }
-      var ps = [].slice.call(box.children).filter(function (k) { return k.tagName === 'P' && norm(k.textContent); });
-      if (ps[0]) ps[0].parentNode.insertBefore(mk(), ps[0].nextSibling);
       box.appendChild(mk());
       box.setAttribute('data-gi-subcta', '1');
     }
