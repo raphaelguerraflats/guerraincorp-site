@@ -96,7 +96,7 @@
       if (ul.getAttribute('data-gi-tip')) return true;
       css();
       ul.innerHTML = TIPOS.map(function (t, k) {
-        return '<li><a href="' + t[1] + '"' + (k === 3 ? ' class="gi-tip-sub"' : '') + '>' + t[0] + '</a></li>';
+        return '<li><a href="' + (k === 3 ? '/flats/locacao/sp/todas-as-cidades?sublocacao=1&amp;porpag=100' : t[1]) + '"' + (k === 3 ? ' class="gi-tip-sub"' : '') + '>' + t[0] + '</a></li>';
       }).join('');
       ul.setAttribute('data-gi-tip', '1');
       return true;
@@ -110,6 +110,190 @@
 
     ready(function () { faq(); vigiarRodape(); });
     window.__giTipRun = function () { faq(); return rodape(); };
+  })();
+
+  /* ---------- SUBLOCACAO: botao azul pulsante no menu, grade filtrada pela caracteristica SUBLOCACAO, banner na home e CTA vermelho ---------- */
+  (function () {
+    var D = document, path = location.pathname.replace(/\/+$/, '') || '/';
+    if (window.__giSub) return;
+    window.__giSub = 1;
+    var GRADE = '/flats/locacao/sp/todas-as-cidades?sublocacao=1&porpag=100';
+    var GRADE_H = GRADE.replace(/&/g, '&amp;');
+    var EXPLICA = '/extra/sublocacao/210';
+    var RE = /subloca[c\u00e7][a\u00e3]o/i;
+    var NA_GRADE = /^\/flats\/locacao\//.test(path) && /[?&]sublocacao=1(&|$)/.test(location.search);
+    var HOME = path === '/' || path === '/index.php' || path === '/index.html';
+    function ready(fn) { if (D.readyState !== 'loading') fn(); else D.addEventListener('DOMContentLoaded', fn); }
+    function norm(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+
+    if (NA_GRADE) D.documentElement.className += ' gi-subg';
+
+    function css() {
+      if (D.getElementById('gi-sub-css')) return;
+      var s = D.createElement('style');
+      s.id = 'gi-sub-css';
+      s.textContent =
+        '@keyframes gi-sub-pulse{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
+        '#main-header-2 .navbar-nav .nav-item a.nav-link.gi-sub-nav,#main-header-2 .navbar-nav .nav-item a.nav-link.gi-sub-nav:hover,html body .navbar-nav .nav-item a.nav-link.gi-sub-nav{display:inline-block;padding:8px 14px!important;margin:12px 6px!important;line-height:19px!important;border-radius:5px;background:#1565c0;box-shadow:0 2px 0 #0d3f80;color:#fff!important;animation:gi-sub-pulse 1s linear infinite}' +
+        'a.gi-sub-btn{display:inline-block;max-width:100%;box-sizing:border-box;padding:13px 24px;border-radius:6px;background:linear-gradient(#e10000,#b00000);box-shadow:0 3px 0 #800000,0 8px 20px rgba(201,0,0,.28);color:#fff!important;font:800 14px/1.25 Roboto,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none!important;text-align:center;animation:gi-sub-pulse 1s linear infinite}' +
+        '.gi-sub-btnbox{margin:22px 0;text-align:center}' +
+        '.gi-dg .gi-sub{order:2}.gi-dg .gi-cta2{order:3}' +
+        '.gi-dc.gi-sub{justify-content:space-between;padding:0;background:linear-gradient(150deg,#0a3578,#1565c0 58%,#2b8be3);border-color:#0d3f80;color:#fff}' +
+        '.gi-dc.gi-sub:hover{color:#fff}' +
+        '.gi-sub-top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 6px}' +
+        '.gi-sub-top svg{width:68px;height:68px}' +
+        '.gi-sub-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}' +
+        '.gi-sub-chips b{padding:6px 14px;border:1px solid rgba(255,255,255,.55);border-radius:20px;background:rgba(255,255,255,.14);font-size:13px;font-weight:800;letter-spacing:.02em}' +
+        '.gi-sub-body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 20px 26px;text-align:center}' +
+        '.gi-sub-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#bfdcff}' +
+        '.gi-sub-body strong{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:.03em}' +
+        '.gi-sub-tx{font-size:14px;line-height:1.45;color:#e6f1ff}' +
+        '.gi-sub-body i{margin-top:8px;padding:14px 24px;border-radius:10px;background:linear-gradient(#e10000,#b00000);font-size:14px;font-style:normal;font-weight:800;letter-spacing:.06em;box-shadow:0 8px 22px rgba(201,0,0,.4);animation:gi-sub-pulse 1s linear infinite}' +
+        'html.gi-subg .properties-list-rightside .col-lg-8>.option-bar,html.gi-subg .properties-list-rightside .col-lg-8>.subtitle,html.gi-subg .properties-list-rightside .col-lg-8>.pagination-box{display:none!important}' +
+        'html.gi-subg .properties-list-rightside .col-lg-8>.row>div{display:none}' +
+        'html.gi-subg .properties-list-rightside .col-lg-8>.row>div.gi-sub-ok{display:block}' +
+        '.gi-subh{margin:0 0 22px;padding:20px 22px;border-left:4px solid #1565c0;background:#eef4fc;color:#0b1020;font-family:Roboto,Arial,sans-serif}' +
+        '.gi-subh h2{margin:0 0 8px;font-size:24px;line-height:1.2;font-weight:700;color:#0a3578}' +
+        '.gi-subh p{margin:0 0 10px;font-size:15px;line-height:24px;color:#333}' +
+        '.gi-sub-st{margin:0 0 12px;font-size:15px;font-weight:700;color:#0a3578}' +
+        '.gi-sub-ln a{display:inline-block;margin:0 16px 4px 0;font-size:14px;font-weight:700;color:#1565c0;text-decoration:underline}' +
+        '.gi-sub-vz{margin:0 0 22px;text-align:center}' +
+        '@media (max-width:575px){.gi-sub-body strong{font-size:23px}a.gi-sub-btn{display:block}}' +
+        '@media (prefers-reduced-motion:reduce){html body .navbar-nav .nav-item a.nav-link.gi-sub-nav,a.gi-sub-btn,.gi-sub-body i{animation:none!important}}';
+      D.head.appendChild(s);
+    }
+
+    /* menu superior: SUBLOCACAO entre "Buscar Imovel" e "Cadastre seu Imovel" */
+    function menu() {
+      var ul = D.querySelector('ul.navbar-nav');
+      if (!ul) return false;
+      if (ul.querySelector('.gi-sub-nav')) return true;
+      var alvo = [].slice.call(ul.children).filter(function (x) { return /cadastre/i.test(x.textContent); })[0];
+      if (!alvo) return false;
+      css();
+      var li = D.createElement('li');
+      li.className = 'nav-item';
+      li.innerHTML = '<a class="nav-link gi-sub-nav" href="' + GRADE_H + '">Subloca\u00e7\u00e3o</a>';
+      ul.insertBefore(li, alvo);
+      return true;
+    }
+
+    /* vitrine da home: banner no meio, "Veja todos os imoveis" vai para a direita */
+    function banner() {
+      if (!HOME) return true;
+      var dg = D.querySelector('.gi-dg');
+      if (!dg) return false;
+      if (dg.querySelector('.gi-sub')) return true;
+      css();
+      var a = D.createElement('a');
+      a.className = 'gi-dc gi-sub';
+      a.href = GRADE;
+      a.setAttribute('aria-label', 'Flats que aceitam subloca\u00e7\u00e3o para Airbnb e Booking');
+      a.innerHTML =
+        '<span class="gi-sub-top">' +
+        '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 30 32 9l25 21"/><path d="M13 27v27h38V27"/><circle cx="26" cy="40" r="5"/><path d="M31 40h15M41 40v6M46 40v4"/></svg>' +
+        '<span class="gi-sub-chips"><b>Airbnb</b><b>Booking</b><b>VRBO</b></span></span>' +
+        '<span class="gi-sub-body"><span class="gi-sub-k">Para quem aluga por temporada</span><strong>SUBLOCA\u00c7\u00c3O</strong>' +
+        '<span class="gi-sub-tx">Flats cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato.</span>' +
+        '<i>VER FLATS</i></span>';
+      var cta = dg.querySelector('.gi-cta2');
+      dg.insertBefore(a, cta || null);
+      return true;
+    }
+
+    /* pagina explicativa: botao vermelho pulsante que leva para a grade */
+    function explica() {
+      if (path !== EXPLICA) return;
+      var box = D.querySelector('.about-info');
+      if (!box || box.getAttribute('data-gi-subcta')) return;
+      css();
+      function mk() {
+        var d = D.createElement('div');
+        d.className = 'gi-sub-btnbox';
+        d.innerHTML = '<a class="gi-sub-btn" href="' + GRADE_H + '">Ver os flats que aceitam subloca\u00e7\u00e3o</a>';
+        return d;
+      }
+      var ps = [].slice.call(box.children).filter(function (k) { return k.tagName === 'P' && norm(k.textContent); });
+      if (ps[0]) ps[0].parentNode.insertBefore(mk(), ps[0].nextSibling);
+      box.appendChild(mk());
+      box.setAttribute('data-gi-subcta', '1');
+    }
+
+    /* grade: a lista de flats para locacao, so com os que tem a caracteristica SUBLOCACAO */
+    function aceita(html) {
+      var d = new DOMParser().parseFromString(html, 'text/html');
+      return [].slice.call(d.querySelectorAll('h2,h3,h4')).some(function (h) {
+        if (!/^caracter[i\u00ed]sticas do im/i.test(norm(h.textContent))) return false;
+        var b = h.parentElement;
+        return !!b && RE.test(norm(b.textContent));
+      });
+    }
+    function grade() {
+      if (!NA_GRADE) return;
+      if (!/[?&]porpag=/.test(location.search)) { location.replace(path + '?sublocacao=1&porpag=100'); return; }
+      var col = D.querySelector('.properties-list-rightside .col-lg-8');
+      var row = col && col.querySelector(':scope > .row');
+      if (!col || !row) return;
+      css();
+      D.title = 'Flats que aceitam subloca\u00e7\u00e3o | Guerra Incorp';
+      var rb = D.querySelector('meta[name="robots"]');
+      if (!rb) { rb = D.createElement('meta'); rb.name = 'robots'; D.head.appendChild(rb); }
+      rb.setAttribute('content', 'noindex,follow');
+      var h = D.createElement('div');
+      h.className = 'gi-subh';
+      h.innerHTML = '<h2>Flats que aceitam subloca\u00e7\u00e3o</h2>' +
+        '<p>Im\u00f3veis cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato de loca\u00e7\u00e3o. Nos termos do art. 13 da Lei do Inquilinato (Lei 8.245/1991), a subloca\u00e7\u00e3o depende do consentimento pr\u00e9vio e escrito do locador, e o condom\u00ednio pode ter regras pr\u00f3prias.</p>' +
+        '<div class="gi-sub-st" role="status" aria-live="polite">Procurando os flats que aceitam subloca\u00e7\u00e3o...</div>' +
+        '<div class="gi-sub-ln"><a href="' + EXPLICA + '">Como funciona a subloca\u00e7\u00e3o</a><a href="/cadastrar">Seu flat aceita subloca\u00e7\u00e3o? Cadastre aqui</a></div>';
+      col.insertBefore(h, col.firstChild);
+      var st = h.querySelector('.gi-sub-st');
+
+      var cards = [].slice.call(row.children).map(function (w) {
+        var a = w.querySelector('a[href*="/imovel/"]');
+        return a ? { w: w, u: a.getAttribute('href') } : null;
+      }).filter(Boolean);
+      var cache = {};
+      try { var c = JSON.parse(sessionStorage.getItem('giSubV1') || 'null'); if (c && Date.now() - c.t < 600000) cache = c.m || {}; } catch (e) {}
+      function salva() { try { sessionStorage.setItem('giSubV1', JSON.stringify({ t: Date.now(), m: cache })); } catch (e) {} }
+
+      var ok = 0, feitos = 0, erros = 0, i = 0, total = cards.length;
+      function fim() {
+        salva();
+        if (ok) {
+          st.textContent = ok === 1 ? '1 flat aceita subloca\u00e7\u00e3o' : ok + ' flats aceitam subloca\u00e7\u00e3o';
+          return;
+        }
+        st.textContent = erros ? 'N\u00e3o foi poss\u00edvel verificar agora. Atualize a p\u00e1gina em instantes.' : 'No momento nenhum flat est\u00e1 marcado para subloca\u00e7\u00e3o. Seu flat aceita? Cadastre-o ou fale com a Guerra Incorp.';
+        if (!erros) {
+          var v = D.createElement('div');
+          v.className = 'gi-sub-vz';
+          v.innerHTML = '<a class="gi-sub-btn" href="/cadastrar">Cadastrar meu flat</a>';
+          row.parentNode.insertBefore(v, row);
+        }
+      }
+      function mostra(c) { c.w.className += ' gi-sub-ok'; ok++; st.textContent = ok + (ok === 1 ? ' flat encontrado' : ' flats encontrados') + (feitos < total ? ' (verificando...)' : ''); }
+      function um() {
+        if (i >= total) return;
+        var c = cards[i++];
+        if (c.u in cache) { feitos++; if (cache[c.u]) mostra(c); if (feitos === total) fim(); else um(); return; }
+        fetch(c.u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+          var a = aceita(t);
+          cache[c.u] = a ? 1 : 0;
+          feitos++;
+          if (a) mostra(c);
+        }).catch(function () { erros++; feitos++; }).then(function () { if (feitos === total) fim(); else um(); });
+      }
+      if (!total) { fim(); return; }
+      for (var k = 0; k < 6; k++) um();
+    }
+
+    function vigiar(fn) {
+      if (fn()) return;
+      var obs = new MutationObserver(function () { if (fn()) obs.disconnect(); });
+      obs.observe(D.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 20000);
+    }
+    ready(function () { vigiar(menu); vigiar(banner); explica(); grade(); });
   })();
 
   /* ---------- SEO: dados que o Google le, sem mudar o visual ---------- */
