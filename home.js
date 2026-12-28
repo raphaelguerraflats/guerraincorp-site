@@ -183,6 +183,7 @@
       if (!HOME) return true;
       var dg = D.querySelector('.gi-dg');
       if (!dg) return false;
+      if (dg.querySelector('.gi-sk')) return false;
       if (dg.querySelector('.gi-sub')) return true;
       css();
       var a = D.createElement('a');
