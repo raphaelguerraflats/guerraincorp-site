@@ -1030,4 +1030,114 @@
     cr.innerHTML = 'Foto: <a href="https://commons.wikimedia.org/wiki/File:Paulista_Avenue_at_night,_S%C3%A3o_Paulo,_Brazil.jpg" target="_blank" rel="noopener">Wilfredo Rodr\u00edguez</a> \u00b7 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
     ban.appendChild(cr);
   });
+  /* ---------- TIPOLOGIAS: FAQ fechada (details/summary) + FAQPage JSON-LD identico ao texto visivel + coluna Navegacao do rodape ---------- */
+  (function () {
+    var D = document, path = location.pathname;
+    if (window.__giTip) return;
+    window.__giTip = 1;
+    /* Preenchido depois que as 5 paginas existirem na aba Extra do Nido: [rotulo, caminho /extra/slug/id]. Vazio = modulo inativo. */
+    var TIPOS = [
+      ['FLAT', '/extra/flat/207'],
+      ['STUDIO', '/extra/studio/208'],
+      ['DUPLEX', '/extra/duplex/209'],
+      ['SUBLOCA\u00c7\u00c3O', '/extra/sublocacao/210'],
+      ['APARTAMENTO', '/extra/apartamento/211']
+    ];
+    var ORIGEM = 'https://www.guerraincorp.com.br';
+    function ready(fn) { if (D.readyState !== 'loading') fn(); else D.addEventListener('DOMContentLoaded', fn); }
+    function norm(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+    function ativo() { return TIPOS.every(function (t) { return t[1]; }); }
+    function ehPaginaTipo() {
+      var p = path.replace(/\/+$/, '');
+      return TIPOS.some(function (t) { return t[1] && t[1].replace(/\/+$/, '') === p; }) || !!window.__giTipForce;
+    }
+
+    function css() {
+      if (D.getElementById('gi-tip-css')) return;
+      var s = D.createElement('style');
+      s.id = 'gi-tip-css';
+      s.textContent =
+        '.gi-faq{margin:0 0 10px;background:transparent}' +
+        '.gi-faq>summary{list-style:none;cursor:pointer;position:relative;padding:14px 56px 14px 30px;background:#f7f9fb;color:#000;transition:background-color .4s,color .4s}' +
+        '.gi-faq>summary::-webkit-details-marker{display:none}' +
+        '.gi-faq>summary h3{margin:0!important;padding:0!important;font-size:16px;line-height:24px;font-weight:700;letter-spacing:normal;color:inherit;text-transform:none}' +
+        '.gi-faq>summary::after{content:"";position:absolute;right:30px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .4s}' +
+        '.gi-faq[open]>summary{background:#212121;color:#b7915b}' +
+        '.gi-faq[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}' +
+        '.gi-faq>summary:focus-visible{outline:3px solid #987946;outline-offset:2px}' +
+        '.gi-faq-a{padding:24px 28px}.gi-faq-a p{margin:0 0 10px;font-size:16px;line-height:24px;color:#333;text-align:justify;text-indent:24px}.gi-faq-a p:last-child{margin-bottom:0}' +
+        '@media (max-width:575px){.gi-faq>summary{padding:14px 44px 14px 16px}.gi-faq>summary::after{right:16px}.gi-faq-a{padding:20px 16px}}' +
+        '.gi-footer-master ul a.gi-tip-sub{display:inline-block;padding:7px 14px 8px;border-radius:6px;background:#1565c0;box-shadow:0 3px 0 #0d3f80;color:#fff!important;font-weight:900;transform-origin:left center;animation:gi-tip-pulse 1s linear infinite}' +
+        '@keyframes gi-tip-pulse{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
+        '@media (prefers-reduced-motion:reduce){.gi-footer-master ul a.gi-tip-sub{animation:none}}';
+      D.head.appendChild(s);
+    }
+
+    /* FAQ: cada H3 (pergunta) + os blocos seguintes (resposta) viram <details> fechado. O JSON-LD sai do mesmo texto. */
+    function faq() {
+      if (!ehPaginaTipo()) return;
+      var raiz = D.querySelector('.content-area-7') || D, marca = null, box, i;
+      [].slice.call(raiz.querySelectorAll('h2')).forEach(function (h) { if (!marca && /^perguntas frequentes$/i.test(norm(h.textContent))) marca = h; });
+      var primeiroH3 = [].slice.call(raiz.querySelectorAll('h3')).filter(function (h) { return /\?$/.test(norm(h.textContent)); })[0];
+      box = marca ? marca.parentNode : (window.__giTipForce && primeiroH3 ? primeiroH3.parentNode : null);
+      if (!box || box.getAttribute('data-gi-faq')) return;
+      var kids = [].slice.call(box.children), ini = -1;
+      for (i = 0; i < kids.length; i++) {
+        if (/^H2$/.test(kids[i].tagName) && /^perguntas frequentes$/i.test(norm(kids[i].textContent))) { ini = i + 1; break; }
+      }
+      if (ini < 0 && window.__giTipForce) ini = 0;
+      if (ini < 0) return;
+      var grupos = [], atual = null;
+      for (i = ini; i < kids.length; i++) {
+        if (kids[i].tagName === 'H3') { atual = { q: kids[i], a: [] }; grupos.push(atual); }
+        else if (kids[i].tagName === 'H2') atual = null;
+        else if (atual) atual.a.push(kids[i]);
+      }
+      if (!grupos.length) return;
+      css();
+      var itens = [];
+      grupos.forEach(function (g) {
+        var d = D.createElement('details'), s = D.createElement('summary'), r = D.createElement('div');
+        d.className = 'gi-faq'; r.className = 'gi-faq-a';
+        g.q.parentNode.insertBefore(d, g.q);
+        s.appendChild(g.q); d.appendChild(s);
+        g.a.forEach(function (n) { r.appendChild(n); });
+        d.appendChild(r);
+        itens.push({ '@type': 'Question', name: norm(g.q.textContent), acceptedAnswer: { '@type': 'Answer', text: norm(r.textContent) } });
+      });
+      box.setAttribute('data-gi-faq', '1');
+      var antigo = D.getElementById('gi-faq-ld');
+      if (antigo) antigo.remove();
+      var j = D.createElement('script');
+      j.type = 'application/ld+json'; j.id = 'gi-faq-ld';
+      j.text = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', '@id': ORIGEM + path + '#faq', url: ORIGEM + path, inLanguage: 'pt-BR', mainEntity: itens });
+      D.head.appendChild(j);
+    }
+
+    /* Rodape: troca os itens da coluna "Navegacao" pelas 5 tipologias (item 4 em vermelho e pulsante). */
+    function rodape() {
+      if (!ativo()) return false;
+      var m = D.getElementById('gi-footer-master');
+      if (!m) return false;
+      var h = [].slice.call(m.querySelectorAll('h4')).filter(function (x) { return /^navega/i.test(norm(x.textContent)); })[0];
+      var ul = h && h.nextElementSibling;
+      if (!ul || ul.tagName !== 'UL') return false;
+      if (ul.getAttribute('data-gi-tip')) return true;
+      css();
+      ul.innerHTML = TIPOS.map(function (t, k) {
+        return '<li><a href="' + t[1] + '"' + (k === 3 ? ' class="gi-tip-sub"' : '') + '>' + t[0] + '</a></li>';
+      }).join('');
+      ul.setAttribute('data-gi-tip', '1');
+      return true;
+    }
+    function vigiarRodape() {
+      if (!ativo() || rodape()) return;
+      var obs = new MutationObserver(function () { if (rodape()) obs.disconnect(); });
+      obs.observe(D.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 20000);
+    }
+
+    ready(function () { faq(); vigiarRodape(); });
+    window.__giTipRun = function () { faq(); return rodape(); };
+  })();
 })();
