@@ -138,12 +138,12 @@
         'a.gi-sub-btn{display:inline-block;max-width:100%;box-sizing:border-box;padding:13px 24px;border-radius:6px;background:linear-gradient(#e10000,#b00000);box-shadow:0 3px 0 #800000,0 8px 20px rgba(201,0,0,.28);color:#fff!important;font:800 14px/1.25 Roboto,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none!important;text-align:center;animation:gi-sub-pulse 1s linear infinite}' +
         '.gi-sub-btnbox{margin:22px 0;text-align:center}' +
         '.gi-dg .gi-sub{order:2}.gi-dg .gi-cta2{order:3}' +
-        '.gi-dc.gi-sub{justify-content:space-between;padding:0;background:linear-gradient(150deg,#0a3578,#1565c0 58%,#2b8be3);border-color:#0d3f80;color:#fff}' +
+        '.gi-dc.gi-sub{justify-content:space-between;padding:0;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.26),transparent 42%),radial-gradient(circle at 8% 96%,rgba(43,139,227,.6),transparent 52%),linear-gradient(150deg,#082a63,#1565c0 60%,#2b8be3);border-color:#0d3f80;color:#fff}' +
         '.gi-dc.gi-sub:hover{color:#fff}' +
         '.gi-sub-top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 6px}' +
-        '.gi-sub-top svg{width:68px;height:68px}' +
+        '.gi-sub-top svg{box-sizing:border-box;width:84px;height:84px;padding:16px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:0 0 0 9px rgba(255,255,255,.07)}' +
         '.gi-sub-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}' +
-        '.gi-sub-chips b{padding:8px 18px;border:1px solid rgba(255,255,255,.7);border-radius:22px;background:rgba(255,255,255,.18);font-size:16px;font-weight:800;letter-spacing:.02em}' +
+        '.gi-sub-chips b{padding:8px 18px;border-radius:22px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.22);color:#0a3578;font-size:16px;font-weight:800;letter-spacing:.01em}.gi-sub-mais{font-size:12px;color:#cfe5ff}' +
         '.gi-sub-body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 20px 26px;text-align:center}' +
         '.gi-sub-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#bfdcff}' +
         '.gi-sub-body strong{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:.03em}' +
@@ -192,7 +192,7 @@
       a.innerHTML =
         '<span class="gi-sub-top">' +
         '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 30 32 9l25 21"/><path d="M13 27v27h38V27"/><circle cx="26" cy="40" r="5"/><path d="M31 40h15M41 40v6M46 40v4"/></svg>' +
-        '<span class="gi-sub-chips"><b>Airbnb</b><b>Booking</b><b>VRBO</b></span></span>' +
+        '<span class="gi-sub-chips"><b>Airbnb</b><b>Booking</b><b>VRBO</b></span><span class="gi-sub-mais">e outras plataformas de hospedagem</span></span>' +
         '<span class="gi-sub-body"><span class="gi-sub-k">Para quem aluga por temporada</span><strong>SUBLOCA\u00c7\u00c3O</strong>' +
         '<span class="gi-sub-tx">Flats cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato.</span>' +
         '<i>VER FLATS</i></span>';
