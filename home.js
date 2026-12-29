@@ -126,7 +126,7 @@
         'body .property-description p.gi-par-ass,body .about-info p.text-center,body .about-info p.gi-par-ass{text-align:left;text-indent:0}' +
         'body .about-info li{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353}' +
         'body .property-description .heading-3,body .about-info h2,body .about-info h3{font-family:Roboto,Arial,sans-serif}' +
-        'body .contact-1 .main-title p{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353;text-align:justify;text-indent:27px;margin:0 0 14px}' +
+        'body .contact-1 .main-title p{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353;text-align:justify!important;text-indent:27px;margin:0 0 14px}' +
         /* cards de imoveis (destaques/similares/grades): tarja, etiqueta e preco em dourado, preco menor */
         'body .property-box .listing-badges .featured{background:#D4AF37!important;color:#1b1b1b!important;border-color:#B8932A!important}' +
         'body .property-box .tag-for{background:#D4AF37!important;color:#1b1b1b!important}' +
