@@ -31,12 +31,12 @@
         '.gi-faq{margin:0 0 10px;background:transparent}' +
         '.gi-faq>summary{list-style:none;cursor:pointer;position:relative;padding:10px 44px 10px 20px;background:#f7f9fb;color:#000;transition:background-color .4s,color .4s}' +
         '.gi-faq>summary::-webkit-details-marker{display:none}' +
-        '.gi-faq>summary h3{margin:0!important;padding:0!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;font-family:inherit!important;letter-spacing:normal;color:inherit;text-transform:none}' +
+        '.gi-faq>summary h3{margin:0!important;padding:0!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;font-family:inherit!important;letter-spacing:.02em;color:inherit;text-transform:uppercase}' +
         '.gi-faq>summary::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .4s}' +
         '.gi-faq[open]>summary{background:#212121;color:#b7915b}' +
         '.gi-faq[open]>summary::after{margin-top:-1px;transform:rotate(225deg)}' +
         '.gi-faq>summary:focus-visible{outline:3px solid #987946;outline-offset:2px}' +
-        '.gi-faq-a{padding:18px 20px}.gi-faq-a p{margin:0 0 10px;font-size:15px;line-height:24px;color:#333;text-align:justify;text-indent:24px}.gi-faq-a p:last-child{margin-bottom:0}' +
+        '.gi-faq-a{padding:18px 20px}.gi-faq-a p{margin:0 0 10px;font-size:15px;line-height:26px;color:#535353;text-align:justify;text-indent:27px}.gi-faq-a p:last-child{margin-bottom:0}' +
         '@media (max-width:575px){.gi-faq>summary{padding:10px 36px 10px 14px}.gi-faq>summary::after{right:14px}.gi-faq-a{padding:16px 14px}}' +
         '.gi-footer-master ul a.gi-tip-sub{display:inline-block;padding:4px 10px 5px;border-radius:5px;background:#1565c0;box-shadow:0 2px 0 #0d3f80;color:#fff!important;font-weight:900;transform-origin:left center;animation:gi-tip-pulse 1s linear infinite}' +
         '@keyframes gi-tip-pulse{25%{transform:scale(1.1)}75%{transform:scale(.8)}}' +
@@ -110,6 +110,47 @@
 
     ready(function () { faq(); vigiarRodape(); });
     window.__giTipRun = function () { faq(); return rodape(); };
+  })();
+
+  /* ---------- PARAGRAFOS: texto justificado, recuo de 27px na primeira linha (mesmo estilo do raphaelguerra.com.br), fonte e tamanho unicos ---------- */
+  (function () {
+    if (window.__giPar) return;
+    window.__giPar = 1;
+    var D = document;
+    function css() {
+      if (D.getElementById('gi-par-css')) return;
+      var s = D.createElement('style');
+      s.id = 'gi-par-css';
+      s.textContent =
+        'body .property-description p,body .about-info p{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353;text-align:justify;text-indent:27px;margin:0 0 14px}' +
+        'body .property-description p.gi-par-ass,body .about-info p.text-center,body .about-info p.gi-par-ass{text-align:left;text-indent:0}' +
+        'body .about-info li{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353}' +
+        'body .property-description .heading-3,body .about-info h2,body .about-info h3{font-family:Roboto,Arial,sans-serif}';
+      D.head.appendChild(s);
+    }
+    /* o Nido guarda a descricao num unico paragrafo com linhas em branco (<br><br>); separa em paragrafos de verdade para o recuo valer em cada um */
+    function dividir() {
+      var bs = D.querySelectorAll('.property-description p:not([data-gi-par])');
+      for (var i = 0; i < bs.length; i++) {
+        var p = bs[i];
+        p.setAttribute('data-gi-par', '1');
+        var partes = p.innerHTML.split(/(?:<br\s*\/?>\s*){2,}/i);
+        if (partes.length < 2) continue;
+        var pai = p.parentNode;
+        partes.forEach(function (h) {
+          h = h.replace(/^(?:\s|<br\s*\/?>)+|(?:\s|<br\s*\/?>)+$/gi, '');
+          if (!h) return;
+          var n = D.createElement('p');
+          n.setAttribute('data-gi-par', '1');
+          if (/<br/i.test(h)) n.className = 'gi-par-ass';
+          n.innerHTML = h;
+          pai.insertBefore(n, p);
+        });
+        pai.removeChild(p);
+      }
+    }
+    function iniciar() { css(); dividir(); }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', iniciar); else iniciar();
   })();
 
   /* ---------- SUBLOCACAO: botao azul pulsante no menu, grade filtrada pela caracteristica SUBLOCACAO, banner na home e CTA vermelho ---------- */
