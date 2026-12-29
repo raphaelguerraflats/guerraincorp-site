@@ -126,6 +126,7 @@
         'body .property-description p.gi-par-ass,body .about-info p.text-center,body .about-info p.gi-par-ass{text-align:left;text-indent:0}' +
         'body .about-info li{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353}' +
         'body .property-description .heading-3,body .about-info h2,body .about-info h3{font-family:Roboto,Arial,sans-serif}' +
+        'body .contact-1 .main-title p{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353;text-align:justify;text-indent:27px;margin:0 0 14px}' +
         /* cards de imoveis (destaques/similares/grades): tarja, etiqueta e preco em dourado, preco menor */
         'body .property-box .listing-badges .featured{background:#D4AF37!important;color:#1b1b1b!important;border-color:#B8932A!important}' +
         'body .property-box .tag-for{background:#D4AF37!important;color:#1b1b1b!important}' +
@@ -209,7 +210,7 @@
         'html.gi-subg .properties-list-rightside .col-lg-8>.row>div.gi-sub-ok{display:block}' +
         '.gi-subh,.gi-subh *{font-family:Roboto,Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}.gi-subh{margin:0 0 22px;padding:20px 22px;border-left:4px solid #1565c0;background:#eef4fc;color:#535353}' +
         '.gi-subh h2{margin:0 0 10px;font-size:22px;line-height:1.25;font-weight:500;color:#37404d}' +
-        '.gi-subh p{margin:0 0 10px;font-size:15px;line-height:24px;font-weight:400;color:#535353}' +
+        '.gi-subh p{margin:0 0 10px;font-size:15px;line-height:26px;font-weight:400;color:#535353;text-align:justify;text-indent:27px}' +
         '.gi-sub-st{margin:0 0 12px;font-size:15px;font-weight:500;color:#37404d}' +
         '.gi-sub-ln a{display:inline-block;margin:0 16px 4px 0;font-size:15px;font-weight:500;color:#1565c0;text-decoration:underline}' +
         '.gi-sub-vz{margin:0 0 22px;text-align:center}' +
