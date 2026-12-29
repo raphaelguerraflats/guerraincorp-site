@@ -6,7 +6,7 @@
     if (window.__giProt) return;
     window.__giProt = 1;
     var D = document, W = window;
-    var MARCA_DAGUA = true;              /* marca d'agua discreta que aparece em qualquer print */
+    var MARCA_DAGUA = false;              /* marca d'agua discreta que aparece em qualquer print */
     var DESFOCAR_FOTOS_SEM_FOCO = true;  /* fotos desfocam quando a janela perde o foco (ferramentas de recorte de tela) */
     var OK = /(^|\.)(guerraincorp\.com\.br|nidoimovel\.com\.br|nidoimovel\.com|translate\.goog)$/i;
     var AVISO = 'Conteudo protegido - Guerra Incorp - guerraincorp.com.br';
