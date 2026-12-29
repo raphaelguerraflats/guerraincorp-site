@@ -14,6 +14,8 @@
     if(fs&&fs.parentNode)fs.parentNode.removeChild(fs);
     var col=m.querySelector('.gi-footin>div:nth-child(1)');
     if(!col)return;
+    var ds=col.querySelector('p');
+    if(ds&&/Grandes/i.test(ds.textContent))ds.textContent='Flats, studios e apartamentos mobiliados para locação e venda em São Paulo.';
     var as=col.querySelectorAll('a');
     for(var i=0;i<as.length;i++){
       var a=as[i];
