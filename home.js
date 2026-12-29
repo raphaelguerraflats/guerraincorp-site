@@ -1,13 +1,32 @@
 (function () {
   'use strict';
   var p = location.pathname;
+  /* Busca: o Nido passou a gerar a regua dentro do carrossel do banner; devolve ao banner, onde o CSS a centraliza sobre a foto */
+  (function () {
+    if (window.__giBusca) return;
+    window.__giBusca = 1;
+    var D = document;
+    function fix() {
+      var s = D.getElementById('search-area-4'), b = D.getElementById('banner'), c = D.getElementById('carouselExampleIndicators');
+      if (D.getElementById('search-area-4-2')) return true;
+      if (!s || !b || !c || !c.contains(s)) return false;
+      s.id = 'search-area-4-2';
+      b.appendChild(s);
+      return true;
+    }
+    function go() {
+      if (fix()) return;
+      var n = 0, t = setInterval(function () { if (fix() || ++n > 40) clearInterval(t); }, 150);
+    }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+  })();
 /* Banner Cursinhos e Faculdades (29/12/2026): card bordo e dourado na vitrine da home, do tamanho do card SUBLOCACAO; expande ao passar o mouse no botao e mostra todos os logotipos */
 (function(){
   if(window.__giEdu)return;
   var path=location.pathname;
   if(path!=='/'&&path!=='/index.php'&&path!=='')return;
   window.__giEdu=1;
-  var URL_LISTA='/flats/locacao/sp/todas-as-cidades?porpag=100';
+  var URL_LISTA='/extra/cursinhos-preparatorios-e-faculdades/226';
   var I=[
     ['Link School of Business','https://lsb.edu.br/img/simbolo.svg',0,1,1],
     ['PUC-SP','https://www1.pucsp.br/assets/img/puc-sp.png',0,0,1],
@@ -312,7 +331,8 @@
       ['STUDIO', '/extra/studio/208'],
       ['DUPLEX', '/extra/duplex/209'],
       ['SUBLOCA\u00c7\u00c3O', '/extra/sublocacao/210'],
-      ['APARTAMENTO', '/extra/apartamento/211']
+      ['APARTAMENTO', '/extra/apartamento/211'],
+    ['CURSINHOS PREPARAT\u00d3RIOS E FACULDADES', '/extra/cursinhos-preparatorios-e-faculdades/226']
     ];
     var ORIGEM = 'https://www.guerraincorp.com.br';
     function ready(fn) { if (D.readyState !== 'loading') fn(); else D.addEventListener('DOMContentLoaded', fn); }
