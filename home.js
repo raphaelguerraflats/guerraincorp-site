@@ -1,6 +1,46 @@
 (function () {
   'use strict';
   var p = location.pathname;
+/* Rodape (29/12/2026): tira icones repetidos, texto branco e justificado, e-mail pelo Gmail, sem a palavra WhatsApp, CRECI-SP */
+(function(){
+  function rodape(){
+    var m=document.getElementById('gi-footer-master');
+    if(!m||m.getAttribute('data-gi-rod'))return;
+    m.setAttribute('data-gi-rod','1');
+    var st=document.createElement('style');
+    st.textContent='#gi-footer-master .gi-footin>div:nth-child(1) p,#gi-footer-master .gi-footin>div:nth-child(3)>p{color:#fff!important;text-align:justify}#gi-footer-master a.gi-mail{color:#4da3ff!important;text-decoration:underline}#gi-footer-master .gi-creci{color:#fff}';
+    document.head.appendChild(st);
+    var fs=m.querySelector('.gi-footsocial');
+    if(fs&&fs.parentNode)fs.parentNode.removeChild(fs);
+    var col=m.querySelector('.gi-footin>div:nth-child(1)');
+    if(!col)return;
+    var as=col.querySelectorAll('a');
+    for(var i=0;i<as.length;i++){
+      var a=as[i];
+      if(/^whatsapp$/i.test(a.textContent.trim())){
+        var b=a.previousElementSibling;
+        if(b&&b.tagName==='BR')b.parentNode.removeChild(b);
+        a.parentNode.removeChild(a);
+      }
+    }
+    var mail=col.querySelector('a[href^="mailto:"]');
+    if(mail&&!col.querySelector('.gi-creci')){
+      var addr=mail.textContent.trim();
+      mail.href='https://mail.google.com/mail/?view=cm&fs=1&to='+addr;
+      mail.target='_blank';
+      mail.rel='noopener noreferrer';
+      mail.className+=' gi-mail';
+      mail.setAttribute('aria-label','Escrever para '+addr+' pelo Gmail (abre em nova aba)');
+      var br=document.createElement('br');
+      var sp=document.createElement('span');
+      sp.className='gi-creci';
+      sp.textContent='CRECI-SP 75.267-F';
+      mail.parentNode.insertBefore(br,mail.nextSibling);
+      mail.parentNode.insertBefore(sp,br.nextSibling);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rodape);else rodape();
+})();
   /* ---------- PROTECAO: anticopia, anti-print e anti-clone (travas de navegador: dificultam, nao substituem protecao juridica) ---------- */
   (function () {
     if (window.__giProt) return;
