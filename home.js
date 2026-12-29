@@ -205,6 +205,17 @@
         '.gi-dc.gi-sub,.gi-dc.gi-sub *{font-family:Roboto,Arial,sans-serif}.gi-sub-body strong{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:normal}' +
         '.gi-sub-tx{font-size:16px;line-height:1.4;font-weight:400;color:#e6f1ff}' +
         '.gi-sub-body i{margin-top:8px;padding:14px 24px;border-radius:10px;background:linear-gradient(#e10000,#b00000);font-size:14px;font-style:normal;font-weight:800;letter-spacing:.06em;box-shadow:0 8px 22px rgba(201,0,0,.4);animation:gi-sub-pulse 1s linear infinite}' +
+        '@keyframes gi-sub-shine{0%,55%{left:-60%}100%{left:140%}}' +
+        '.gi-dc.gi-sub{border:2px solid #d4af37;box-shadow:0 14px 34px rgba(8,42,99,.45);transition:transform .25s,box-shadow .25s;background:radial-gradient(circle at 88% 6%,rgba(255,255,255,.3),transparent 40%),radial-gradient(circle at 6% 98%,rgba(43,139,227,.7),transparent 50%),linear-gradient(155deg,#061a45,#0f4fb3 58%,#2b8be3)}' +
+        '.gi-dc.gi-sub:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(8,42,99,.55)}' +
+        '.gi-dc.gi-sub:after{content:"";position:absolute;top:0;left:-60%;width:36%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.24),transparent);transform:skewX(-18deg);animation:gi-sub-shine 4.5s ease-in-out infinite;pointer-events:none;z-index:2}' +
+        '.gi-sub-chips b{height:44px;padding:0 16px;transition:transform .2s}.gi-sub-chips b:hover{transform:translateY(-2px)}' +
+        '.gi-sub-k{display:inline-block;padding:5px 13px;border-radius:14px;background:rgba(212,175,55,.2);border:1px solid rgba(212,175,55,.75);color:#ffe9a8;font-size:11px;letter-spacing:.08em}' +
+        '.gi-sub-body{gap:10px}' +
+        '.gi-sub-body strong{font-size:36px;font-weight:900;letter-spacing:.02em;line-height:1.05;text-shadow:0 3px 14px rgba(0,0,0,.35)}' +
+        '.gi-sub-body strong:after{content:"";display:block;width:60px;height:4px;margin:9px auto 0;border-radius:2px;background:linear-gradient(90deg,#d4af37,#f6e08a)}' +
+        '.gi-sub-body i:after{content:" \\2192"}' +
+        '@media (prefers-reduced-motion:reduce){.gi-dc.gi-sub:after{animation:none}}' +
         'html.gi-subg .properties-list-rightside .col-lg-8>.option-bar,html.gi-subg .properties-list-rightside .col-lg-8>.subtitle,html.gi-subg .properties-list-rightside .col-lg-8>.pagination-box{display:none!important}' +
         'html.gi-subg .properties-list-rightside .col-lg-8>.row>div{display:none}' +
         'html.gi-subg .properties-list-rightside .col-lg-8>.row>div.gi-sub-ok{display:block}' +
