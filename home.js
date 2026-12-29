@@ -701,6 +701,7 @@
       try {
         [].slice.call(D.querySelectorAll('.property-box-7')).forEach(function (c) { item(c, 'a[href*="/imovel/"]', '.price-box span', '.tag-2'); });
         [].slice.call(D.querySelectorAll('a.gi-dc')).forEach(function (c) { item(c, null, '.gi-pr', '.gi-tg'); });
+        [].slice.call(D.querySelectorAll('.property-box')).forEach(function (c) { item(c, 'a[href*="/imovel/"]', '.plan-price', '.tag-for'); });
       } catch (e) {
         [].slice.call(D.querySelectorAll('.gi-pk-wait')).forEach(function (x) { x.className = x.className.replace(/\s*gi-pk-wait/g, ''); });
         if (window.console) console.warn('gi-pacote', e);
