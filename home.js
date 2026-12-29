@@ -298,7 +298,7 @@
       var h = D.createElement('div');
       h.className = 'gi-subh';
       h.innerHTML = '<h2>Flats que aceitam subloca\u00e7\u00e3o</h2>' +
-        '<p>Im\u00f3veis cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato de loca\u00e7\u00e3o.</p>' +
+        '<p>Im\u00f3veis cujos propriet\u00e1rios aceitam a subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato de hospedagem.</p>' +
         '<div class="gi-sub-st" role="status" aria-live="polite">Procurando os flats que aceitam subloca\u00e7\u00e3o...</div>' +
         '<div class="gi-sub-ln"><a href="' + EXPLICA + '">Como funciona a subloca\u00e7\u00e3o</a><a href="/flats/locacao/sp/todas-as-cidades">Ver todos os flats para loca\u00e7\u00e3o</a></div>';
       col.insertBefore(h, col.firstChild);
