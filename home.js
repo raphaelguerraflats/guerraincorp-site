@@ -951,8 +951,9 @@
       alvo.innerHTML = '<span class="gi-pulso"></span>';
       alvo.firstChild.textContent = t;
 
-      /* pacote mensal (locacao + condominio + IPTU), como no flateflats; so se os tres valores existirem */
-      var mm = /^Valor de loca/i.test(t) && t.match(/R\$\s*([\d.,]+)/);
+      /* caixa de valor como no flateflats: locacao = pacote mensal (locacao + condominio + IPTU, so se os tres existirem); venda = valor de venda (condominio e IPTU so se existirem) */
+      var ehLoc = /^Valor de loca/i.test(t), ehVen = /^Valor de venda/i.test(t);
+      var mm = (ehLoc || ehVen) && t.match(/R\$\s*([\d.,]+)/);
       if (!mm) return;
       var sp = document.querySelectorAll('li span'), cd = 0, ip = 0, q, a;
       for (q = 0; q < sp.length; q++) {
@@ -961,7 +962,8 @@
         if (!ip && /^\s*[\d.,]+ IPTU/i.test(a)) ip = nu(a);
       }
       var lo = nu(mm[1]);
-      if (!(lo > 0 && cd > 0 && ip > 0)) return;
+      if (!(lo > 0)) return;
+      if (ehLoc && !(cd > 0 && ip > 0)) return;
       var inf = alvo.closest ? alvo.closest('.informeson') : null;
       if (!inf || !inf.parentNode) return;
       var tx = inf.innerText.replace(/\s+/g, ' '), it = '', z;
@@ -975,8 +977,13 @@
       if (z) it += '<span><i class="fa fa-car"></i>' + z[1] + ' Vaga(s)</span>';
       var bx = document.createElement('div');
       bx.className = 'gi-pk';
-      bx.innerHTML = '<div class="gi-pkl"><b>Loca\u00e7\u00e3o</b> R$ ' + br(lo) + ' &nbsp;|&nbsp; <b>Condom\u00ednio</b> R$ ' + br(cd) + ' &nbsp;|&nbsp; <b>IPTU</b> R$ ' + br(ip) + '</div>' +
-        '<div class="gi-pkr"><div class="gi-pki">' + it + '</div><div class="gi-pkb"><span class="gi-pulso">Valor do pacote mensal :<br><big>R$ ' + br(lo + cd + ip) + '</big></span><small>Incluso aluguel, condom\u00ednio e IPTU</small></div></div>';
+      var ln = '<b>' + (ehVen ? 'Venda' : 'Loca\u00e7\u00e3o') + '</b> R$ ' + br(lo);
+      if (cd > 0) ln += ' &nbsp;|&nbsp; <b>Condom\u00ednio</b> R$ ' + br(cd);
+      if (ip > 0) ln += ' &nbsp;|&nbsp; <b>IPTU</b> R$ ' + br(ip);
+      var cx = ehVen ? '<span class="gi-pulso">Valor de venda :<br><big>R$ ' + br(lo) + '</big></span>'
+        : '<span class="gi-pulso">Valor do pacote mensal :<br><big>R$ ' + br(lo + cd + ip) + '</big></span><small>Incluso aluguel, condom\u00ednio e IPTU</small>';
+      bx.innerHTML = '<div class="gi-pkl">' + ln + '</div>' +
+        '<div class="gi-pkr"><div class="gi-pki">' + it + '</div><div class="gi-pkb">' + cx + '</div></div>';
       var rw = document.querySelector('.col-lg-8.slider');
       rw = rw && rw.closest ? rw.closest('.row') : null;
       if (rw && rw.parentNode) rw.parentNode.insertBefore(bx, rw);
