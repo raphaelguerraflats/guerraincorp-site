@@ -416,7 +416,7 @@
       if (ul.getAttribute('data-gi-tip')) return true;
       css();
       ul.innerHTML = TIPOS.map(function (t, k) {
-        return '<li><a href="' + (k === 3 ? '/flats/locacao/sp/todas-as-cidades?sublocacao=1&amp;porpag=100' : t[1]) + '"' + (k === 3 ? ' class="gi-tip-sub"' : '') + '>' + t[0] + '</a></li>';
+        return '<li><a href="' + (k === 3 ? '/flats/sublocacao' : t[1]) + '"' + (k === 3 ? ' class="gi-tip-sub"' : '') + '>' + t[0] + '</a></li>';
       }).join('');
       ul.setAttribute('data-gi-tip', '1');
       return true;
@@ -486,11 +486,11 @@
     var D = document, path = location.pathname.replace(/\/+$/, '') || '/';
     if (window.__giSub) return;
     window.__giSub = 1;
-    var GRADE = '/flats/locacao/sp/todas-as-cidades?sublocacao=1&porpag=100';
+    var GRADE = '/flats/sublocacao';
     var GRADE_H = GRADE.replace(/&/g, '&amp;');
     var EXPLICA = '/extra/sublocacao/210';
     var RE = /subloca[c\u00e7][a\u00e3]o/i;
-    var NA_GRADE = /^\/flats\/locacao\//.test(path) && /[?&]sublocacao=1(&|$)/.test(location.search);
+    var NA_GRADE = (/^\/flats\/locacao\//.test(path) && /[?&]sublocacao=1(&|$)/.test(location.search)) || path === '/flats/sublocacao';
     var HOME = path === '/' || path === '/index.php' || path === '/index.html';
     function ready(fn) { if (D.readyState !== 'loading') fn(); else D.addEventListener('DOMContentLoaded', fn); }
     function norm(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
@@ -617,7 +617,8 @@
     }
     function grade() {
       if (!NA_GRADE) return;
-      if (!/[?&]porpag=/.test(location.search)) { location.replace(path + '?sublocacao=1&porpag=100'); return; }
+      if (!/[?&]porpag=/.test(location.search)) { location.replace(path === '/flats/sublocacao' ? path + '?porpag=100' : path + '?sublocacao=1&porpag=100'); return; }
+    if (path === '/flats/sublocacao') { setTimeout(function () { try { history.replaceState(null, '', path); } catch (e) {} }, 1500); }
       var col = D.querySelector('.properties-list-rightside .col-lg-8');
       var row = col && col.querySelector(':scope > .row');
       if (!col || !row) return;
