@@ -9,15 +9,17 @@
   window.__giEdu=1;
   var URL_LISTA='/flats/locacao/sp/todas-as-cidades?porpag=100';
   var I=[
+    ['Link School of Business','https://lsb.edu.br/img/simbolo.svg',0,1,1],
+    ['PUC-SP','https://www1.pucsp.br/assets/img/puc-sp.png',0,0,1],
+    ['FAAP','https://www.faap.br/wp-content/uploads/2024/05/brasao-listel-azul-claro_brasao-copy-1.svg',0,0,1],
+    ['FGV','https://portal.fgv.br/sites/default/themes/custom/portal/logo.svg',0,0,1],
     ['ESPM','https://www.espm.br/wp-content/uploads/logo-espm.png'],
     ['Objetivo','https://curso-objetivo.br/assets/img/logo/objetivo-desde-1965.svg'],
     ['USP'],
     ['Etapa','https://areaexclusiva.etapa.com.br/images/curso_etapa_logo.png'],
-    ['PUC-SP'],
     ['Poliedro','https://d335luupugsy2.cloudfront.net/cms/files/704383/1788894125/$05wc1x4zyo2j'],
     ['Mackenzie'],
     ['Hexag Medicina','https://lp.cursinhoparamedicina.com.br/wp-content/uploads/2025/07/HEXAG-MEDICINA_INTEIRO-BRANCO.png',1],
-    ['FAAP'],
     ['CPV'],
     ['Insper'],
     ['FGV EESP','https://eesp.fgv.br/sites/default/files/logo-eesp.svg'],
@@ -25,7 +27,6 @@
     ['Einstein'],
     ['Santa Casa'],
     ['Ibmec','https://cdn.portal.estacio.br/1_Desktop_ibmec_logo_430884bed1.svg'],
-    ['Link School of Business'],
     ['Saint Paul','https://www.saintpaul.com.br/images/saintpaul-principal-preto.png'],
     ['Inteli','https://www.inteli.edu.br/wp-content/uploads/2026/10/Logo-Inteli-SVG.svg'],
     ['FAM','https://www.vemprafam.com.br/wp-content/uploads/2026/07/cropped-FAM_logo01.png'],
@@ -62,6 +63,10 @@
     '.gi-edu-pan .gi-edu-i{height:38px;min-width:56px}',
     '.gi-edu-pan .gi-edu-i img{max-height:30px;max-width:104px}',
     '.gi-edu-pan .gi-edu-t{font-size:12px;white-space:normal;text-align:center;line-height:14px}',
+    '.gi-edu-i{gap:8px}',
+    '.gi-edu-i.gi-dest img{max-height:42px;max-width:150px}',
+    '.gi-edu-pan .gi-edu-i.gi-dest{height:44px}',
+    '.gi-edu-pan .gi-edu-i.gi-dest img{max-height:38px;max-width:124px}',
     '@keyframes giEduM{from{transform:translateX(0)}to{transform:translateX(-50%)}}',
     '@media (hover:hover) and (min-width:600px){.gi-edu-dica{display:block}}',
     '@media (prefers-reduced-motion:reduce){.gi-edu-w{overflow-x:auto}.gi-edu-m{animation:none}.gi-edu-set[aria-hidden]{display:none}.gi-edu-box,.gi-edu-pan{transition:none}}',
@@ -73,7 +78,7 @@
     var s=el('span',painel?'':'gi-edu-set');
     if(clone)s.setAttribute('aria-hidden','true');
     for(var i=0;i<I.length;i++){
-      var it=I[i],c=el('span','gi-edu-i'+(it[2]?' gi-escuro':''));
+      var it=I[i],c=el('span','gi-edu-i'+(it[2]?' gi-escuro':'')+(it[4]?' gi-dest':''));
       if(it[1]){
         var im=document.createElement('img');
         im.alt=alt?it[0]:'';
@@ -82,6 +87,7 @@
         im.decoding='async';
         im.onerror=falha(c,it[0],im);
         c.appendChild(im);
+        if(it[3])c.appendChild(el('span','gi-edu-t',it[0]));
       }else c.appendChild(el('span','gi-edu-t',it[0]));
       if(painel)painel.appendChild(c);else s.appendChild(c);
     }
