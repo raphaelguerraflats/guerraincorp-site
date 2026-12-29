@@ -125,7 +125,14 @@
         'body .property-description p,body .about-info p{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353;text-align:justify;text-indent:27px;margin:0 0 14px}' +
         'body .property-description p.gi-par-ass,body .about-info p.text-center,body .about-info p.gi-par-ass{text-align:left;text-indent:0}' +
         'body .about-info li{font-family:Roboto,Arial,sans-serif;font-size:15px;line-height:26px;color:#535353}' +
-        'body .property-description .heading-3,body .about-info h2,body .about-info h3{font-family:Roboto,Arial,sans-serif}';
+        'body .property-description .heading-3,body .about-info h2,body .about-info h3{font-family:Roboto,Arial,sans-serif}' +
+        /* cards de imoveis (destaques/similares/grades): tarja, etiqueta e preco em dourado, preco menor */
+        'body .property-box .listing-badges .featured{background:#D4AF37!important;color:#1b1b1b!important;border-color:#B8932A!important}' +
+        'body .property-box .tag-for{background:#D4AF37!important;color:#1b1b1b!important}' +
+        'body .property-box .plan-price,body .property-box .plan-price sup,body .property-box .plan-price span{color:#D4AF37!important}' +
+        'body .property-box .plan-price{font-size:20px!important;font-weight:700!important;line-height:1.2!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}' +
+        'body .property-box .plan-price sup{font-size:11px!important}' +
+        'body .property-box .plan-price span{font-size:12px!important;font-weight:500!important}';
       D.head.appendChild(s);
     }
     /* o Nido guarda a descricao num unico paragrafo com linhas em branco (<br><br>); separa em paragrafos de verdade para o recuo valer em cada um */
