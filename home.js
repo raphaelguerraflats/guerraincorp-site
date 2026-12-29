@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var p = location.pathname;
-/* Banner Cursinhos e Faculdades (29/12/2026): card bordo e dourado na faixa .gi-dg da home, logotipos em grade */
+/* Banner Cursinhos e Faculdades (29/12/2026): card bordo e dourado na vitrine da home, do tamanho do card SUBLOCACAO; expande ao passar o mouse no botao e mostra todos os logotipos */
 (function(){
   if(window.__giEdu)return;
   var path=location.pathname;
@@ -35,45 +35,55 @@
     ['Belas Artes','https://belasartes.br/marca/logo-belas-artes.svg']
   ];
   var CSS=[
-    '.gi-dg a.gi-edu{order:5;grid-column:1/-1;flex-direction:column;background:linear-gradient(135deg,#7B1E2B 0%,#5a1220 100%);border:2px solid #D4AF37;color:#fff;text-decoration:none;position:relative;border-radius:14px;overflow:hidden}',
-    '.gi-edu-l{display:flex;flex-direction:column;justify-content:center;padding:22px 18px 10px;gap:10px;box-sizing:border-box}',
-    '.gi-edu-k{align-self:flex-start;justify-self:start;font-size:11px;font-weight:800;letter-spacing:.88px;text-transform:uppercase;color:#FFE9A8;background:rgba(212,175,55,.2);border-radius:14px;padding:5px 13px;line-height:16.5px}',
-    '.gi-edu-h{display:block;font-size:24px;font-weight:900;line-height:1.15;color:#fff;letter-spacing:.3px}',
-    '.gi-edu-r{display:block;justify-self:start;width:64px;height:3px;background:#D4AF37;border-radius:2px}',
+    '.gi-dg a.gi-edu{order:2;position:relative;min-height:461px;overflow:visible;background:none;border:0;box-shadow:none;color:#fff;text-decoration:none;z-index:1}',
+    '.gi-dg a.gi-edu.gi-open{z-index:9}',
+    '.gi-edu-box{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;flex-direction:row;background:linear-gradient(135deg,#7B1E2B 0%,#5a1220 100%);border:2px solid #D4AF37;border-radius:14px;overflow:hidden;box-sizing:border-box;transition:left .28s ease,right .28s ease,box-shadow .28s ease}',
+    '.gi-edu.gi-open .gi-edu-box{box-shadow:0 18px 44px rgba(0,0,0,.45)}',
+    '.gi-edu.gi-open.gi-esq .gi-edu-box{left:calc(-1*var(--cw,381px) - 18px)}',
+    '.gi-edu.gi-open.gi-dir .gi-edu-box{right:calc(-1*var(--cw,381px) - 18px);flex-direction:row-reverse}',
+    '.gi-edu-main{flex:0 0 calc(var(--cw,381px) - 4px);box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:24px 18px 16px;min-width:0}',
+    '.gi-edu-k{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.88px;text-transform:uppercase;color:#FFE9A8;background:rgba(212,175,55,.2);border-radius:14px;padding:5px 13px;line-height:16.5px}',
+    '.gi-edu-h{display:block;font-size:30px;font-weight:900;line-height:1.12;color:#fff;letter-spacing:.3px}',
+    '.gi-edu-r{display:block;width:64px;height:3px;background:#D4AF37;border-radius:2px;flex:none}',
     '.gi-edu-s{display:block;font-size:16px;line-height:22.4px;color:#F7E9EC}',
-    '.gi-edu-b{align-self:flex-start;margin-top:6px;background:#D4AF37;color:#3d0d15;font-size:14px;font-weight:800;letter-spacing:.84px;padding:14px 24px;border-radius:10px;line-height:21px;text-transform:uppercase;font-style:normal;text-align:center}',
-    'a.gi-edu:hover .gi-edu-b{background:#e6c35a}',
-    '.gi-edu-d{display:flex;flex-direction:column;gap:8px;padding:6px 14px 18px;min-width:0;box-sizing:border-box}',
-    '.gi-edu-w{display:block;background:#fff;border-radius:12px;overflow:hidden;padding:12px 0}',
+    '.gi-edu-w{display:block;background:#fff;border-radius:12px;overflow:hidden;padding:10px 0;flex:none}',
     '.gi-edu-m{display:flex;width:max-content;animation:giEduM 80s linear infinite}',
-    'a.gi-edu:hover .gi-edu-m{animation-play-state:paused}',
     '.gi-edu-set{display:flex;flex:none;align-items:center;gap:34px;padding-right:34px}',
-    '.gi-edu-i{flex:none;display:flex;align-items:center;justify-content:center;height:46px;min-width:70px}',
-    '.gi-edu-i img{display:block;max-height:38px;max-width:132px;width:auto;height:auto}',
+    '.gi-edu-i{flex:none;display:flex;align-items:center;justify-content:center;height:44px;min-width:70px}',
+    '.gi-edu-i img{display:block;max-height:36px;max-width:132px;width:auto;height:auto}',
     '.gi-edu-i.gi-escuro{background:#4a0f1a;border-radius:8px;padding:0 14px}',
     '.gi-edu-t{font-size:14px;font-weight:800;color:#7B1E2B;white-space:nowrap;letter-spacing:.3px}',
-    '.gi-edu-n{display:block;font-size:11px;line-height:15px;color:#E9CBD0;opacity:.85}',
+    '.gi-edu-dica{display:none;font-size:12px;line-height:16px;color:#F1D9A0;text-align:center}',
+    '.gi-edu-b{margin-top:auto;background:#D4AF37;color:#3d0d15;font-size:14px;font-weight:800;letter-spacing:.84px;padding:14px 18px;border-radius:10px;line-height:21px;text-transform:uppercase;font-style:normal;text-align:center;transition:background .2s}',
+    '.gi-edu-b:hover,.gi-edu.gi-open .gi-edu-b{background:#e6c35a}',
+    '.gi-edu-n{display:block;font-size:11px;line-height:15px;color:#E9CBD0;opacity:.85;text-align:center}',
+    '.gi-edu-pan{flex:0 0 0;min-width:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0;background:#fff;border-radius:12px;overflow:hidden;opacity:0;transition:opacity .2s ease .08s}',
+    '.gi-edu.gi-open .gi-edu-pan{flex:1 1 0;margin:14px;padding:14px 12px;gap:8px 18px;opacity:1}',
+    '.gi-edu-pan .gi-edu-i{height:38px;min-width:56px}',
+    '.gi-edu-pan .gi-edu-i img{max-height:30px;max-width:104px}',
+    '.gi-edu-pan .gi-edu-t{font-size:12px;white-space:normal;text-align:center;line-height:14px}',
     '@keyframes giEduM{from{transform:translateX(0)}to{transform:translateX(-50%)}}',
-    '@media (prefers-reduced-motion:reduce){.gi-edu-w{overflow-x:auto}.gi-edu-m{animation:none}.gi-edu-set[aria-hidden]{display:none}}',
-    '@media (min-width:600px){.gi-edu-l{display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:center;padding:26px 30px 16px}.gi-edu-l>*{grid-column:1}.gi-edu-b{grid-column:2;grid-row:1/span 4;align-self:center;margin:0}.gi-edu-h{font-size:30px}.gi-edu-d{padding:0 30px 22px}.gi-edu-w{padding:18px 24px}.gi-edu-m{display:block;width:auto;animation:none}.gi-edu-set{flex-wrap:wrap;justify-content:center;padding:0;gap:14px 36px}.gi-edu-set[aria-hidden]{display:none}}'
+    '@media (hover:hover) and (min-width:600px){.gi-edu-dica{display:block}}',
+    '@media (prefers-reduced-motion:reduce){.gi-edu-w{overflow-x:auto}.gi-edu-m{animation:none}.gi-edu-set[aria-hidden]{display:none}.gi-edu-box,.gi-edu-pan{transition:none}}',
+    '@media (max-width:599px){.gi-dg a.gi-edu{min-height:0}.gi-edu-box{position:relative;flex:1 1 auto;left:auto!important;right:auto!important}.gi-edu-main{flex:1 1 auto}.gi-edu-pan{display:none}.gi-edu-h{font-size:24px}}'
   ].join('');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
   function falha(c,n,im){return function(){if(im.parentNode){c.className='gi-edu-i';c.removeChild(im);c.appendChild(el('span','gi-edu-t',n))}}}
-  function conjunto(clone){
-    var s=el('span','gi-edu-set');
+  function conjunto(clone,alt,painel){
+    var s=el('span',painel?'':'gi-edu-set');
     if(clone)s.setAttribute('aria-hidden','true');
     for(var i=0;i<I.length;i++){
       var it=I[i],c=el('span','gi-edu-i'+(it[2]?' gi-escuro':''));
       if(it[1]){
         var im=document.createElement('img');
-        im.alt=clone?'':it[0];
+        im.alt=alt?it[0]:'';
         im.setAttribute('data-src',it[1]);
         im.referrerPolicy='no-referrer';
         im.decoding='async';
         im.onerror=falha(c,it[0],im);
         c.appendChild(im);
       }else c.appendChild(el('span','gi-edu-t',it[0]));
-      s.appendChild(c);
+      if(painel)painel.appendChild(c);else s.appendChild(c);
     }
     return s;
   }
@@ -87,23 +97,44 @@
     var a=el('a','gi-dc gi-edu');
     a.href=URL_LISTA;
     a.setAttribute('aria-label','Flats e studios mobiliados para estudantes, perto de faculdades e cursinhos em São Paulo');
-    var l=el('span','gi-edu-l');
-    l.appendChild(el('span','gi-edu-k','Para estudantes'));
-    l.appendChild(el('strong','gi-edu-h','Perto da faculdade ou do cursinho'));
-    l.appendChild(el('span','gi-edu-r'));
-    l.appendChild(el('span','gi-edu-s','Flats e studios mobiliados para estudantes em São Paulo'));
-    l.appendChild(el('i','gi-edu-b','Ver flats para estudantes →'));
-    var d=el('span','gi-edu-d');
-    var w=el('span','gi-edu-w');
-    var m=el('span','gi-edu-m');
-    m.appendChild(conjunto(false));
-    m.appendChild(conjunto(true));
+    var box=el('span','gi-edu-box');
+    var pan=el('span','gi-edu-pan');
+    conjunto(false,true,pan);
+    var main=el('span','gi-edu-main');
+    main.appendChild(el('span','gi-edu-k','Para estudantes'));
+    main.appendChild(el('strong','gi-edu-h','Perto da faculdade ou do cursinho'));
+    main.appendChild(el('span','gi-edu-r'));
+    main.appendChild(el('span','gi-edu-s','Flats e studios mobiliados para estudantes em São Paulo'));
+    var w=el('span','gi-edu-w'),m=el('span','gi-edu-m');
+    m.appendChild(conjunto(false,false));
+    m.appendChild(conjunto(true,false));
     w.appendChild(m);
-    d.appendChild(w);
-    d.appendChild(el('span','gi-edu-n','Marcas pertencem aos respectivos titulares, sem vínculo com a Guerraincorp.'));
-    a.appendChild(l);
-    a.appendChild(d);
+    main.appendChild(w);
+    main.appendChild(el('span','gi-edu-dica','Passe o mouse no botão e veja todas as instituições'));
+    var bt=el('i','gi-edu-b','Ver flats para estudantes →');
+    main.appendChild(bt);
+    main.appendChild(el('span','gi-edu-n','Marcas pertencem aos respectivos titulares, sem vínculo com a Guerraincorp.'));
+    box.appendChild(pan);
+    box.appendChild(main);
+    a.appendChild(box);
     g.appendChild(a);
+    function medir(){a.style.setProperty('--cw',a.offsetWidth+'px');}
+    function abrir(){
+      if(window.innerWidth<600)return;
+      medir();
+      var w0=a.offsetWidth,gr=g.getBoundingClientRect(),r=a.getBoundingClientRect();
+      var esq=(r.left-gr.left)>=w0+10,dir=(gr.right-r.right)>=w0+10;
+      if(!esq&&!dir)return;
+      a.classList.remove('gi-esq','gi-dir');
+      a.classList.add(esq?'gi-esq':'gi-dir','gi-open');
+    }
+    function fechar(){a.classList.remove('gi-open');}
+    bt.addEventListener('mouseenter',abrir);
+    a.addEventListener('mouseleave',fechar);
+    a.addEventListener('focus',abrir);
+    a.addEventListener('blur',fechar);
+    medir();
+    window.addEventListener('resize',medir);
     if('IntersectionObserver' in window){
       var o=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){carregar(a);o.disconnect();break;}}},{rootMargin:'400px'});
       o.observe(a);
