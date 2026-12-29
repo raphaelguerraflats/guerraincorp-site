@@ -1,6 +1,106 @@
 (function () {
   'use strict';
   var p = location.pathname;
+  /* ---------- PROTECAO: anticopia, anti-print e anti-clone (travas de navegador: dificultam, nao substituem protecao juridica) ---------- */
+  (function () {
+    if (window.__giProt) return;
+    window.__giProt = 1;
+    var D = document, W = window;
+    var MARCA_DAGUA = true;              /* marca d'agua discreta que aparece em qualquer print */
+    var DESFOCAR_FOTOS_SEM_FOCO = true;  /* fotos desfocam quando a janela perde o foco (ferramentas de recorte de tela) */
+    var OK = /(^|\.)(guerraincorp\.com\.br|nidoimovel\.com\.br|nidoimovel\.com|translate\.goog)$/i;
+    var AVISO = 'Conteudo protegido - Guerra Incorp - guerraincorp.com.br';
+    var host = location.hostname;
+    function hostDe(u) { return String(u || '').replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').replace(/[:\/?#].*$/, ''); }
+    /* 1) Copia do site em outro dominio volta para o site oficial */
+    if (host && host !== 'localhost' && host !== '127.0.0.1' && !OK.test(host)) {
+      try { location.replace('https://www.guerraincorp.com.br/'); } catch (e0) {}
+      return;
+    }
+    /* 2) Site embutido em pagina de terceiros (iframe/clone): esconde o conteudo */
+    try {
+      if (W.top !== W.self) {
+        var anc = location.ancestorOrigins, ruim = false, i;
+        if (anc && anc.length) { for (i = 0; i < anc.length; i++) { if (!OK.test(hostDe(anc[i]))) ruim = true; } }
+        else { var rh = hostDe(D.referrer); ruim = !!rh && !OK.test(rh); }
+        if (ruim) {
+          var st = D.createElement('style');
+          st.textContent = 'html{display:none!important}';
+          (D.head || D.documentElement).appendChild(st);
+          try { W.top.location.replace(location.href); } catch (e2) {}
+          return;
+        }
+      }
+    } catch (e1) {}
+    /* 3) CSS: sem selecao de texto (campos de formulario liberados), sem arrastar imagem, sem impressao/PDF */
+    var css = 'html{-webkit-touch-callout:none}' +
+      'body,body *{-webkit-user-select:none;user-select:none}' +
+      'input,textarea,select,[contenteditable],[contenteditable] *,.gi-copiavel,.gi-copiavel *{-webkit-user-select:text;user-select:text}' +
+      'img,svg,picture,video,a{-webkit-user-drag:none}' +
+      'a img,a picture{pointer-events:none}' +
+      '@media print{html{display:none!important}}' +
+      'html.gi-prot-escudo body{filter:blur(26px)}' +
+      'html.gi-prot-foco img,html.gi-prot-foco video{filter:blur(18px)!important}';
+    var sty = D.createElement('style');
+    sty.id = 'gi-prot-css';
+    sty.textContent = css;
+    (D.head || D.documentElement).appendChild(sty);
+    /* 4) Eventos: botao direito, arrastar, copiar e recortar (campos de formulario liberados) */
+    function livre(el) { return !!(el && el.closest && el.closest('input,textarea,select,[contenteditable],.gi-copiavel')); }
+    D.addEventListener('contextmenu', function (e) { if (!livre(e.target)) e.preventDefault(); }, true);
+    D.addEventListener('dragstart', function (e) { if (!livre(e.target)) e.preventDefault(); }, true);
+    ['copy', 'cut'].forEach(function (nome) {
+      D.addEventListener(nome, function (e) {
+        if (livre(e.target) || livre(D.activeElement)) return;
+        e.preventDefault();
+        try { e.clipboardData.setData('text/plain', AVISO); } catch (e3) {}
+      }, true);
+    });
+    /* 5) Atalhos de salvar pagina, ver codigo-fonte e abrir ferramentas do navegador; tentativa de print */
+    var tmr;
+    function escudo() {
+      var h = D.documentElement;
+      h.classList.add('gi-prot-escudo');
+      clearTimeout(tmr);
+      tmr = setTimeout(function () { h.classList.remove('gi-prot-escudo'); }, 1800);
+    }
+    function aviso() { try { navigator.clipboard.writeText(AVISO); } catch (e4) {} }
+    D.addEventListener('keydown', function (e) {
+      var k = String(e.key || '').toLowerCase(), cd = String(e.code || '').replace(/^Key/, '').toLowerCase();
+      function is(x) { return k === x || cd === x; }
+      var c = e.ctrlKey || e.metaKey;
+      if (e.metaKey && e.shiftKey && (is('s') || /^Digit[345]$/.test(e.code || ''))) { escudo(); aviso(); return; }
+      var dev = e.keyCode === 123 || k === 'f12' ||
+        (c && !e.shiftKey && !e.altKey && (is('u') || is('s'))) ||
+        (e.ctrlKey && e.shiftKey && (is('i') || is('j') || is('c'))) ||
+        (e.metaKey && e.altKey && (is('i') || is('j') || is('c') || is('u')));
+      if (dev) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    D.addEventListener('keyup', function (e) {
+      if (e.key === 'PrintScreen' || e.keyCode === 44) { aviso(); escudo(); }
+    }, true);
+    /* 6) Janela sem foco (ferramenta de recorte de tela): fotos desfocam; so em computador com mouse */
+    if (DESFOCAR_FOTOS_SEM_FOCO && W.matchMedia && W.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      W.addEventListener('blur', function () {
+        setTimeout(function () {
+          var a = D.activeElement;
+          if (!D.hasFocus() && !(a && a.tagName === 'IFRAME')) D.documentElement.classList.add('gi-prot-foco');
+        }, 80);
+      });
+      W.addEventListener('focus', function () { D.documentElement.classList.remove('gi-prot-foco'); });
+    }
+    /* 7) Marca d'agua discreta por cima da pagina inteira: todo print sai com o nome do site */
+    function marca() {
+      if (!MARCA_DAGUA || D.getElementById('gi-prot-marca')) return;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="24" y="130" transform="rotate(-24 180 110)" font-family="Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff" fill-opacity=".16">GUERRA INCORP \u00b7 guerraincorp.com.br</text></svg>';
+      var d = D.createElement('div');
+      d.id = 'gi-prot-marca';
+      d.setAttribute('aria-hidden', 'true');
+      d.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483000;pointer-events:none;mix-blend-mode:difference;background:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") repeat';
+      (D.body || D.documentElement).appendChild(d);
+    }
+    if (D.body) marca(); else D.addEventListener('DOMContentLoaded', marca);
+  })();
   /* ---------- TIPOLOGIAS: FAQ fechada (details/summary) + FAQPage JSON-LD identico ao texto visivel + coluna Navegacao do rodape ---------- */
   (function () {
     var D = document, path = location.pathname;
