@@ -686,6 +686,10 @@
         if (e && e[1]) marca(c, true);
         if (e && agora - e[0] < 1800000) feitos++; else fila.push(c);
       });
+      /* flats ja conhecidos como aceitando sublocacao sao conferidos primeiro (aparecem em segundos); a conferencia dos demais continua em seguida */
+      var PRIO = ['GI5429', 'GI1567'];
+      function prio(c) { var m = c.u.match(/GI\d+/); return m && PRIO.indexOf(m[0]) > -1 ? 1 : 0; }
+      fila.sort(function (a, b) { return prio(b) - prio(a); });
       function texto() {
         var ok = conta();
         if (feitos < total) {
