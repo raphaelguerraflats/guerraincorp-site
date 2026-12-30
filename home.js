@@ -640,6 +640,32 @@
         var a = w.querySelector('a[href*="/imovel/"]');
         return a ? { w: w, u: a.getAttribute('href') } : null;
       }).filter(Boolean);
+      /* a lista do Nido vem em paginas de 100: junta as paginas seguintes para conferir TODOS os flats do site */
+      function paginas(fim) {
+        var n = 2, doc = D, vistos = {};
+        cards.forEach(function (c) { vistos[c.u] = 1; });
+        (function passo() {
+          var alvo = [].slice.call(doc.querySelectorAll('.pagination a')).filter(function (a) { return norm(a.textContent) === String(n); })[0];
+          var href = alvo && alvo.getAttribute('href');
+          if (!href || n > 40) { fim(); return; }
+          fetch(href, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+            doc = new DOMParser().parseFromString(t, 'text/html');
+            var r2 = doc.querySelector('.properties-list-rightside .col-lg-8 > .row');
+            [].slice.call(r2 ? r2.children : []).forEach(function (w) {
+              var a = w.querySelector('a[href*="/imovel/"]');
+              var u = a && a.getAttribute('href');
+              if (!u || vistos[u]) return;
+              vistos[u] = 1;
+              var nw = D.importNode(w, true);
+              row.appendChild(nw);
+              cards.push({ w: nw, u: u });
+            });
+            n++;
+            passo();
+          }).catch(function () { fim(); });
+        })();
+      }
+      paginas(function () {
       /* memoria do navegador: mostra na hora o que ja se sabe e confere de novo em segundo plano */
       var cache = {}, agora = Date.now();
       try { cache = (JSON.parse(localStorage.getItem('giSubV2') || '{}') || {}).m || {}; } catch (e) {}
@@ -658,7 +684,7 @@
       cards.forEach(function (c) {
         var e = cache[c.u];
         if (e && e[1]) marca(c, true);
-        if (e && agora - e[0] < 300000) feitos++; else fila.push(c);
+        if (e && agora - e[0] < 1800000) feitos++; else fila.push(c);
       });
       function texto() {
         var ok = conta();
@@ -687,7 +713,8 @@
       }
       texto();
       if (feitos === total) { salva(); return; }
-      for (var k = 0; k < 6; k++) um();
+      for (var k = 0; k < 8; k++) um();
+      });
     }
 
     function vigiar(fn) {
