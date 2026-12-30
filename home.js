@@ -1733,6 +1733,16 @@
 
     function render(q) {
       var nq = nz(q), i, arr = [], sc, it;
+      /* so mostra nomes a partir da 5a letra digitada: campo vazio ou com poucas letras nao lista nada (evita que concorrente sonde a carteira) */
+      if (String(nq).replace(/[^a-z0-9]/gi, '').length < 5) {
+        cur = [];
+        ul.innerHTML = '';
+        idx = -1;
+        ul.hidden = true;
+        inp.setAttribute('aria-expanded', 'false');
+        msg.hidden = true;
+        return;
+      }
       for (i = 0; i < PREDIOS.length; i++) {
         if (nq && PREDIOS[i].k.indexOf(nq) < 0) continue;
         sc = (qtd(PREDIOS[i]) ? 0 : 2) + (!nq || PREDIOS[i].k.indexOf(nq) === 0 ? 0 : 1);
@@ -1800,7 +1810,7 @@
       render(inp.value);
       if (cur.length === 1) return irPara(cur[0]);
       if (!cur.length) {
-        msg.textContent = 'N\u00e3o encontramos esse pr\u00e9dio. Tente outro nome ou use a busca acima.';
+        msg.textContent = String(nq).replace(/[^a-z0-9]/gi, '').length < 5 ? 'Digite pelo menos 5 letras do nome do flat.' : 'N\u00e3o encontramos esse pr\u00e9dio. Tente outro nome ou use a busca acima.';
         msg.style.color = '';
         msg.hidden = false;
       }
