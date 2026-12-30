@@ -1,6 +1,72 @@
 (function () {
   'use strict';
   var p = location.pathname;
+  /* CTAs de uma palavra: ALUGAR (pagina Cursinhos e Faculdades) e SUBLOCACAO (lista /flats/sublocacao) */
+  (function () {
+    if (window.__giCta) return;
+    window.__giCta = 1;
+    var D = document, path = location.pathname.replace(/\/+$/, '');
+    var EDU = /^\/extra\/cursinhos-preparatorios-e-faculdades\/\d+$/.test(path);
+    var SUB = path === '/flats/sublocacao';
+    if (!EDU && !SUB) return;
+    var WA = 'https://wa.me/5511974031721?text=' + encodeURIComponent('Ol\u00e1. Estou visitando o site da Guerra Incorp e quero alugar um flat que aceita subloca\u00e7\u00e3o.');
+    var LISTA = '/flats/locacao/sp/todas-as-cidades';
+    function css() {
+      if (D.getElementById('gi-um-css')) return;
+      var s = D.createElement('style');
+      s.id = 'gi-um-css';
+      s.textContent = '.gi-um{margin:20px 0;clear:both}' +
+        '.gi-um a.gi-um-b{display:inline-block;min-width:220px;padding:15px 44px;border-radius:6px;font:700 17px/1.1 Roboto,Arial,sans-serif;letter-spacing:.1em;text-align:center;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .15s,filter .15s}' +
+        '.gi-um a.gi-um-b:hover,.gi-um a.gi-um-b:focus{transform:translateY(-1px);filter:brightness(1.07);text-decoration:none}' +
+        '.gi-um-edu a.gi-um-b,.gi-um-edu a.gi-um-b:hover{background:#D4AF37;color:#4a1019!important;border:2px solid #7B1E2B}' +
+        '.gi-um-sub a.gi-um-b,.gi-um-sub a.gi-um-b:hover{background:linear-gradient(#d3202f,#a50f1d);color:#fff!important;border:2px solid #a50f1d}' +
+        '@media(max-width:600px){.gi-um a.gi-um-b{display:block;min-width:0;padding:16px 12px}}';
+      D.head.appendChild(s);
+    }
+    function make(cls, txt, href, label, ext) {
+      var d = D.createElement('div');
+      d.className = 'gi-um ' + cls;
+      var a = D.createElement('a');
+      a.className = 'gi-um-b';
+      a.href = href;
+      a.textContent = txt;
+      a.setAttribute('aria-label', label);
+      if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      d.appendChild(a);
+      return d;
+    }
+    function edu(n) {
+      if (D.querySelector('.gi-um')) return true;
+      var h2 = [].slice.call(D.querySelectorAll('h2')).filter(function (x) { return /perguntas frequentes/i.test(x.textContent); })[0];
+      if (!h2) return false;
+      var det = h2.parentElement.querySelectorAll('details');
+      if (!det.length && n < 12) return false;
+      css();
+      var lbl = 'Alugar: ver flats para loca\u00e7\u00e3o em S\u00e3o Paulo';
+      h2.parentElement.insertBefore(make('gi-um-edu', 'ALUGAR', LISTA, lbl), h2);
+      var fim = make('gi-um-edu', 'ALUGAR', LISTA, lbl);
+      if (det.length) det[det.length - 1].parentNode.insertBefore(fim, det[det.length - 1].nextSibling); else h2.parentElement.appendChild(fim);
+      return true;
+    }
+    function sub() {
+      var box = D.querySelector('.gi-subh');
+      if (!box) return false;
+      if (box.querySelector('.gi-um')) return true;
+      css();
+      var ln = box.querySelector('.gi-sub-ln');
+      var b = make('gi-um-sub', 'SUBLOCA\u00c7\u00c3O', WA, 'Subloca\u00e7\u00e3o: falar com a Guerra Incorp pelo WhatsApp (abre em nova aba)', true);
+      if (ln && ln.parentNode) ln.parentNode.insertBefore(b, ln.nextSibling); else box.appendChild(b);
+      return true;
+    }
+    function go() {
+      var n = 0, t = setInterval(function () {
+        n++;
+        var ok = EDU ? edu(n) : sub();
+        if ((EDU && ok) || n > 80) clearInterval(t);
+      }, 250);
+    }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+  })();
   /* Busca: o Nido passou a gerar a regua dentro do carrossel do banner; devolve ao banner, onde o CSS a centraliza sobre a foto */
   (function () {
     if (window.__giBusca) return;
