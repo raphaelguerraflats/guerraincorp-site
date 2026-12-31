@@ -59,7 +59,7 @@
     st.textContent =
       '#gi-ck{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0));background:#212121;color:#f2f2f2;border-top:2px solid #987946;box-shadow:0 -8px 24px rgba(0,0,0,.3);font:13px/1.5 Montserrat,"Segoe UI",Arial,sans-serif}' +
       '#gi-ck[hidden]{display:none}' +
-      '#gi-ck p{margin:0;flex:1 1 360px;max-width:900px}' +
+      '#gi-ck p{color:#f2f2f2!important;margin:0;flex:1 1 360px;max-width:900px}' +
       '#gi-ck a{color:#f6dfb4;text-decoration:underline}' +
       '#gi-ck div{display:flex;flex-wrap:wrap;gap:10px}' +
       '#gi-ck button{min-height:44px;padding:0 20px;border:2px solid #987946;border-radius:6px;background:#7a5f33;color:#fff;font:800 13px Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}' +
