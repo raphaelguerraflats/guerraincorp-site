@@ -104,13 +104,13 @@
       var st = document.createElement('style');
       st.id = 'gi-ap-css';
       st.textContent =
-        '.gi-ap{background:#fff;padding:40px 16px 12px}' +
+        '.gi-ap{background:#fff;padding:40px 16px 24px}' +
         '.gi-ap-in{max-width:980px;margin:0 auto}' +
         '.gi-ap-k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8c6d2c}' +
         '.gi-ap-h{margin:0 0 14px;font-size:28px;line-height:1.2;font-weight:700;color:#1a1a1a}' +
         '.gi-ap-p{margin:0;font-size:17px;line-height:1.75;color:#2b2b2b;text-align:justify;-webkit-hyphens:auto;hyphens:auto}' +
         '.gi-ap-p a{color:#7B1E2B;font-weight:600;text-decoration:underline}' +
-        '@media (max-width:600px){.gi-ap{padding:28px 16px 8px}.gi-ap-h{font-size:23px}.gi-ap-p{font-size:16px}}';
+        '@media (max-width:600px){.gi-ap{padding:28px 16px 16px}.gi-ap-h{font-size:23px}.gi-ap-p{font-size:16px}}';
       document.head.appendChild(st);
     }
 
@@ -138,7 +138,7 @@
           '<a href="/extra/cursinhos-preparatorios-e-faculdades/226">faculdades e cursinhos</a>. ' +
           'Cada im\u00f3vel tem refer\u00eancia pr\u00f3pria, fotos e condi\u00e7\u00f5es informadas pelos propriet\u00e1rios.</p>' +
           '</div>';
-        dest.parentNode.insertBefore(s, dest.nextSibling);
+        dest.parentNode.insertBefore(s, dest);
       }, 250);
     }
 
