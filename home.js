@@ -1,6 +1,11 @@
 (function () {
   'use strict';
   var p = location.pathname;
+  /* Limpeza: tira o link estranho do mapa do Nido (Contato) e fecha a pagina Trabalhe Conosco, fora de uso */
+  if (/^\/trabalhe\/?$/.test(p)) { location.replace('/contato'); return; }
+  if (/^\/contato/.test(p)) document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('a[href*="123movies"]'), function (a) { a.parentNode.removeChild(a); });
+  });
   /* CTAs de uma palavra: ALUGAR (pagina Cursinhos e Faculdades) e SUBLOCACAO (lista /flats/sublocacao) */
   (function () {
     if (window.__giCta) return;
@@ -291,7 +296,6 @@
     if (window.__giProt) return;
     window.__giProt = 1;
     var D = document, W = window;
-    var MARCA_DAGUA = false;              /* marca d'agua discreta que aparece em qualquer print */
     var DESFOCAR_FOTOS_SEM_FOCO = true;  /* fotos desfocam quando a janela perde o foco (ferramentas de recorte de tela) */
     var OK = /(^|\.)(guerraincorp\.com\.br|nidoimovel\.com\.br|nidoimovel\.com|translate\.goog)$/i;
     var AVISO = 'Conteudo protegido - Guerra Incorp - guerraincorp.com.br';
@@ -374,17 +378,6 @@
       });
       W.addEventListener('focus', function () { D.documentElement.classList.remove('gi-prot-foco'); });
     }
-    /* 7) Marca d'agua discreta por cima da pagina inteira: todo print sai com o nome do site */
-    function marca() {
-      if (!MARCA_DAGUA || D.getElementById('gi-prot-marca')) return;
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="24" y="130" transform="rotate(-24 180 110)" font-family="Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff" fill-opacity=".16">GUERRA INCORP \u00b7 guerraincorp.com.br</text></svg>';
-      var d = D.createElement('div');
-      d.id = 'gi-prot-marca';
-      d.setAttribute('aria-hidden', 'true');
-      d.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483000;pointer-events:none;mix-blend-mode:difference;background:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") repeat';
-      (D.body || D.documentElement).appendChild(d);
-    }
-    if (D.body) marca(); else D.addEventListener('DOMContentLoaded', marca);
   })();
   /* ---------- TIPOLOGIAS: FAQ fechada (details/summary) + FAQPage JSON-LD identico ao texto visivel + coluna Navegacao do rodape ---------- */
   (function () {
@@ -750,7 +743,7 @@
       cards.forEach(function (c) {
         var e = cache[c.u];
         if (e && e[1]) marca(c, true);
-        if (e && agora - e[0] < 1800000) feitos++; else fila.push(c);
+        if (e && agora - e[0] < 86400000) feitos++; else fila.push(c);
       });
       /* flats ja conhecidos como aceitando sublocacao sao conferidos primeiro (aparecem em segundos); a conferencia dos demais continua em seguida */
       var PRIO = ['GI5429', 'GI1567'];
@@ -1431,7 +1424,7 @@
   if (window.__giHome) return;
   window.__giHome = 1;
 
-  var IMG = 'https://cdn.jsdelivr.net/gh/raphaelguerraflats/guerraincorp-site@daf1ea6aad3177de96a458e279a0d1e58ca82960/paulista-noite.jpg';
+  var IMG = 'https://cdn.jsdelivr.net/gh/raphaelguerraflats/guerraincorp-site@26a5b4ab412ecdb63fee848852920e0e4fcbfd2d/paulista-noite-1920.jpg';
   var de = document.documentElement;
   de.className += ' gi-home';
 
@@ -1565,18 +1558,12 @@
     }
     if (tipo) [].slice.call(tipo.options).forEach(function (o) { if (o.value === 'area') o.text = '\u00c1REA'; });
     if (sortSel(tipo, keyTipo)) refresh(tipo);
-    /* DESATIVADO (rx=null abaixo): antes ocultava tipos sem anuncio em cada modo: comercial, rural e terreno so para comprar; flat so para alugar.
-       Studio, Duplex e Apartamento aparecem nos dois modos. Ajustar se algum tipo passar a ter outro negocio. */
-    var NO_LOC = /^(comercial|galpao|rural|sitio|fazenda|terrenos?|area)$/;
-    var NO_VEN = /^flats?$/;
     var tipoAll = tipo ? [].slice.call(tipo.options) : [];
     function filtraTipos(m) {
       if (!tipo || tipoAll.length < 2) return;
-      var rx = null; /* todos os tipos em todos os modos (pedido do Dr. Guerra) */
       var cur = tipo.value, keep = false, i;
       while (tipo.options.length) tipo.remove(0);
       for (i = 0; i < tipoAll.length; i++) {
-        if (i > 0 && rx && rx.test(tipoAll[i].value)) continue;
         tipo.appendChild(tipoAll[i]);
         if (tipoAll[i].value === cur) keep = true;
       }
