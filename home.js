@@ -6,6 +6,18 @@
   if (/^\/contato/.test(p)) document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('a[href*="123movies"]'), function (a) { a.parentNode.removeChild(a); });
   });
+  /* Contatos: o aviso do Nido mostra so o campo Telefone; copia o celular para ele e, na ficha, tambem para a mensagem */
+  document.addEventListener('submit', function (e) {
+    var f = e.target, c = f && f.elements;
+    if (!c || !c.boxtelefone || !c.boxcel) return;
+    var ficha = c.gi_ddd && c.gi_tel, n = ficha ? '(' + c.gi_ddd.value.replace(/\D/g, '') + ')' + c.gi_tel.value.replace(/\D/g, '') : c.boxcel.value;
+    if (ficha || !c.boxtelefone.value) c.boxtelefone.value = n;
+    if (ficha && c.boxmensagem) {
+      var m = c.boxmensagem, v = m.value;
+      m.value = (v ? v + '\n' : '') + 'Celular: ' + n;
+      setTimeout(function () { if (m.value) m.value = v; }, 0);
+    }
+  }, true);
   /* Auditoria 31/12/2026: telefone e WhatsApp do menu lateral no formato certo; Preferencias de cookies visivel no rodape */
   function giAudit() {
     var D = document, i, l = D.querySelectorAll('a[href="tel:1197403-1721"]');
