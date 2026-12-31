@@ -131,7 +131,7 @@
           '<div class="gi-ap-in">' +
           '<p class="gi-ap-k">Sobre</p>' +
           '<h2 class="gi-ap-h" id="gi-ap-t">Guerra Incorp: flats e studios em S\u00e3o Paulo</h2>' +
-          '<p class="gi-ap-p">A Guerra Incorp \u00e9 uma imobili\u00e1ria de S\u00e3o Paulo especializada na loca\u00e7\u00e3o de flats e studios mobiliados, com venda de flats, apartamentos, terrenos e ativos estrat\u00e9gicos. ' +
+          '<p class="gi-ap-p">A Guerra Incorp \u00e9 uma imobili\u00e1ria de S\u00e3o Paulo especializada na loca\u00e7\u00e3o de flats e studios mobiliados, com venda de flats e apartamentos. ' +
           'O atendimento \u00e9 feito diretamente por Raphael Guerra, corretor de im\u00f3veis (<span style="white-space:nowrap">CRECI-SP 75.267-F</span>), advogado, perito avaliador e auxiliar de Justi\u00e7a TJ-SP. ' +
           'O site re\u00fane flats e studios em bairros como Jardins, Itaim Bibi, Moema, Vila Ol\u00edmpia e Brooklin, incluindo op\u00e7\u00f5es que aceitam ' +
           '<a href="/flats/sublocacao">subloca\u00e7\u00e3o</a> e flats pr\u00f3ximos a ' +
