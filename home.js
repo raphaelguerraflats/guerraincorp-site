@@ -93,6 +93,86 @@
     }
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
   })();
+  /* SEO v50: bloco de apresentacao na home e semantica da pagina de sublocacao */
+  (function () {
+    if (window.__giSeo2) return;
+    window.__giSeo2 = 1;
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+
+    function css() {
+      if (document.getElementById('gi-ap-css')) return;
+      var st = document.createElement('style');
+      st.id = 'gi-ap-css';
+      st.textContent =
+        '.gi-ap{background:#fff;padding:40px 16px 12px}' +
+        '.gi-ap-in{max-width:980px;margin:0 auto}' +
+        '.gi-ap-k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8c6d2c}' +
+        '.gi-ap-h{margin:0 0 14px;font-size:28px;line-height:1.2;font-weight:700;color:#1a1a1a}' +
+        '.gi-ap-p{margin:0;font-size:17px;line-height:1.75;color:#2b2b2b;text-align:justify;-webkit-hyphens:auto;hyphens:auto}' +
+        '.gi-ap-p a{color:#7B1E2B;font-weight:600;text-decoration:underline}' +
+        '@media (max-width:600px){.gi-ap{padding:28px 16px 8px}.gi-ap-h{font-size:23px}.gi-ap-p{font-size:16px}}';
+      document.head.appendChild(st);
+    }
+
+    function home() {
+      var tries = 0;
+      var t = setInterval(function () {
+        tries++;
+        var dest = document.getElementById('gi-dest');
+        if (!dest && tries < 80) return;
+        clearInterval(t);
+        if (!dest || document.getElementById('gi-ap')) return;
+        css();
+        var s = document.createElement('section');
+        s.id = 'gi-ap';
+        s.className = 'gi-ap';
+        s.setAttribute('aria-labelledby', 'gi-ap-t');
+        s.innerHTML =
+          '<div class="gi-ap-in">' +
+          '<p class="gi-ap-k">Sobre</p>' +
+          '<h2 class="gi-ap-h" id="gi-ap-t">Guerra Incorp: flats e studios em S\u00e3o Paulo</h2>' +
+          '<p class="gi-ap-p">A Guerra Incorp \u00e9 uma imobili\u00e1ria de S\u00e3o Paulo especializada na loca\u00e7\u00e3o de flats e studios mobiliados, com venda de flats, apartamentos, terrenos e ativos estrat\u00e9gicos. ' +
+          'O atendimento \u00e9 feito diretamente por Raphael Guerra, corretor de im\u00f3veis (<span style="white-space:nowrap">CRECI-SP 75.267-F</span>), advogado, perito avaliador e auxiliar de Justi\u00e7a TJ-SP. ' +
+          'O site re\u00fane flats e studios em bairros como Jardins, Itaim Bibi, Moema, Vila Ol\u00edmpia e Brooklin, incluindo op\u00e7\u00f5es que aceitam ' +
+          '<a href="/flats/sublocacao">subloca\u00e7\u00e3o</a> e flats pr\u00f3ximos a ' +
+          '<a href="/extra/cursinhos-preparatorios-e-faculdades/226">faculdades e cursinhos</a>. ' +
+          'Cada im\u00f3vel tem refer\u00eancia pr\u00f3pria, fotos e condi\u00e7\u00f5es informadas pelos propriet\u00e1rios.</p>' +
+          '</div>';
+        dest.parentNode.insertBefore(s, dest.nextSibling);
+      }, 250);
+    }
+
+    function sub() {
+      var DESC = 'Flats e studios mobiliados em S\u00e3o Paulo cujos propriet\u00e1rios aceitam subloca\u00e7\u00e3o, mediante cl\u00e1usula expressa no contrato. Guerra Incorp.';
+      var n = 0;
+      var t = setInterval(function () {
+        n++;
+        var m = document.querySelector('meta[name="description"]');
+        if (!m) {
+          m = document.createElement('meta');
+          m.name = 'description';
+          document.head.appendChild(m);
+        }
+        if (m.content !== DESC) m.content = DESC;
+        var hs = [].slice.call(document.querySelectorAll('h1')).filter(function (h) {
+          return !h.closest('footer,nav,header');
+        });
+        hs.forEach(function (h, i) {
+          var tx = (h.textContent || '').replace(/\s+/g, ' ').trim();
+          if (i === 0 && tx === 'Im\u00f3veis') {
+            h.textContent = 'Flats para subloca\u00e7\u00e3o';
+          } else if (i > 0 && !h.getAttribute('aria-level')) {
+            h.setAttribute('role', 'heading');
+            h.setAttribute('aria-level', '2');
+          }
+        });
+        if (n >= 24) clearInterval(t);
+      }, 500);
+    }
+
+    if (path === '/') home();
+    else if (path === '/flats/sublocacao') sub();
+  })();
   /* Busca: o Nido passou a gerar a regua dentro do carrossel do banner; devolve ao banner, onde o CSS a centraliza sobre a foto */
   (function () {
     if (window.__giBusca) return;
