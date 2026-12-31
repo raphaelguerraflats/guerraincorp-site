@@ -6,6 +6,27 @@
   if (/^\/contato/.test(p)) document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('a[href*="123movies"]'), function (a) { a.parentNode.removeChild(a); });
   });
+  /* Auditoria 31/12/2026: telefone e WhatsApp do menu lateral no formato certo; Preferencias de cookies visivel no rodape */
+  function giAudit() {
+    var D = document, i, l = D.querySelectorAll('a[href="tel:1197403-1721"]');
+    for (i = 0; i < l.length; i++) l[i].href = 'tel:+5511974031721';
+    l = D.querySelectorAll('a[href*="wa.me/"]');
+    for (i = 0; i < l.length; i++) {
+      var u = l[i].getAttribute('href'), n = u.replace(/text=\s+/, 'text=').replace(/\s+$/, '').replace(/\s/g, '%20');
+      if (n !== u) l[i].setAttribute('href', n);
+    }
+    var c = D.querySelector('.sub-footer .copy');
+    if (c && !D.getElementById('gi-ck-rod')) {
+      var b = D.createElement('button');
+      b.id = 'gi-ck-rod';
+      b.type = 'button';
+      b.textContent = 'Prefer\u00eancias de cookies';
+      b.style.cssText = 'display:block;width:100%;margin:2px 0;padding:6px 0;border:0;background:none;color:#212121;font-size:13px;text-align:inherit;text-decoration:underline;cursor:pointer';
+      b.onclick = function () { var a = D.querySelector('.gi-ck-pref'); if (a) a.click(); };
+      c.parentNode.insertBefore(b, c.nextSibling);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', giAudit); else giAudit();
   /* CTAs de uma palavra: ALUGAR (pagina Cursinhos e Faculdades) e SUBLOCACAO (lista /flats/sublocacao) */
   (function () {
     if (window.__giCta) return;
@@ -1439,7 +1460,7 @@
     P + '#banner .carousel-control-prev,' + P + '#banner .carousel-control-next,' + P + '#banner .carousel-indicators{display:none !important}',
     P + '#banner .search-area{display:block !important;position:relative;z-index:2;width:100%;margin:0;padding:0;background:transparent}',
     P + '.gi-wrap{width:100%;max-width:900px;margin:0 auto;padding:0 16px;box-sizing:border-box}',
-    P + '.gi-h{margin:0 0 18px;text-align:center;color:#fff;font:600 30px/1.2 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.45)}',
+    P + '.gi-h{margin:0 0 18px;text-transform:none!important;text-align:center;color:#fff;font:600 30px/1.2 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.45)}',
     P + '.gi-tabs{display:flex;gap:3px}',
     P + '.gi-tab{pointer-events:auto;-webkit-appearance:none;appearance:none;border:0;cursor:pointer;padding:11px 24px;border-radius:8px 8px 0 0;background:rgba(10,16,34,.68);color:#fff;font:700 13px/1 Montserrat,Mulish,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}',
     P + '.gi-tab:hover{background:rgba(10,16,34,.85)}',
@@ -1619,7 +1640,7 @@
     /* ----- abas e t\u00edtulo ----- */
     var wrap = document.createElement('div');
     wrap.className = 'gi-wrap';
-    var h = document.createElement('h2');
+    var h = document.createElement('h1');
     h.className = 'gi-h';
     h.textContent = 'Encontre o seu im\u00f3vel';
     var tabs = document.createElement('div');
