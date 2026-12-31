@@ -1170,31 +1170,187 @@
     "Villaggio Ii|Viva Benx Vila Ol\u00edmpia|Vox Vila Ol\u00edmpia|W Residences S\u00e3o Paulo|Waldorf Service Flat|West Side|West Side Studios|Wish Moema",
     "Wyndham Berrini|Wyndham Garden Convention Nortel|Wyndham Ibirapuera|Wyndham Olimpia|Wyndham Osasco|Wyndham Ribeir\u00e3o Preto|Wyndham Salvador Hangar Aeroporto|Wyndham S\u00e3o Paulo Paulista Hotel",
     "Xtay Cais Rooftop|York Duplex|Zahle Jardins|Zip Brooklin"
-  ].join("|").split("|");
+  ].join("|").split("|").concat(["Concepto Uno Jardins", "Paulista Flat I", "You Now Aclima\u00e7\u00e3o", "Vision Paulista", "Rebou\u00e7as 499", "Extension Berrini", "You Jardim Paulista", "Line Up", "Air Campo Belo", "Hy Pinheiros", "Now Butant\u00e3", "Today Pinheiros", "Today Vila Mariana", "Haus Mitre Brooklin", "Nex One Teodoro Sampaio", "Vibe Pinheiros", "Nex One Pinheiros", "Today Moema", "Vibe Vila Ol\u00edmpia", "Calixt Pinheiros", "Air Brooklin", "Haus Mitre Perdizes", "My One Esta\u00e7\u00e3o Fradique Coutinho", "Solo Jardins", "Arvo Rebou\u00e7as", "Today Perdizes", "Kronos Moema", "Helbor B Liv Brooklin"]);
   var REFS = {
-    "Stagium Studio": "657 666 3129 627 3192",
-    "Residencial Atrium Augusta": "19 32 33 34 35 36 37 38 44 3663 3664 3665 3666 3667 3668 3669 3670 3671 3672 3673 3674 3675 3676 3677 3678 3679 3680 3681 3682 3683 3684 3685 3686 3687 3688 3689 3690 3691 3692 3693 3694 3695 3696 3697 3698 3699 3700 3701 3702 3703 3704 3705 3706 3707 3708 3709 3710 3711 3712 3713 3714 3715 3716 3717 3718 3719 3720 3721 3722 3723 3724 3725 3726 3727 3728 3729 3730 3731 3732 3733 3734",
-    "New Studio": "9603 162 599 597",
-    "Morumbi Business": "8909 8899 8876 8874 8865 8868 8849 158",
-    "Moema Top Life": "5843",
-    "Jardim Metr\u00f3polis": "1722 1704 652",
-    "Green Place Flat": "10569 10544",
-    "The Universe": "12603",
-    "Studio Parque Augusta": "929",
-    "Spazio Vitae": "9862 491",
-    "S\u00e3o Paulo Su\u00edtes Service": "11464",
-    "Saint Charbel": "458",
-    "Qi Intelligence Flat": "13556",
-    "Poeta Drummond": "3597",
-    "Montecattini": "8949",
-    "Massis": "11639 11629",
-    "Live & Lodge": "13299",
-    "La Defense": "825 827 828 829",
-    "Interative": "1544",
-    "Choice Panamby": "8815",
+    "Adagio Moema": "13386 13391 13395 13397 13427 13446 14797",
+    "Add Nova Berrini": "14029 14070",
+    "Add Vila Mariana": "14051 14061",
+    "Address Cidade Jardim": "3871 3881",
+    "Affinity Vila Ol\u00edmpia": "6666 6696",
+    "Air Brooklin": "14658 14664",
+    "Air Campo Belo": "14333",
+    "Am Pm Pauliceia": "14287",
+    "Arvo Rebou\u00e7as": "14707",
+    "Baden Baden": "14030",
+    "Be Paulista": "14295",
+    "Blair House": "1130",
+    "Blue Loft": "42 9991 14076",
+    "Blue Tree Towers An\u00e1lia Franco": "9891",
+    "Brasilia Small Town": "14078",
+    "Brookfield Home Design": "14214 14215",
+    "Cadoro S\u00e3o Paulo": "14268",
+    "Calixt Pinheiros": "14480",
+    "Central Park": "1172 1179",
     "Champs Elys\u00e9es": "198",
-    "Moema Studio": "5758 5786",
-    "Nobile Suites Congonhas": "13786"
+    "Choice Panamby": "8815 14794",
+    "Ciragan": "11525",
+    "Clarion Faria Lima": "14085",
+    "Columbia": "1268 1282 1291",
+    "Comfort Ibirapuera": "5152 5168",
+    "Concepto Uno Jardins": "14242 14244",
+    "Contempor\u00e2neo": "10062 10083 14052",
+    "Crillon": "1313",
+    "Duplex Life Moema": "220 14054",
+    "Espa\u00e7o Alpha": "6708",
+    "Estanconfor Moema": "5272 5289",
+    "Expert Home Service": "3948 3951 4003",
+    "Extension Berrini": "14309",
+    "Fl Residence": "6892",
+    "Fortune": "12791 12812",
+    "Free Flex": "1422",
+    "Garden Special": "233 1427 1449",
+    "Golden Tower": "255 4138 4156 4164 4175 4184 4202 4205",
+    "Gran Estanconfor Veranda Berrini": "8414 8419 8420 8421 8423",
+    "Grand Mercure Itaim": "4320",
+    "Grand Plaza": "14171",
+    "Green Place Flat": "10528 10532 10544 10569",
+    "Hampton Park": "1520",
+    "Haus Mitre Brooklin": "14425",
+    "Haus Mitre Perdizes": "14698",
+    "Helbor B Liv Brooklin": "14783",
+    "Higien\u00f3polis Classic": "280 8704 8706 8719 8723 14059 14275",
+    "Hilton S\u00e3o Paulo Itaim": "14177",
+    "Hit Itaim": "14682",
+    "Home Boutique": "14003 14020 14068",
+    "Hy Pinheiros": "14391",
+    "Interative": "1544",
+    "Jardim Metr\u00f3polis": "652 1704 1722",
+    "Kronos Moema": "14774",
+    "L'hermitage Flat": "13070",
+    "La Defense": "825 827 828 829",
+    "La Residence Itaim": "4450 4492 4507 14081",
+    "La Residence Paulista": "295 1829",
+    "Les Jardins": "2021 2040",
+    "Line Up": "14331",
+    "Live & Lodge": "13299",
+    "London": "2054 2061 2079 2086 14086",
+    "Mandarim": "319",
+    "Manhattan": "14272",
+    "Massis": "11618 11620 11629 11639",
+    "Meli\u00e1 Ibirapuera": "5429 5444 5464 5494",
+    "Mercure Moema": "14033",
+    "Mercure S\u00e3o Paulo Vila Ol\u00edmpia": "342 7155 7160 7164 7174 7212 14669",
+    "Mercure Sp Alamedas": "14084",
+    "Mercure Sp Bela Vista": "9016 9044",
+    "Mercure Sp Berrini": "1073 7785",
+    "Mercure Sp Pinheiros": "586 14008 14055",
+    "Mercure Sp Privilege": "5576",
+    "Metropolitan Hall": "4608 4643",
+    "Modus Vivendi": "14678",
+    "Moema Comfort Pintassilgo": "5599",
+    "Moema Duplex Life": "5655",
+    "Moema Loft": "12832",
+    "Moema Studio": "5758 5786 5794",
+    "Moema Top Life": "5843",
+    "Mont Clair": "2379 14083",
+    "Montecattini": "8949",
+    "Morumbi Business": "158 8849 8865 8868 8874 8876 8899 8909",
+    "My One Esta\u00e7\u00e3o Fradique Coutinho": "14701",
+    "New Citi": "1066 14056",
+    "New Life Itaim": "13927 13928 13929 13932",
+    "New Star": "2405 2438 2448",
+    "New Studio": "9603 162 599 597",
+    "New York Plaza Residence": "14233",
+    "Nex One Pinheiros": "14449",
+    "Nex One Teodoro Sampaio": "14430",
+    "Nobile Suites Congonhas": "13766 13786 13816 13864 14199 14200 14201 14203 14204",
+    "Novotel Jardins": "14088 14089 14090",
+    "Now Butant\u00e3": "14415",
+    "Nyc Duplex Berrini": "14180",
+    "On Paulista": "14294",
+    "Opera": "14074",
+    "Option Para\u00edso": "14091 14278",
+    "Park Avenue": "603",
+    "Park Lane": "9426",
+    "Paulista Classic": "11820",
+    "Paulista Flat I": "14246 14249",
+    "Paulista Wall Street": "11999",
+    "Paulistania": "2666 2687",
+    "Perdizes Tower": "11209 14024 14039",
+    "Personal": "407",
+    "Place Vendome": "5941",
+    "Poeta Drummond": "3549 3597 3648",
+    "Prime Boulevard": "5974 14018",
+    "Priv\u00ea Cidade Jardim": "7229",
+    "Qi Intelligence Flat": "13514 13556",
+    "Quality Alvorada": "7322 7344 7356 7377 7429 14677",
+    "Quality Bela Cintra": "12203 12228 12310 14007 14042",
+    "Quality Paulista": "2776 2798 2811 14047",
+    "Radisson Berrini": "14082",
+    "Radisson Itapeva": "13922",
+    "Radisson Oscar Freire": "2863",
+    "Rebou\u00e7as 499": "14267",
+    "Residencial Atrium Augusta": "19 32 33 34 35 36 37 38 44 3663 3664 3665 3666 3667 3668 3669 3670 3671 3672 3673 3674 3675 3676 3677 3678 3679 3680 3681 3682 3683 3684 3685 3686 3687 3688 3689 3690 3691 3692 3693 3694 3695 3696 3697 3698 3699 3700 3701 3702 3703 3704 3705 3706 3707 3708 3709 3710 3711 3712 3713 3714 3715 3716 3717 3718 3719 3720 3721 3722 3723 3724 3725 3726 3727 3728 3729 3730 3731 3732 3733 3734",
+    "Residencial Habitarte 1": "14013 14339",
+    "Residencial Home Paulista": "14226",
+    "Residencial Macei\u00f3 88": "14234 14478",
+    "Residencial Seng": "14777",
+    "Residencial Setin Downtown Brigadeiro": "14320",
+    "Ritz": "6063 6132",
+    "River Side": "14174 14684",
+    "Roma Palace": "14073",
+    "Royal Ibirapuera Park": "9200 9205 9207 9213",
+    "Royal Vict\u00f3ria Place": "4762 4792 4810",
+    "Saint Charbel": "458 14277",
+    "Saint Charles": "10319",
+    "Saint Exupery": "14058",
+    "Saint James": "4882 14050",
+    "Saint Lawrence": "468 9309 14027",
+    "Saint Patrick Residence": "6179 6189 6202",
+    "Saint Thomas": "3071",
+    "S\u00e3o Paulo Su\u00edtes Service": "11464",
+    "Slaviero Ibirapuera": "6225 14262",
+    "Slaviero Moema": "6331 6357 6358 14012 14071",
+    "Solo Jardins": "14704",
+    "Spazio Vitae": "491 9862",
+    "Stagium Studio": "627 657 666 3129 3192",
+    "Studio Is Moema": "14369 14372 14373 14374",
+    "Studio Notting Hill": "14298",
+    "Studio Oliveira Dias": "14310",
+    "Studio Parque Augusta": "929",
+    "Studio Suzano": "14307 14796",
+    "The First Full": "14045",
+    "The Palace": "6416",
+    "The Plazza": "3262 14172",
+    "The Town": "4959 4961 4964 4965 4976 14022",
+    "The Universe": "530 531 533 12558 12560 12564 12565 12566 12567 12603 12627",
+    "The World": "536 7564 7576 7630 7671 7711 7731 14075",
+    "Tifany": "4993 4995",
+    "Today Moema": "14458",
+    "Today Perdizes": "14744",
+    "Today Pinheiros": "14418",
+    "Today Vila Mariana": "14423",
+    "Transamerica Berrini": "14080",
+    "Transam\u00e9rica Congonhas": "14011 14273",
+    "Transam\u00e9rica Faria Lima": "5024 5038",
+    "Transamerica Jardins": "544 545 3350 3354 14062 14064",
+    "Transam\u00e9rica Na\u00e7\u00f5es Unidas": "8599",
+    "Tryp Higien\u00f3polis": "548 8754",
+    "Tryp Tatuap\u00e9": "552 9906 9907 9924 9948 14175",
+    "Tsue Bienal": "10577 10587 13998",
+    "Usa Morumbi": "9394",
+    "Usa Vila Nova Concei\u00e7\u00e3o": "14179",
+    "Vibe Pinheiros": "14433 14434",
+    "Vibe Vila Ol\u00edmpia": "14461",
+    "Vila Nova Concept": "13992 14038",
+    "Vision Paulista": "14254 14322",
+    "Vox Vila Ol\u00edmpia": "14048",
+    "Wyndham Berrini": "8337 8365",
+    "Wyndham Garden Convention Nortel": "14167",
+    "Wyndham Ibirapuera": "6628",
+    "Wyndham S\u00e3o Paulo Paulista Hotel": "3470 14040",
+    "You Jardim Paulista": "14329",
+    "You Now Aclima\u00e7\u00e3o": "14253"
   };
   var SHOW = { 'Residencial Atrium Augusta': 'Atrium Augusta' };
   var LISTA_URL = '/imoveis/locacao/sp/todas-as-cidades/';
@@ -1228,11 +1384,30 @@
     for (i0 = 0; i0 < PREDIOS.length; i0++) if (slug(PREDIOS[i0].n) === want) pred = PREDIOS[i0];
     if (!pred) return;
     ready(function () {
-      var cards = [].slice.call(document.querySelectorAll('.property-box-7')).map(function (b) {
-        var c = b; while (c.parentElement && !/(^|\s)col-/.test(c.className)) c = c.parentElement;
-        return c;
-      });
+      function predioCards(d) {
+        return [].slice.call(d.querySelectorAll('.property-box-7')).map(function (b) {
+          var c = b; while (c.parentElement && !/(^|\s)col-/.test(c.className)) c = c.parentElement;
+          return c;
+        });
+      }
+      var cards = predioCards(document);
       if (!cards.length) return;
+      /* a lista vem em paginas: le todos os publicados e traz para ca so os flats deste predio */
+      cards[0].parentElement.style.visibility = 'hidden';
+      fetch(p + '?porpag=1000', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+        var row = cards[0].parentElement, ja = {};
+        cards.forEach(function (c) { var m = /\bGI\d+\b/.exec(c.textContent); if (m) ja[m[0]] = 1; });
+        predioCards(new DOMParser().parseFromString(t, 'text/html')).forEach(function (c) {
+          var m = /\bGI\d+\b/.exec(c.textContent);
+          if (!m || ja[m[0]] || pred.r.indexOf(m[0]) < 0) return;
+          ja[m[0]] = 1;
+          c = document.importNode(c, true);
+          row.appendChild(c);
+          cards.push(c);
+        });
+      }).catch(function () {}).then(filtra);
+      function filtra() {
+      cards[0].parentElement.style.visibility = '';
       var n = 0, i;
       for (i = 0; i < cards.length; i++) {
         var m = /\bGI\d+\b/.exec(cards[i].textContent);
@@ -1256,6 +1431,7 @@
       bar.innerHTML = '<span>Flats do <b></b></span><a href="' + p + '" style="font-weight:600;font-size:14px;color:#0b1020;text-decoration:underline">Ver todos os flats</a>';
       bar.querySelector('b').textContent = pred.n;
       row.parentNode.insertBefore(bar, row);
+      }
     });
     return;
   }
@@ -1671,6 +1847,15 @@
       de.classList.toggle('gi-cod', cod);
       for (var i = 0; i < sels.length; i++) sels[i].disabled = cod;
       if (!cod) setNeg(m === 'alugar' ? 'locacao' : 'venda');
+      /* venda: procura em todas as cidades (o im\u00f3vel pode estar fora da capital); loca\u00e7\u00e3o volta para S\u00e3o Paulo */
+      if (!cod && spo && $) {
+        var cv = m === 'comprar' ? cid.options[0].value : spo.value;
+        if (cid.value !== cv) {
+          cid.value = cv;
+          try { if ($.fn.selectBox) $(cid).selectBox('value', cv); } catch (e) {}
+          $(cid).trigger('change');
+        }
+      }
       filtraTipos(m);
       for (var k in btns) {
         btns[k].className = 'gi-tab' + (k === m ? ' on' : '');
@@ -1718,7 +1903,7 @@
       if (ativosBusy) return;
       ativosBusy = true;
       var x = new XMLHttpRequest();
-      x.open('GET', LISTA_URL + '?porpag=100', true);
+      x.open('GET', LISTA_URL + '?porpag=1000', true);
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;
         var t = x.status === 200 ? x.responseText : '', re = /\/imovel\/[^"'\s<>]+\/(GI\d+)(?=["'\s<>?#])/g, m, o = {}, k = 0, f, i;
@@ -1794,7 +1979,7 @@
       var b = document.createElement('b');
       b.textContent = pr.n;
       msg.appendChild(b);
-      msg.appendChild(document.createTextNode(' est\u00e1 cadastrado, mas n\u00e3o h\u00e1 flat dispon\u00edvel para loca\u00e7\u00e3o neste momento. '));
+      msg.appendChild(document.createTextNode(' est\u00e1 cadastrado, mas n\u00e3o h\u00e1 flat anunciado para loca\u00e7\u00e3o neste momento. '));
       var l = document.createElement('a');
       l.href = LISTA_URL + '?porpag=100';
       l.textContent = 'Ver os flats dispon\u00edveis';
@@ -1808,7 +1993,7 @@
     function irPara(pr) {
       carregaAtivos(function () {
         if (qtd(pr) === 0) return aviso(pr);
-        location.href = pr.u + '?porpag=100&predio=' + slug(pr.n);
+        location.href = pr.u + '?predio=' + slug(pr.n);
       });
     }
     function buscar() {
