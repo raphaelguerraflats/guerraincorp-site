@@ -2128,3 +2128,37 @@
     ban.appendChild(cr);
   });
 })();
+
+/* Vitrine da home (01/01/2027): o script do Nido (gi-dest-js) apaga a secao "Imoveis em destaque" quando /imoveis (venda em Sao Paulo) nao tem nenhum imovel, e com ela sumiam os cartoes SUBLOCACAO e Cursinhos/Faculdades (computador e celular). Aqui a secao e recriada, com o mesmo id e as mesmas classes, para os cartoes sempre aparecerem. Se houver imoveis a venda, o Nido monta a secao e este modulo nao faz nada. */
+(function () {
+  'use strict';
+  var p = location.pathname.replace(/\/+$/, '') || '/';
+  if ((p !== '/' && p !== '/index.php') || window.__giVit) return;
+  window.__giVit = 1;
+  var LISTA = '/flats/locacao/sp/todas-as-cidades';
+  var vista = false, pronta = 0, n = 0, mo = null;
+  function fim() { clearInterval(t); if (mo) mo.disconnect(); }
+  try { mo = new MutationObserver(function () { if (document.getElementById('gi-dest')) vista = true; }); mo.observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  var t = setInterval(function () {
+    n++;
+    var d = document.getElementById('gi-dest');
+    if (d) {
+      vista = true;
+      pronta = d.querySelector('.gi-sk') ? 0 : pronta + 1;
+      if (pronta >= 6) fim();
+      return;
+    }
+    if (!vista && n < 16) return;
+    fim();
+    var b = document.getElementById('banner');
+    if (!b) return;
+    var s = document.createElement('section');
+    s.id = 'gi-dest';
+    s.className = 'gi-dest';
+    s.setAttribute('aria-label', 'Flats em destaque');
+    s.innerHTML = '<div class="gi-di"><div class="gi-dh"><div><p class="gi-k">Destaques</p><h2>Encontre o seu flat</h2></div><a class="gi-all" href="' + LISTA + '">Ver todos os flats</a></div><div class="gi-dg"><a class="gi-dc gi-cta2" href="' + LISTA + '"><b>Veja todos os flats</b><span>Flats e studios mobiliados para loca\u00e7\u00e3o em S\u00e3o Paulo.</span><i>VER FLATS</i></a></div></div>';
+    var ap = document.getElementById('gi-ap');
+    (ap || b).insertAdjacentElement('afterend', s);
+  }, 250);
+  setTimeout(fim, 60000);
+})();
